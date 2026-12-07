@@ -1,7 +1,7 @@
 // Fonte — service worker
 // Muestra las notificaciones, abre la app cuando se tocan y guarda una copia
 // en el celular para que Fonte abra rápido y funcione con mala señal.
-const VERSION = "fonte-v5-2026-11-17";
+const VERSION = "fonte-v6-2026-12-07";
 const C_APP = VERSION + "-app";     // HTML, íconos, manifest, tipografías
 const C_IMG = VERSION + "-img";     // fotos de las notas (máx. IMG_MAX)
 const C_API = VERSION + "-api";     // respuestas de lectura de Supabase (respaldo sin señal)
@@ -99,7 +99,7 @@ self.addEventListener("fetch", (event)=>{
     if(ruta.startsWith("/api/")) return;
     // páginas de aviso / fecha oficial: siempre lo último (si se borró o corrigió, que se vea);
     // sin señal, la última copia guardada de esa misma página
-    if(req.mode === "navigate" && /^\/(aviso|fecha)\//.test(ruta)){
+    if(req.mode === "navigate" && /^\/(aviso|fecha|v)\//.test(ruta)){
       event.respondWith(networkFirst(req));
       return;
     }

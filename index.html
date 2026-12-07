@@ -1548,6 +1548,46 @@
   .brr-it .d{ grid-column:1 / -1; font-family:var(--mono); font-size:.6rem; color:var(--ink-faint); }
   .brr-vacio{ font-family:var(--sans); font-size:.78rem; color:var(--ink-faint); padding:16px 0; text-align:center; }
   .brr-crono{ display:block; width:100%; margin-top:14px; padding:11px; border-radius:10px; border:1px solid var(--line-strong); background:var(--paper-2); font-family:var(--sans); font-size:.78rem; font-weight:700; color:var(--ink); cursor:pointer; }
+
+/* ===== Oficial en 3 bloques (07/12): Ahora · Hoy en Quitilipi · Avisos de las instituciones ===== */
+  #panelOficial{ padding-bottom:10px; }
+  .blq{ margin:16px -6px 0; border-radius:16px; padding:12px 14px 14px; }
+  .blq-h{ display:flex; align-items:center; gap:8px; margin:0 0 10px; }
+  .blq-h .ic{ width:24px; height:24px; border-radius:8px; display:inline-flex; align-items:center; justify-content:center; font-size:.72rem; flex:0 0 auto; }
+  .blq-h .t{ font-family:var(--serif); font-weight:700; font-size:1.08rem; color:var(--ink); }
+  .blq-h .s{ margin-left:auto; font-family:var(--sans); font-size:.62rem; font-weight:700; color:var(--ink-faint); text-transform:lowercase; }
+  .blq-h .m{ margin-left:auto; font-family:var(--sans); font-size:.66rem; font-weight:700; color:var(--ink-soft); background:none; border:0; padding:0; cursor:pointer; }
+  .blq-ahora{ background:color-mix(in srgb,#2E7D4F 6%,var(--paper)); border:1px solid color-mix(in srgb,#2E7D4F 18%,var(--line)); }
+  .blq-ahora .ic{ background:#2E7D4F; color:#fff; font-size:.5rem; }
+  .blq-ahora.hay{ background:color-mix(in srgb,var(--urgente) 7%,var(--paper)); border-color:color-mix(in srgb,var(--urgente) 35%,var(--line)); }
+  .blq-ahora.hay .ic{ background:var(--urgente); font-size:.72rem; }
+  .blq-ahora.hay .s{ color:var(--urgente); }
+  .blq-ahora .ofx-urg{ margin-top:0; background:var(--surface); }
+  .blq-ahora .ofx-urg + .ofx-urg{ margin-top:8px; }
+  .ahora-vacio{ display:flex; gap:10px; align-items:center; font-family:var(--sans); }
+  .ahora-vacio .ok{ width:30px; height:30px; border-radius:50%; background:color-mix(in srgb,#2E7D4F 14%,var(--paper)); color:#2E7D4F; display:flex; align-items:center; justify-content:center; font-weight:900; flex:0 0 auto; }
+  .ahora-vacio b{ display:block; font-size:.8rem; color:var(--ink); }
+  .ahora-vacio span{ display:block; font-size:.68rem; color:var(--ink-faint); line-height:1.35; margin-top:2px; }
+  .blq-hoy{ background:color-mix(in srgb,#C08A2E 10%,var(--paper)); border:1px solid color-mix(in srgb,#C08A2E 22%,var(--line)); }
+  .blq-hoy .ic{ background:#B7791F; color:#fff; }
+  .blq-hoy .ofx-tile{ background:var(--surface); }
+  .hoy-clima .a, .hoy-fe .a{ font-family:var(--sans); font-weight:700; color:var(--ink-faint); }
+  .hoy-sub{ font-family:var(--sans); font-size:.56rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-faint); margin:12px 2px 6px; }
+  .hoy-fe{ display:flex; align-items:center; gap:10px; width:100%; text-align:left; background:var(--surface); border:1px solid var(--line); border-left:4px solid var(--inst); border-radius:12px; padding:9px 12px; cursor:pointer; color:var(--ink); font:inherit; }
+  .hoy-fe .hr{ font-family:var(--mono); font-size:.62rem; font-weight:700; color:var(--ink); white-space:nowrap; }
+  .hoy-fe .tt{ flex:1; min-width:0; font-family:var(--sans); font-size:.78rem; font-weight:700; line-height:1.25; }
+  .hoy-fe .tt small{ display:block; font-weight:500; font-size:.64rem; color:var(--ink-faint); margin-top:2px; }
+  .blq-inst{ background:color-mix(in srgb,var(--region) 5%,var(--paper)); border:1px solid color-mix(in srgb,var(--region) 16%,var(--line)); }
+  .blq-inst .ic{ background:var(--region); color:#fff; }
+  .inst-filtro{ display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; margin:0 -14px 10px; padding:0 14px; }
+  .inst-filtro::-webkit-scrollbar{ display:none; }
+  .inst-filtro .if{ flex:0 0 auto; display:inline-flex; align-items:center; gap:5px; font-family:var(--sans); font-size:.7rem; font-weight:700; padding:6px 11px; border-radius:999px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink-soft); cursor:pointer; position:relative; }
+  .inst-filtro .if .dt{ width:8px; height:8px; border-radius:50%; background:var(--inst); }
+  .inst-filtro .if .n{ font-size:.58rem; background:var(--paper-2); border-radius:999px; padding:0 5px; color:var(--ink-faint); }
+  .inst-filtro .if .p{ position:absolute; top:-1px; right:-1px; width:8px; height:8px; border-radius:50%; background:var(--azul); border:1.5px solid var(--paper); }
+  .inst-filtro .if.on{ background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  .inst-filtro .if.on .n{ background:rgba(255,255,255,.18); color:var(--paper); }
+  .hoy-sub.inst{ margin-top:14px; }
 </style>
 </head>
 <body>
@@ -3337,7 +3377,7 @@
     let iCuerpo = -1;
     if(n.__tipo === "o") partes.push("🏷️ ESPACIO DE UN COMERCIO", "");
     else if(n.__tipo === "a") partes.push("📍 AVISO DE UN VECINO · Quitilipi", "");
-    else if(n.__tipo === "c") partes.push("📢 COMUNICADO OFICIAL", "Fonte no reescribe este texto.", "");
+    else if(n.__tipo === "c") partes.push("📢 COMUNICADO OFICIAL", "Fonte solo corrige errores de ortografía.", "");
     else if(n.__tipo === "f") partes.push("📅 FECHA · " + (n.fuente_etiqueta || "Institución"), "");
     partes.push(n.titulo || "");
     const resumen = n.resumen_corto || n.resumen_extendido || "";
@@ -3349,6 +3389,7 @@
       String(n.lugar_puntos || "").split(/\n+/).map(s=>s.trim()).filter(Boolean).forEach(l=> datos.push("📍 " + l));
       if(datos.length){ partes.push("", datos.join("\n")); iCuerpo = partes.length - 1; }
       partes.push("", "👉 Ver en Fonte: " + urlDe(n, "f"));
+      if(lineaVerif(n)) partes.push(lineaVerif(n));
       return captionConTope(partes, iCuerpo);
     }
     if(n.__tipo === "c"){
@@ -3360,7 +3401,15 @@
     if(n.accion_etiqueta && n.accion_url) partes.push("", "📎 " + n.accion_etiqueta + " → " + n.accion_url);
     if(n.fuente_etiqueta) partes.push("", "Fuente: " + n.fuente_etiqueta);
     partes.push("", "👉 Leelo completo en Fonte: " + urlDe(n, tipo));
+    if(lineaVerif(n, tipo)) partes.push(lineaVerif(n, tipo));
     return captionConTope(partes, iCuerpo);
+  }
+  // "✓ Verificá: fonte.city/v/BBDE-9B07": avisos y fechas oficiales, y noticias. No en ofertas ni avisos de vecinos.
+  function lineaVerif(n, tipo){
+    const t = (n && n.__tipo) || tipo || "n";
+    if(!(t === "c" || t === "f" || t === "n" || t === "fecha") || !n || !n.id) return "";
+    const c = codigoVerif(n);
+    return c ? "✓ Verificá: fonte.city/v/" + c : "";
   }
 
   let _fuentes = null;
@@ -3625,7 +3674,7 @@
         ctx.save(); ctx.beginPath(); ctx.roundRect(SAFE, cy0, W-2*SAFE, ch, 14); ctx.clip();
         const s = Math.max((W-2*SAFE)/im.width, ch/im.height); ctx.drawImage(im, SAFE+((W-2*SAFE)-im.width*s)/2, cy0+(ch-im.height*s)/2, im.width*s, im.height*s); ctx.restore();
       }
-      return new Promise(res=> cnv.toBlob(res, "image/jpeg", 0.92));
+      return new Promise(res=> conFranjaVerif(cnv, n).toBlob(res, "image/jpeg", 0.92));
     }
 
     if(n.__tipo === "f"){
@@ -3724,7 +3773,7 @@
           ctx.fillText("y " + L.mas + (L.mas === 1 ? " lugar más" : " lugares más") + " · ver en Fonte", ix, base); yy += vL;
         }
       }
-      return new Promise(res=> cnv.toBlob(res, "image/jpeg", 0.92));
+      return new Promise(res=> conFranjaVerif(cnv, n).toBlob(res, "image/jpeg", 0.92));
     }
     return null;
   };
@@ -3931,7 +3980,110 @@
     F("700", tlk);
     ctx.fillStyle = TXT; ctx.fillText("fonte.city", SAFE, baseLink); // marca corta: el link real va en el texto del mensaje
     try{ window.__placaNotaModo = { pedido, modo, foto: img ? img.width + "x" + img.height : "" }; }catch(e){}
-    return new Promise(res=> cnv.toBlob(res, "image/jpeg", 0.9));
+    return new Promise(res=> conFranjaVerif(cnv, n).toBlob(res, "image/jpeg", 0.9));
+  }
+
+  // ================= FRANJA DE VERIFICACIÓN (07/12) =================
+  // Debajo de cada placa va una franja fina con el código corto: "✓ Verificá en fonte.city/v/BBDE-9B07".
+  // Avisos y fechas suman "Si no aparece en Fonte, no lo publicó <institución>"; las noticias, solo el código.
+  // Feed (4:5): la imagen se alarga hacia abajo. Historia (9:16): la franja ocupa el margen libre de abajo
+  // y la imagen sigue siendo 1080x1920 (las historias tapan ese borde). Nada se dibuja encima de la placa.
+  // El código es la columna "codigo" si existe; si no, los primeros 8 caracteres del id (XXXX-XXXX).
+  const FRANJA_ALTO = 150;
+  function codigoVerif(n){
+    const guardado = String((n && n.codigo) || "").replace(/[^0-9a-f]/gi, "").toUpperCase();
+    // algunas tarjetas de fecha usan id "fecha-<uuid>"
+    const h = guardado.length === 8 ? guardado : String((n && n.id) || "").replace(/^fecha-/i, "").replace(/-/g, "").toUpperCase();
+    return /^[0-9A-F]{8}/.test(h) ? h.slice(0, 4) + "-" + h.slice(4, 8) : "";
+  }
+  function esPiezaOficial(n){ return !!n && (n.__tipo === "c" || n.__tipo === "f"); }
+  // La franja va en avisos y fechas oficiales y en noticias. Las ofertas y los avisos de vecinos no la llevan.
+  function llevaFranja(n){
+    const t = (n && n.__tipo) || "n";
+    return t === "c" || t === "f" || t === "n" || t === "fecha";
+  }
+  function nombreInstPieza(n){
+    const nom = String((n && (n.fuente_etiqueta || n.lugar || n.institucion)) || "").trim();
+    return nom || "la institución";
+  }
+  function rgbDe(d, i){ return [d[i], d[i+1], d[i+2]]; }
+  function lumRgb(c){ const l = c.map(v=>{ v/=255; return v <= 0.03928 ? v/12.92 : Math.pow(v+0.055, 2.4); }); return 0.2126*l[0] + 0.7152*l[1] + 0.0722*l[2]; }
+  function mezclaRgb(a, b, t){ return a.map((v,i)=> Math.round(v*(1-t) + b[i]*t)); }
+  // color de fondo de la parte de abajo: mediana de la última fila (sin los bordes)
+  function fondoAbajo(ctx, W, H){
+    const d = ctx.getImageData(0, H - 3, W, 1).data;
+    const px = []; for(let x = 20; x < W - 20; x += 4) px.push(rgbDe(d, x*4));
+    return [0,1,2].map(k => px.map(p=>p[k]).sort((a,b)=>a-b)[Math.floor(px.length/2)]);
+  }
+  function ultimaFilaConContenido(ctx, W, H, bg){
+    const d = ctx.getImageData(0, 0, W, H).data;
+    for(let y = H - 1; y >= 0; y--){
+      let n = 0;
+      for(let x = 0; x < W; x += 2){
+        const i = (y*W + x)*4;
+        if(Math.abs(d[i]-bg[0]) + Math.abs(d[i+1]-bg[1]) + Math.abs(d[i+2]-bg[2]) > 60){ if(++n > 2) return y; }
+      }
+    }
+    return 0;
+  }
+  function conFranjaVerif(cnv, n){
+    try{
+      if(!llevaFranja(n)) return cnv;
+      const codigo = codigoVerif(n);
+      if(!codigo) return cnv;
+      const W = cnv.width, H = cnv.height, story = H >= 1700;
+      const ctx0 = cnv.getContext("2d");
+      const bg = fondoAbajo(ctx0, W, H);
+      let altoFuente = H;
+      if(story){
+        // ¿entra la franja en el margen libre de abajo? Si no, se alarga como en feed.
+        if(H - ultimaFilaConContenido(ctx0, W, H, bg) < FRANJA_ALTO + 12) return alargarConFranja(cnv, n, codigo, bg);
+        altoFuente = H - FRANJA_ALTO;
+      }
+      const out = document.createElement("canvas"); out.width = W; out.height = story ? H : H + FRANJA_ALTO;
+      const ctx = out.getContext("2d");
+      ctx.fillStyle = "rgb(" + bg.join(",") + ")"; ctx.fillRect(0, 0, out.width, out.height);
+      ctx.drawImage(cnv, 0, 0, W, altoFuente, 0, 0, W, altoFuente);
+      dibujarFranja(ctx, W, altoFuente, FRANJA_ALTO, bg, codigo, n);
+      return out;
+    }catch(e){ return cnv; }
+  }
+  function alargarConFranja(cnv, n, codigo, bg){
+    const W = cnv.width, H = cnv.height;
+    const out = document.createElement("canvas"); out.width = W; out.height = H + FRANJA_ALTO;
+    const ctx = out.getContext("2d");
+    ctx.fillStyle = "rgb(" + bg.join(",") + ")"; ctx.fillRect(0, 0, out.width, out.height);
+    ctx.drawImage(cnv, 0, 0);
+    dibujarFranja(ctx, W, H, FRANJA_ALTO, bg, codigo, n);
+    return out;
+  }
+  function dibujarFranja(ctx, W, y0, alto, bg, codigo, n){
+    const SAFE = 96;
+    const oscuro = lumRgb(bg) < 0.2;
+    const tinta = oscuro ? [255,255,255] : [26,24,20];
+    const suave = mezclaRgb(tinta, bg, 0.28);
+    const verde = oscuro ? [127,208,154] : [46,107,69];
+    const linea = mezclaRgb(tinta, bg, 0.80);
+    const css = (c)=> "rgb(" + c.join(",") + ")";
+    ctx.fillStyle = css(linea); ctx.fillRect(SAFE, y0, W - 2*SAFE, 2);
+    const oficial = esPiezaOficial(n);
+    const nota = oficial ? "Si no aparece en Fonte, no lo publicó " + nombreInstPieza(n) : "";
+    const y1 = nota ? y0 + 50 : y0 + alto/2, y2 = y0 + 106;
+    const f1 = "600 38px 'Work Sans',sans-serif", fc = "600 40px 'IBM Plex Mono',ui-monospace,monospace";
+    const pre = "Verificá en fonte.city/v/";
+    ctx.font = f1; const w1 = ctx.measureText(pre).width;
+    ctx.font = fc; const wc = ctx.measureText(codigo).width;
+    const R = 17, total = 2*R + 18 + w1 + wc;
+    const x = (W - total)/2;
+    ctx.fillStyle = css(verde); ctx.beginPath(); ctx.arc(x + R, y1, R, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = 5; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.beginPath(); ctx.moveTo(x + R*0.52, y1 + R*0.02); ctx.lineTo(x + R*0.88, y1 + R*0.38); ctx.lineTo(x + R*1.5, y1 - R*0.36); ctx.stroke();
+    const tx = x + 2*R + 18;
+    ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    ctx.fillStyle = css(tinta); ctx.font = f1; ctx.fillText(pre, tx, y1);
+    ctx.font = fc; ctx.fillText(codigo, tx + w1, y1 + 1);
+    if(nota){ ctx.fillStyle = css(suave); ctx.font = "500 27px 'Work Sans',sans-serif"; ctx.textAlign = "center"; ctx.fillText(nota, W/2, y2); }
+    ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
   }
 
   async function generarPlaca(n){
@@ -6119,6 +6271,8 @@
     const foto = urlSegura(i.foto_url);
     return '<span class="lg" style="--inst:' + esc(col) + (foto ? ';background-image:url(\'' + esc(foto) + '\')' : '') + '">' + (foto ? "" : esc(selloDeInst(i.id, i.nombre))) + '<span class="c">✓</span>';
   }
+  // ===== Oficial en 3 bloques (Ahora · Hoy en Quitilipi · Avisos de las instituciones) =====
+  let FILTRO_INST = "";
   function pintarOficial(){
     const box = document.getElementById("panelOficial");
     if(!box) return;
@@ -6128,19 +6282,30 @@
     const vistos = comunicadosVistos();
     const pip = document.getElementById("tabOficialPip");
     if(pip) pip.classList.toggle("on", urg.some(c=> !vistos.has(String(c.id))));
-    let h = '<div class="ofx-ver"><span class="ck">✓</span><span>Lo publican las instituciones · <b>verificado por Fonte</b></span></div>';
-    // 1) urgentes
-    urg.forEach(c=>{
-      h += '<button type="button" class="ofx-urg" data-ofx-c="' + esc(c.id) + '"><div class="hd"><span class="bh">⚡ Urgente</span>'
-        + (venceDe(c) != null ? '<span class="vc">' + esc(hastaTexto(venceDe(c))) + '</span>' : '') + '</div>'
-        + '<div class="h">' + esc(c.titulo || "") + '</div>' + quienOficial(c.institucion, c.institucion_id, c) + '</button>';
-    });
-    // 2) hoy: farmacia de turno + recolección
+    const hoyIso = fechaBA(new Date(ahoraServidor()));
+    const fdia = new Intl.DateTimeFormat("es-AR",{ timeZone:"America/Argentina/Buenos_Aires", weekday:"long", day:"numeric", month:"long" }).format(new Date(ahoraServidor()));
+    let h = '<div class="ofx-ver"><span class="ck">✓</span><span>Lo publican las instituciones desde su cuenta verificada · <b>Fonte no cambia lo que dicen</b></span></div>';
+
+    // ---------- 1) AHORA ----------
+    h += '<section class="blq blq-ahora' + (urg.length ? ' hay' : '') + '"><div class="blq-h"><span class="ic">' + (urg.length ? '⚡' : '✓') + '</span><span class="t">Ahora</span>'
+      + '<span class="s">' + (urg.length ? (urg.length === 1 ? "1 aviso urgente" : urg.length + " avisos urgentes") : "sin urgencias") + '</span></div>';
+    if(urg.length){
+      urg.forEach(c=>{
+        h += '<button type="button" class="ofx-urg" data-ofx-c="' + esc(c.id) + '"><div class="hd"><span class="bh">Urgente</span>'
+          + (venceDe(c) != null ? '<span class="vc">' + esc(hastaTexto(venceDe(c))) + '</span>' : '') + '</div>'
+          + '<div class="h">' + esc(c.titulo || "") + '</div>' + quienOficial(c.institucion, c.institucion_id, c) + '</button>';
+      });
+    } else {
+      h += '<div class="ahora-vacio"><span class="ok">✓</span><div><b>No hay avisos urgentes en Quitilipi</b><span>Si se corta un servicio o hay una alerta, la vas a ver acá primero.</span></div></div>';
+    }
+    h += '</section>';
+
+    // ---------- 2) HOY EN QUITILIPI ----------
     const tiles = [];
     if(FARM.ahora && FARM.ahora.length){
       const nombres = FARM.ahora.map(f=> f.farmacia).filter(Boolean);
       tiles.push('<button type="button" class="ofx-tile" data-ofx-hoy="farmacia"><div class="l">💊 Farmacia de turno</div><div class="v">' + esc(nombres.slice(0,2).join(" + ")) + '</div>'
-        + '<div class="s">' + esc(leyendaHastaFarm(FARM.ahora[0].hasta)) + (FARM.ahora[0].direccion ? " · " + esc(FARM.ahora[0].direccion) : "") + '</div><div class="a">Ver cronograma ›</div></button>');
+        + '<div class="s">' + esc(leyendaHastaFarm(FARM.ahora[0].hasta)) + '</div><div class="a">Ver cronograma ›</div></button>');
     } else {
       tiles.push('<button type="button" class="ofx-tile gris" data-ofx-hoy="farmacia"><div class="l">💊 Farmacia de turno</div><div class="v">' + (FARM.ok ? "Sin turno cargado ahora" : "Cronograma") + '</div><div class="a">Ver cronograma ›</div></button>');
     }
@@ -6150,57 +6315,62 @@
       if(mio){
         const e = estadoRec(mio.valor);
         const ic = e.tipo === "si" ? '<span class="ok">✓</span>' : e.tipo === "paso" ? '<span class="ok paso">✓</span>' : '';
-        tiles.push('<button type="button" class="ofx-tile ofx-rec' + (e.tipo === "si" ? "" : " gris") + '" data-ofx-barrio="1"><div class="l">🗑 ¿Pasa hoy por tu barrio?</div>'
+        tiles.push('<button type="button" class="ofx-tile ofx-rec' + (e.tipo === "si" ? "" : " gris") + '" data-ofx-barrio="1"><div class="l">🗑 Recolección</div>'
           + '<div class="v">' + ic + '<span>' + esc(e.v) + '</span></div>' + (e.s ? '<div class="s">' + esc(e.s) + '</div>' : '')
-          + '<div class="br">📍 ' + esc(mio.clave) + ' ▾</div><div class="a">Cambiar barrio ›</div></button>');
+          + '<div class="br">📍 ' + esc(mio.clave) + ' ▾</div></button>');
       } else {
-        const n = rec.hoy.length;
-        tiles.push('<button type="button" class="ofx-tile ofx-rec" data-ofx-barrio="1"><div class="l">🗑 ¿Pasa hoy por tu barrio?</div>'
-          + '<div class="v"><span>Elegí tu barrio</span></div><div class="s">' + esc(n ? "Hoy pasa por " + n + (n === 1 ? " zona" : " zonas") : "Hoy no hay recolección cargada") + '</div>'
-          + '<div class="br">📍 Elegir barrio ▾</div><div class="a">Te decimos si pasa hoy ›</div></button>');
+        tiles.push('<button type="button" class="ofx-tile ofx-rec" data-ofx-barrio="1"><div class="l">🗑 Recolección</div><div class="v"><span>¿Pasa hoy por tu barrio?</span></div><div class="br">📍 Elegir barrio ▾</div></button>');
       }
     }
-    h += '<div class="ofx-eb"><span class="t">Hoy</span><span class="ln"></span></div><div class="ofx-grid">' + tiles.join("") + '</div>';
-    // 3) avisos oficiales
-    h += '<div class="ofx-eb"><span class="t">Avisos oficiales</span><span class="ln"></span>' + (vig.length ? '<button type="button" class="m" data-ofx-todos="1">Ver todos ›</button>' : '') + '</div>';
-    if(avisos.length){
-      h += '<div class="ofx-list">' + avisos.slice(0, 5).map(c=>
+    h += '<section class="blq blq-hoy"><div class="blq-h"><span class="ic">☀</span><span class="t">Hoy en Quitilipi</span><span class="s">' + esc(fdia) + '</span></div>';
+    h += '<div class="ofx-grid">' + tiles.join("") + '</div>';
+    const fechasHoy = (FECHAS_INST||[]).filter(f=> String(f.fecha) === hoyIso);
+    if(fechasHoy.length){
+      h += '<div class="hoy-sub">Con fecha hoy</div>' + fechasHoy.map(f=>{
+        const inst = (INSTITUCIONES||[]).find(x=> String(x.id) === String(f.institucion_id)) || {};
+        return '<button type="button" class="hoy-fe" data-ofx-f="' + esc(f.id) + '" style="--inst:' + esc(colorInstVisible(f.institucion_id, inst.nombre || "", inst.color)) + '"><span class="hr">' + esc(f.horario || "Hoy") + '</span><span class="tt">' + esc(f.titulo || "") + '<small>' + esc([inst.nombre, String(f.lugar||"").split(/\n+/)[0]].filter(Boolean).join(" · ")) + '</small></span><span class="a">›</span></button>';
+      }).join("");
+    }
+    h += '</section>';
+
+    // ---------- 3) AVISOS DE LAS INSTITUCIONES ----------
+    const insts = INSTITUCIONES || [];
+    const fechasProx = (FECHAS_INST||[]).filter(f=> String(f.fecha) > hoyIso).sort((a,b)=> String(a.fecha).localeCompare(String(b.fecha)));
+    const deInst = (x)=> !FILTRO_INST || String(x.institucion_id) === FILTRO_INST;
+    const avF = avisos.filter(deInst), feF = fechasProx.filter(deInst).slice(0, 4);
+    h += '<section class="blq blq-inst"><div class="blq-h"><span class="ic">🏛</span><span class="t">Avisos de las instituciones</span>' + (vig.length ? '<button type="button" class="m" data-ofx-todos="1">Ver todos ›</button>' : '') + '</div>';
+    h += '<div class="inst-filtro"><button type="button" class="if' + (FILTRO_INST ? '' : ' on') + '" data-ofx-filtro="">Todas</button>' + insts.map(i=>{
+      const n = avisos.filter(c=> String(c.institucion_id) === String(i.id)).length + fechasProx.filter(f=> String(f.institucion_id) === String(i.id)).length;
+      const nuevo = comunicadosDe(i.id).some(c=> comunicadoVigente(c) && !vistos.has(String(c.id)));
+      return '<button type="button" class="if' + (FILTRO_INST === String(i.id) ? ' on' : '') + '" data-ofx-filtro="' + esc(i.id) + '" style="--inst:' + esc(colorInstVisible(i.id, i.nombre, i.color)) + '"><span class="dt"></span>' + esc(i.nombre || "") + (n ? '<span class="n">' + n + '</span>' : '') + (nuevo ? '<span class="p"></span>' : '') + '</button>';
+    }).join("") + '</div>';
+    if(avF.length){
+      h += '<div class="ofx-list">' + avF.slice(0, 6).map(c=>
         '<button type="button" class="ofx-it" data-ofx-c="' + esc(c.id) + '">' + quienOficial(c.institucion, c.institucion_id, c)
         + '<div class="h">' + esc(c.titulo || "") + (vistos.has(String(c.id)) ? "" : ' <span class="nuevo" aria-label="nuevo"></span>') + '</div>'
-        + '<div class="mt">' + esc(tiempoDesde(c.created_at)) + '</div></button>').join("") + '</div>';
+        + '<div class="mt">' + esc(tiempoDesde(c.created_at)) + (c.editado_at ? ' · corregido' : '') + '</div></button>').join("") + '</div>';
     } else {
-      h += '<div class="ofx-vacio">' + (urg.length ? "No hay otros avisos vigentes." : "Por ahora no hay avisos vigentes. Cuando una institución publique algo, lo vas a ver acá.") + '</div>';
+      const ni = FILTRO_INST ? ((insts.find(x=> String(x.id) === FILTRO_INST) || {}).nombre || "Esta institución") : "";
+      h += '<div class="ofx-vacio">' + (FILTRO_INST ? esc(ni) + " no tiene avisos vigentes." : "No hay otros avisos vigentes.") + '</div>';
     }
-    // 4) próximas fechas
-    const fechas = (FECHAS_INST||[]).slice().sort((a,b)=> String(a.fecha).localeCompare(String(b.fecha))).slice(0, 4);
-    if(fechas.length){
-      h += '<div class="ofx-eb"><span class="t">Próximas fechas</span><span class="ln"></span></div><div class="ofx-list">' + fechas.map(f=>{
-        const inst = (INSTITUCIONES||[]).find(x=> String(x.id) === String(f.institucion_id)) || {};
-        const p = partesFechaFlyer(f.fecha);
-        const cd = diasHasta(f.fecha);
+    if(feF.length){
+      h += '<div class="hoy-sub inst">Próximas fechas</div><div class="ofx-list">' + feF.map(f=>{
+        const inst = insts.find(x=> String(x.id) === String(f.institucion_id)) || {};
+        const p = partesFechaFlyer(f.fecha); const cd = diasHasta(f.fecha);
         return '<button type="button" class="ofx-fe" data-ofx-f="' + esc(f.id) + '" style="--inst:' + esc(colorInstVisible(f.institucion_id, inst.nombre || "", inst.color)) + '">'
           + '<span class="dt"><div class="m">' + esc(p.mes.slice(0,3)) + '</div><div class="d">' + esc(p.dia) + '</div></span>'
-          + '<span style="min-width:0"><div class="tt">' + esc(f.titulo || "Fecha") + '</div><div class="ss">' + esc([inst.nombre, f.horario, String(f.lugar||"").split(/\n+/)[0]].filter(Boolean).join(" · ")) + '</div></span>'
+          + '<span style="min-width:0"><div class="tt">' + esc(f.titulo || "Fecha") + '</div><div class="ss">' + esc([inst.nombre, f.horario].filter(Boolean).join(" · ")) + '</div></span>'
           + (cd ? '<span class="cd">' + esc(cd) + '</span>' : '') + '</button>';
       }).join("") + '</div>';
     }
-    // 5) instituciones verificadas
-    if((INSTITUCIONES||[]).length){
-      h += '<div class="ofx-eb"><span class="t">Instituciones verificadas</span><span class="ln"></span></div><div class="ofx-insts">'
-        + INSTITUCIONES.map(i=>{
-          const nuevo = comunicadosDe(i.id).some(c=> comunicadoVigente(c) && !vistos.has(String(c.id)));
-          return '<button type="button" class="ofx-in" data-ofx-i="' + esc(i.id) + '">' + logoInstHtml(i) + (nuevo ? '<span class="p"></span>' : '') + '</span><span class="nm">' + esc(i.nombre || "") + '</span></button>';
-        }).join("") + '</div>';
-    }
-    // 6) teléfonos útiles: solo los que están cargados (nunca se inventan)
-    const tels = (INSTITUCIONES||[]).map(i=> ({ i, tel: telLink(i.guardia) || telLink(i.telefono) })).filter(x=> x.tel);
-    if(tels.length){
-      h += '<div class="ofx-eb"><span class="t">Teléfonos útiles</span><span class="ln"></span></div>' + tels.map(x=>
-        '<div class="ofx-tel"><div><div class="tt">' + esc(x.i.nombre || "") + '</div><div class="ss">' + esc(x.i.horario || (telLink(x.i.guardia) ? "Guardia" : "")) + '</div></div><a href="' + esc(x.tel) + '">Llamar</a></div>').join("");
-    }
-    // (paso 4: "Avisos por WhatsApp" — todavía no se muestra)
+    // ("Ver la página de X": cuando exista la página de institución)
+    h += '</section>';
     box.innerHTML = h;
   }
+  document.getElementById("panelOficial").addEventListener("click", (e)=>{
+    const t = e.target.closest("[data-ofx-filtro]"); if(!t) return;
+    e.stopPropagation(); FILTRO_INST = t.dataset.ofxFiltro || ""; pintarOficial();
+  }, true);
   document.getElementById("panelOficial").addEventListener("click", (e)=>{
     const t = e.target.closest("[data-ofx-c],[data-ofx-f],[data-ofx-i],[data-ofx-hoy],[data-ofx-rec],[data-ofx-barrio],[data-ofx-todos]");
     if(!t) return;

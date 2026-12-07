@@ -3127,7 +3127,8 @@
 
     const logoSq = document.getElementById("ciudadLogoSq");
     if(logoSq){
-      const letra = (inst.sello || nombre || "?").trim().slice(0, 1).toUpperCase() || "?";
+      // dos letras como en la app ("Hospital" → "HO"); selloDeInst está más abajo, pero se declara como función y ya existe acá
+      const letra = (typeof selloDeInst === "function" ? selloDeInst(inst.id, nombre) : (inst.sello || nombre || "?").trim().slice(0, 2).toUpperCase()) || "?";
       if(inst.foto_url){
         logoSq.innerHTML = '<img src="'+escA(urlSegura(inst.foto_url))+'" alt="">';
       } else {
@@ -5124,7 +5125,7 @@
     let iCuerpo = -1;
     // Aclaramos arriba de todo qué es, para que nadie lo confunda con una noticia.
     if(n.__tipo === "o") partes.push("🏷️ ESPACIO DE UN COMERCIO", "");
-    else if(n.__tipo === "c") partes.push("📢 COMUNICADO OFICIAL", "Fonte no reescribe este texto.", "");
+    else if(n.__tipo === "c") partes.push("📢 COMUNICADO OFICIAL", "Fonte solo corrige errores de ortografía.", "");
     else if(n.__tipo === "a") partes.push("📍 AVISO DE UN VECINO", "");
     else if(n.__tipo === "f") partes.push("📅 FECHA · " + (n.fuente_etiqueta || "Institución"), "");
     partes.push(n.titulo || "");
@@ -5154,7 +5155,15 @@
     } else {
       partes.push("", "👉 Leelo completo en Fonte: " + urlDe(n, n.__tipo));
     }
+    if(lineaVerif(n)) partes.push(lineaVerif(n));
     return captionConTope(partes, iCuerpo);
+  }
+  // "✓ Verificá: fonte.city/v/BBDE-9B07": avisos y fechas oficiales, y noticias. No en ofertas ni avisos de vecinos.
+  function lineaVerif(n){
+    const t = (n && n.__tipo) || "n";
+    if(!(t === "c" || t === "f" || t === "n" || t === "fecha") || !n || !n.id) return "";
+    const c = codigoVerif(n);
+    return c ? "✓ Verificá: fonte.city/v/" + c : "";
   }
 
   // Dibuja la placa 1080x1920. Si no hay foto usa el diseño tipográfico.
@@ -5490,7 +5499,7 @@
         ctx.save(); ctx.beginPath(); ctx.roundRect(SAFE, cy0, W-2*SAFE, ch, 14); ctx.clip();
         const s = Math.max((W-2*SAFE)/im.width, ch/im.height); ctx.drawImage(im, SAFE+((W-2*SAFE)-im.width*s)/2, cy0+(ch-im.height*s)/2, im.width*s, im.height*s); ctx.restore();
       }
-      return new Promise(res=> cnv.toBlob(res, "image/jpeg", 0.92));
+      return new Promise(res=> conFranjaVerif(cnv, n).toBlob(res, "image/jpeg", 0.92));
     }
 
     if(n.__tipo === "f"){
@@ -5589,7 +5598,7 @@
           ctx.fillText("y " + L.mas + (L.mas === 1 ? " lugar más" : " lugares más") + " · ver en Fonte", ix, base); yy += vL;
         }
       }
-      return new Promise(res=> cnv.toBlob(res, "image/jpeg", 0.92));
+      return new Promise(res=> conFranjaVerif(cnv, n).toBlob(res, "image/jpeg", 0.92));
     }
     return null;
   };
@@ -5796,7 +5805,110 @@
     F("700", tlk);
     ctx.fillStyle = TXT; ctx.fillText("fonte.city", SAFE, baseLink); // marca corta: el link real va en el texto del mensaje
     try{ window.__placaNotaModo = { pedido, modo, foto: img ? img.width + "x" + img.height : "" }; }catch(e){}
-    return new Promise(res=> cnv.toBlob(res, "image/jpeg", 0.9));
+    return new Promise(res=> conFranjaVerif(cnv, n).toBlob(res, "image/jpeg", 0.9));
+  }
+
+  // ================= FRANJA DE VERIFICACIÓN (07/12) =================
+  // Debajo de cada placa va una franja fina con el código corto: "✓ Verificá en fonte.city/v/BBDE-9B07".
+  // Avisos y fechas suman "Si no aparece en Fonte, no lo publicó <institución>"; las noticias, solo el código.
+  // Feed (4:5): la imagen se alarga hacia abajo. Historia (9:16): la franja ocupa el margen libre de abajo
+  // y la imagen sigue siendo 1080x1920 (las historias tapan ese borde). Nada se dibuja encima de la placa.
+  // El código es la columna "codigo" si existe; si no, los primeros 8 caracteres del id (XXXX-XXXX).
+  const FRANJA_ALTO = 150;
+  function codigoVerif(n){
+    const guardado = String((n && n.codigo) || "").replace(/[^0-9a-f]/gi, "").toUpperCase();
+    // algunas tarjetas de fecha usan id "fecha-<uuid>"
+    const h = guardado.length === 8 ? guardado : String((n && n.id) || "").replace(/^fecha-/i, "").replace(/-/g, "").toUpperCase();
+    return /^[0-9A-F]{8}/.test(h) ? h.slice(0, 4) + "-" + h.slice(4, 8) : "";
+  }
+  function esPiezaOficial(n){ return !!n && (n.__tipo === "c" || n.__tipo === "f"); }
+  // La franja va en avisos y fechas oficiales y en noticias. Las ofertas y los avisos de vecinos no la llevan.
+  function llevaFranja(n){
+    const t = (n && n.__tipo) || "n";
+    return t === "c" || t === "f" || t === "n" || t === "fecha";
+  }
+  function nombreInstPieza(n){
+    const nom = String((n && (n.fuente_etiqueta || n.lugar || n.institucion)) || "").trim();
+    return nom || "la institución";
+  }
+  function rgbDe(d, i){ return [d[i], d[i+1], d[i+2]]; }
+  function lumRgb(c){ const l = c.map(v=>{ v/=255; return v <= 0.03928 ? v/12.92 : Math.pow(v+0.055, 2.4); }); return 0.2126*l[0] + 0.7152*l[1] + 0.0722*l[2]; }
+  function mezclaRgb(a, b, t){ return a.map((v,i)=> Math.round(v*(1-t) + b[i]*t)); }
+  // color de fondo de la parte de abajo: mediana de la última fila (sin los bordes)
+  function fondoAbajo(ctx, W, H){
+    const d = ctx.getImageData(0, H - 3, W, 1).data;
+    const px = []; for(let x = 20; x < W - 20; x += 4) px.push(rgbDe(d, x*4));
+    return [0,1,2].map(k => px.map(p=>p[k]).sort((a,b)=>a-b)[Math.floor(px.length/2)]);
+  }
+  function ultimaFilaConContenido(ctx, W, H, bg){
+    const d = ctx.getImageData(0, 0, W, H).data;
+    for(let y = H - 1; y >= 0; y--){
+      let n = 0;
+      for(let x = 0; x < W; x += 2){
+        const i = (y*W + x)*4;
+        if(Math.abs(d[i]-bg[0]) + Math.abs(d[i+1]-bg[1]) + Math.abs(d[i+2]-bg[2]) > 60){ if(++n > 2) return y; }
+      }
+    }
+    return 0;
+  }
+  function conFranjaVerif(cnv, n){
+    try{
+      if(!llevaFranja(n)) return cnv;
+      const codigo = codigoVerif(n);
+      if(!codigo) return cnv;
+      const W = cnv.width, H = cnv.height, story = H >= 1700;
+      const ctx0 = cnv.getContext("2d");
+      const bg = fondoAbajo(ctx0, W, H);
+      let altoFuente = H;
+      if(story){
+        // ¿entra la franja en el margen libre de abajo? Si no, se alarga como en feed.
+        if(H - ultimaFilaConContenido(ctx0, W, H, bg) < FRANJA_ALTO + 12) return alargarConFranja(cnv, n, codigo, bg);
+        altoFuente = H - FRANJA_ALTO;
+      }
+      const out = document.createElement("canvas"); out.width = W; out.height = story ? H : H + FRANJA_ALTO;
+      const ctx = out.getContext("2d");
+      ctx.fillStyle = "rgb(" + bg.join(",") + ")"; ctx.fillRect(0, 0, out.width, out.height);
+      ctx.drawImage(cnv, 0, 0, W, altoFuente, 0, 0, W, altoFuente);
+      dibujarFranja(ctx, W, altoFuente, FRANJA_ALTO, bg, codigo, n);
+      return out;
+    }catch(e){ return cnv; }
+  }
+  function alargarConFranja(cnv, n, codigo, bg){
+    const W = cnv.width, H = cnv.height;
+    const out = document.createElement("canvas"); out.width = W; out.height = H + FRANJA_ALTO;
+    const ctx = out.getContext("2d");
+    ctx.fillStyle = "rgb(" + bg.join(",") + ")"; ctx.fillRect(0, 0, out.width, out.height);
+    ctx.drawImage(cnv, 0, 0);
+    dibujarFranja(ctx, W, H, FRANJA_ALTO, bg, codigo, n);
+    return out;
+  }
+  function dibujarFranja(ctx, W, y0, alto, bg, codigo, n){
+    const SAFE = 96;
+    const oscuro = lumRgb(bg) < 0.2;
+    const tinta = oscuro ? [255,255,255] : [26,24,20];
+    const suave = mezclaRgb(tinta, bg, 0.28);
+    const verde = oscuro ? [127,208,154] : [46,107,69];
+    const linea = mezclaRgb(tinta, bg, 0.80);
+    const css = (c)=> "rgb(" + c.join(",") + ")";
+    ctx.fillStyle = css(linea); ctx.fillRect(SAFE, y0, W - 2*SAFE, 2);
+    const oficial = esPiezaOficial(n);
+    const nota = oficial ? "Si no aparece en Fonte, no lo publicó " + nombreInstPieza(n) : "";
+    const y1 = nota ? y0 + 50 : y0 + alto/2, y2 = y0 + 106;
+    const f1 = "600 38px 'Work Sans',sans-serif", fc = "600 40px 'IBM Plex Mono',ui-monospace,monospace";
+    const pre = "Verificá en fonte.city/v/";
+    ctx.font = f1; const w1 = ctx.measureText(pre).width;
+    ctx.font = fc; const wc = ctx.measureText(codigo).width;
+    const R = 17, total = 2*R + 18 + w1 + wc;
+    const x = (W - total)/2;
+    ctx.fillStyle = css(verde); ctx.beginPath(); ctx.arc(x + R, y1, R, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = 5; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.beginPath(); ctx.moveTo(x + R*0.52, y1 + R*0.02); ctx.lineTo(x + R*0.88, y1 + R*0.38); ctx.lineTo(x + R*1.5, y1 - R*0.36); ctx.stroke();
+    const tx = x + 2*R + 18;
+    ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    ctx.fillStyle = css(tinta); ctx.font = f1; ctx.fillText(pre, tx, y1);
+    ctx.font = fc; ctx.fillText(codigo, tx + w1, y1 + 1);
+    if(nota){ ctx.fillStyle = css(suave); ctx.font = "500 27px 'Work Sans',sans-serif"; ctx.textAlign = "center"; ctx.fillText(nota, W/2, y2); }
+    ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
   }
 
   async function generarPlaca(n){

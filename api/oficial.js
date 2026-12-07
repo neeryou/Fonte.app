@@ -30,9 +30,22 @@ function recortar(s, max){
   return t.length > max ? t.slice(0, max - 1).replace(/\s+\S*$/, "") + "…" : t;
 }
 function colorValido(c){ return /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(String(c || "").trim()) ? String(c).trim() : ""; }
+// Igual que la app (siglaDe en index.html): una sola palabra → sus 2 primeras letras ("Hospital" → "HO").
 function siglaDe(nombre){
-  const pal = String(nombre || "").replace(/\b(de|del|la|las|el|los|y)\b/gi, " ").split(/\s+/).filter(Boolean);
-  return (pal.slice(0, 2).map(p => p[0]).join("") || "IN").toUpperCase();
+  const pal = String(nombre || "").replace(/\b(de|del|la|el|los|las|y)\b/gi, " ").trim().split(/\s+/).filter(Boolean);
+  if(!pal.length) return "··";
+  if(pal.length === 1) return pal[0].slice(0, 2).toUpperCase();
+  return (pal[0][0] + pal[1][0]).toUpperCase();
+}
+// Color por tipo, igual que la app: si la institución no tiene color cargado (Hospital → verde salud).
+const COLOR_TIPO = { salud:"#2F6B45", municipio:"#5C5A54", seguridad:"#1B3A5C", educacion:"#63528C",
+  cultura:"#9C7038", deporte:"#8A4A2A", social:"#3E6B8A", otro:"#5A5346" };
+function colorPorDefectoInst(inst, nombre){
+  const nom = String((inst && inst.nombre) || nombre || "").toLowerCase();
+  if(/bombero/.test(nom)) return "#B7791F";
+  if(/polic|comis/.test(nom)) return "#1B3A5C";
+  if(inst && COLOR_TIPO[inst.tipo]) return COLOR_TIPO[inst.tipo];
+  return "";
 }
 function hoyIso(){ return new Intl.DateTimeFormat("en-CA", { timeZone: ZONA }).format(new Date()); }
 // "vie 14 nov · 18:40"
@@ -189,7 +202,26 @@ h1{ font-family:var(--serif); font-weight:700; font-size:1.45rem; line-height:1.
 .estado p{ font-family:var(--sans); font-size:.8rem; color:var(--ink-soft); margin:0 0 16px; line-height:1.45; }
 .toast{ position:fixed; left:50%; bottom:22px; transform:translateX(-50%) translateY(80px); background:var(--ink); color:var(--paper); font-family:var(--sans); font-size:.78rem; font-weight:700; padding:10px 16px; border-radius:999px; transition:transform .25s ease, opacity .25s ease; z-index:9; opacity:0; visibility:hidden; }
 .toast.on{ transform:translateX(-50%) translateY(0); opacity:1; visibility:visible; }
+/* ===== /v/<código>: bloque "Este aviso es auténtico" y "No encontramos este código" ===== */
+.auth{ margin:12px 18px 0; border-radius:14px; background:color-mix(in srgb,#2E7D4F 8%,var(--surface)); border:1.5px solid color-mix(in srgb,#2E7D4F 40%,var(--line)); padding:14px; font-family:var(--sans); }
+.auth .ah{ display:flex; gap:11px; align-items:center; }
+.auth .big{ width:38px; height:38px; border-radius:50%; background:#2E7D4F; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:1.05rem; flex:0 0 auto; }
+.auth .ah b{ display:block; font-size:1rem; color:var(--ink); font-family:var(--serif); }
+.auth .ah span.big{ color:#fff; font-size:1.05rem; margin:0; }
+.auth .ah div span{ display:block; font-size:.74rem; color:var(--ink-soft); margin-top:1px; line-height:1.35; }
+.auth dl{ margin:12px 0 0; display:grid; grid-template-columns:auto 1fr; gap:6px 12px; font-size:.72rem; }
+.auth dt{ color:var(--ink-faint); font-weight:600; }
+.auth dd{ margin:0; color:var(--ink); font-weight:600; }
+.auth dd code{ font-family:var(--mono); font-size:.78rem; font-weight:700; background:var(--surface); border:1px solid var(--line-strong); padding:1px 6px; border-radius:6px; }
+.auth .how{ margin-top:12px; padding-top:10px; border-top:1px solid color-mix(in srgb,#2E7D4F 22%,var(--line)); font-size:.68rem; color:var(--ink-soft); line-height:1.45; }
+.auth .how b{ color:var(--ink); }
+.auth.mal{ background:color-mix(in srgb,#A8382C 7%,var(--surface)); border-color:color-mix(in srgb,#A8382C 45%,var(--line)); }
+.auth.mal .big{ background:#A8382C; }
+.auth.mal .how{ border-color:color-mix(in srgb,#A8382C 25%,var(--line)); }
+.auth code{ white-space:nowrap; }
+.auth .otro{ display:block; margin-top:6px; color:var(--ink); text-decoration:underline; }
 `;
+
 
 function cabecera(o){
   const titulo = o.titulo || "Fonte · Quitilipi";
@@ -295,7 +327,7 @@ function bloqueCorreccion(r){
 function paginaAviso(o){
   const { tipo, r, inst, items } = o;
   const nombreInst = (inst && inst.nombre) || r.institucion || "Institución";
-  const color = colorValido((inst && inst.color) || r.color);
+  const color = colorValido((inst && inst.color) || r.color) || colorPorDefectoInst(inst, nombreInst);
   const sello = String((inst && inst.sello) || r.sello || siglaDe(nombreInst)).slice(0, 4).toUpperCase();
   const logoUrl = urlSegura(inst && inst.foto_url);
   const ruta = tipo === "f" ? "fecha" : "aviso";
@@ -336,6 +368,7 @@ function paginaAviso(o){
 
   return cabecera({ titulo, descripcion: recortar(desc, 200), url, imagen: foto, imagenAlt: titulo, publicado })
     + `<div class="origen">Página oficial en Fonte · no hace falta descargar nada</div>`
+    + (o.auth || "")
     + (vencidoTxt ? `<div class="vencido"><b>${tipo === "f" ? "Esta fecha ya pasó" : "Este aviso ya no está vigente"}</b><span>${esc(vencidoTxt)}</span></div>` : "")
     + `<article class="card post${vencidoTxt ? " apagado" : ""}"${color ? ` style="--inst:${color}"` : ""}>
   <div class="post-head">
@@ -362,13 +395,186 @@ function enviar(res, status, html, cache){
   res.end(html);
 }
 
+
+// ================= /v/<código> (07/12) =================
+// fonte.city/v/BBDE-9B07 → la página del aviso/fecha/noticia con ese código, con el bloque
+// "Este aviso es auténtico". El código son los primeros 8 caracteres del id (XXXX-XXXX).
+// Si la base tiene la columna "codigo" (migración no aplicada todavía) se busca por ella;
+// si no, se busca por el comienzo del id (rango de uuid). Solo lectura.
+function normalizarCodigo(c){
+  let h = String(c || "").trim();
+  try{ h = decodeURIComponent(h); }catch(e){}
+  h = h.replace(/[^0-9a-z]/gi, "").toUpperCase();
+  return /^[0-9A-F]{8}$/.test(h) ? h.slice(0, 4) + "-" + h.slice(4) : "";
+}
+function codigoDeId(id){
+  const h = String(id || "").replace(/-/g, "").toUpperCase();
+  return h.slice(0, 4) + "-" + h.slice(4, 8);
+}
+async function buscarPorPrefijo(tabla, codigo, extra){
+  const h = codigo.replace("-", "").toLowerCase();
+  const rango = "&id=gte." + h + "-0000-0000-0000-000000000000&id=lte." + h + "-ffff-ffff-ffff-ffffffffffff";
+  try{
+    const arr = await leer("/rest/v1/" + tabla + "?select=*" + rango + (extra || "") + "&limit=3");
+    return Array.isArray(arr) ? arr : [];
+  }catch(e){
+    if(e.status && e.status < 500) return [];
+    throw e;
+  }
+}
+async function buscarPorCodigo(codigo){
+  const porColumna = async (tabla, extra)=>{
+    try{
+      const arr = await leer("/rest/v1/" + tabla + "?select=*&codigo=eq." + encodeURIComponent(codigo) + (extra || "") + "&limit=3");
+      return Array.isArray(arr) ? arr : [];
+    }catch(e){ return []; } // la columna todavía no existe → alcanza con el comienzo del id
+  };
+  const unir = (a, b)=>{ const v = new Set(a.map(x => x.id)); return a.concat(b.filter(x => !v.has(x.id))); };
+  const [comsP, fechasP, notas, comsC, fechasC] = await Promise.all([
+    buscarPorPrefijo("comunicados", codigo),
+    buscarPorPrefijo("institucion_fechas", codigo, "&activa=eq.true"),
+    buscarPorPrefijo("noticias", codigo, "&publicada=eq.true"),
+    porColumna("comunicados"),
+    porColumna("institucion_fechas", "&activa=eq.true"),
+  ]);
+  const coms = unir(comsP, comsC), fechas = unir(fechasP, fechasC);
+  const lista = [];
+  coms.forEach(r => lista.push({ tipo:"c", r }));
+  fechas.forEach(r => lista.push({ tipo:"f", r }));
+  notas.forEach(r => lista.push({ tipo:"n", r }));
+  return lista;
+}
+
+function vigenciaTexto(tipo, r){
+  if(tipo === "f"){
+    if(!r.fecha) return "";
+    const paso = r.fecha < hoyIso();
+    return (paso ? "fue el " : "el ") + fechaLarga(r.fecha) + (r.horario ? " · " + esc(r.horario) : "");
+  }
+  let ms = null;
+  if(r.vence_at && !isNaN(Date.parse(r.vence_at))) ms = Date.parse(r.vence_at);
+  else if(r.created_at && !isNaN(Date.parse(r.created_at))) ms = Date.parse(r.created_at) + HORAS_PORTADA * 3600000;
+  if(ms == null) return "";
+  return (ms < Date.now() ? "venció " : "hasta ") + fechaHora(new Date(ms).toISOString());
+}
+function cambiosTexto(r){
+  if(!Object.prototype.hasOwnProperty.call(r, "editado_at")) return "";
+  if(!r.editado_at) return "sin cambios desde que se publicó";
+  return "corregido " + esc(fechaHora(r.editado_at)) + (r.nota_correccion ? ", con su nota · ver abajo" : "");
+}
+
+// bloque = { tipo, r, inst, otros:[{tipo,r,nombre}] }
+function bloqueAutentico(b){
+  const { tipo, r, inst } = b;
+  const codigo = codigoDeId(r.id);
+  const guardado = normalizarCodigo(r.codigo);
+  const cod = guardado || codigo;
+  let titulo, sub, como;
+  const filas = [];
+  if(tipo === "n"){
+    const fuente = String(r.fuente_etiqueta || "").trim();
+    titulo = "Esta noticia está publicada en Fonte";
+    sub = fuente ? "Noticia de " + esc(fuente) + "." : "Noticia publicada en Fonte.";
+    const pub = r.published_at || r.created_at;
+    filas.push(["Código", `<code>${esc(cod)}</code> · el mismo de la placa`]);
+    if(pub) filas.push(["Publicado", esc(fechaHora(pub)) + " (hora de Quitilipi)"]);
+    como = `<b>¿Te llegó una imagen con esta noticia?</b> Compará con lo que dice acá. Si no coincide, pudo haber sido editada.`;
+  } else {
+    const nombreInst = (inst && inst.nombre) || r.institucion || "la institución";
+    const que = tipo === "f" ? "Esta fecha es auténtica" : "Este aviso es auténtico";
+    titulo = que;
+    sub = `Lo publicó <b style="display:inline;font-family:var(--sans);font-size:inherit">${esc(nombreInst)}</b> desde su cuenta verificada en Fonte.`;
+    filas.push(["Código", `<code>${esc(cod)}</code> · el mismo de la placa`]);
+    if(r.created_at) filas.push(["Publicado", esc(fechaHora(r.created_at)) + " (hora de Quitilipi)"]);
+    const vig = vigenciaTexto(tipo, r);
+    if(vig) filas.push([tipo === "f" ? "Cuándo" : "Vigente", vig]);
+    const cam = cambiosTexto(r);
+    if(cam) filas.push(["Cambios", cam]);
+    como = `<b>¿Te llegó una imagen o un mensaje?</b> Compará con lo que dice acá. Si no coincide, no lo publicó ${esc(nombreInst)}. Fonte comprueba que la cuenta es de la institución y solo corrige errores de ortografía: no cambia datos, fechas ni horarios.`;
+  }
+  const otros = (b.otros || []).map(o => {
+    const href = o.tipo === "n" ? "/?n=" + encodeURIComponent(o.r.id) : "/" + (o.tipo === "f" ? "fecha" : "aviso") + "/" + encodeURIComponent(o.r.id);
+    return `<a class="otro" href="${esc(href)}">${esc(o.r.titulo || "Otra publicación")} ›</a>`;
+  }).join("");
+  return `<div class="auth">
+  <div class="ah"><span class="big">✓</span><div><b>${titulo}</b><span>${sub}</span></div></div>
+  <dl>
+    ${filas.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("\n    ")}
+  </dl>
+  <div class="how">${como}${otros ? `<div style="margin-top:8px"><b>Este código también coincide con:</b>${otros}</div>` : ""}</div>
+</div>`;
+}
+
+function paginaCodigoNoEsta(codigoMostrado, items){
+  // guion que no se corta (U+2011), para que el código quede en una sola línea
+  const cod = codigoMostrado ? ` <code style="font-family:var(--mono);font-weight:700">${esc(codigoMostrado).replace(/-/g, "\u2011")}</code>` : "";
+  return cabecera({ titulo: "No encontramos este código · Fonte", descripcion: "Si te lo mandaron como aviso oficial, desconfiá.", noindex: true })
+    + `<div class="origen">Página oficial en Fonte · no hace falta descargar nada</div>
+<div class="auth mal">
+  <div class="ah"><span class="big">!</span><div><b>No encontramos este código</b><span>${codigoMostrado ? "Ningún aviso de Fonte tiene el código" + cod + "." : "El código tiene 8 letras y números, como en la placa."}</span></div></div>
+  <div class="how"><b>Si te lo mandaron como aviso oficial, desconfiá.</b> Revisá que el código esté bien escrito (son 8 letras y números, como en la placa) o mirá los avisos vigentes de cada institución en Fonte.</div>
+</div>
+<div class="acts" style="grid-template-columns:1fr"><a class="btn ink" href="/">Ver avisos oficiales de hoy</a></div>`
+    + listaHoy(items) + PIE + "</body></html>";
+}
+
+function paginaNoticiaVerif(r, auth, items){
+  const titulo = r.titulo || "Noticia";
+  const foto = urlSegura(r.imagen_url);
+  const fuente = String(r.fuente_etiqueta || "").trim();
+  const texto = String(r.resumen_extendido || r.resumen_corto || "");
+  const abrir = "/?n=" + encodeURIComponent(r.id);
+  const desc = (fuente ? fuente + " — " : "") + recortar(texto, 170);
+  return cabecera({ titulo, descripcion: desc, url: SITIO + "/v/" + codigoDeId(r.id), imagen: foto, imagenAlt: titulo, publicado: r.published_at || r.created_at, noindex: true })
+    + `<div class="origen">Noticia en Fonte · no hace falta descargar nada</div>`
+    + (auth || "")
+    + `<article class="card post">
+  <div class="body" style="padding-top:16px">${fuente ? `<span class="tipo">${esc(fuente)}</span>` : ""}<h1>${esc(titulo)}</h1>${foto ? `<img class="foto" src="${esc(foto)}" alt="">` : ""}${texto ? `<p class="texto">${esc(texto)}</p>` : ""}</div>
+</article>
+<div class="acts"><a class="btn ink" href="${esc(abrir)}">Ver en Fonte ›</a>${urlSegura(r.url_original) ? `<a class="btn line" href="${esc(urlSegura(r.url_original))}" target="_blank" rel="noopener">Nota original ↗</a>` : ""}</div>`
+    + listaHoy(items) + PIE + "</body></html>";
+}
+
+async function manejarCodigo(req, res, codigoCrudo){
+  const codigo = normalizarCodigo(codigoCrudo);
+  const mostrado = (()=>{ let t = String(codigoCrudo || "").slice(0, 20); try{ t = decodeURIComponent(t); }catch(e){} return t.toUpperCase(); })();
+  try{
+    if(!codigo){
+      return enviar(res, 404, paginaCodigoNoEsta(mostrado, await hoyEnQuitilipi()), "public, s-maxage=60");
+    }
+    const lista = await buscarPorCodigo(codigo);
+    if(!lista.length){
+      return enviar(res, 404, paginaCodigoNoEsta(codigo, await hoyEnQuitilipi()), "public, s-maxage=30, stale-while-revalidate=60");
+    }
+    const elegido = lista[0]; // orden: avisos → fechas → noticias
+    const otros = lista.slice(1);
+    const r = elegido.r;
+    if(elegido.tipo === "n"){
+      const items = await hoyEnQuitilipi();
+      const auth = bloqueAutentico({ tipo:"n", r, otros });
+      return enviar(res, 200, paginaNoticiaVerif(r, auth, items), "public, s-maxage=60, stale-while-revalidate=120");
+    }
+    const tipo = elegido.tipo;
+    const [inst, items] = await Promise.all([
+      r.institucion_id ? suave(fila("instituciones", r.institucion_id, "&activa=eq.true")) : Promise.resolve(null),
+      hoyEnQuitilipi(tipo, r.id),
+    ]);
+    const auth = bloqueAutentico({ tipo, r, inst, otros });
+    return enviar(res, 200, paginaAviso({ tipo, r, inst, items, auth }), "public, s-maxage=60, stale-while-revalidate=120");
+  }catch(e){
+    return enviar(res, 503, paginaError(), "no-store");
+  }
+}
+
 async function handler(req, res){
-  let tipo = "c", id = "";
+  let tipo = "c", id = "", esCodigo = false, codigoCrudo = "";
   try{
     const u = new URL(req.url, "http://x");
+    if(u.searchParams.has("codigo")){ esCodigo = true; codigoCrudo = u.searchParams.get("codigo"); }
     tipo = u.searchParams.get("tipo") === "fecha" ? "f" : "c";
     id = String(u.searchParams.get("id") || "").trim();
   }catch(e){}
+  if(esCodigo) return manejarCodigo(req, res, codigoCrudo);
   try{
     if(!UUID.test(id)){
       return enviar(res, 404, paginaNoEsta(tipo, await hoyEnQuitilipi()), "public, s-maxage=60");
