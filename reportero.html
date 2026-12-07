@@ -5158,10 +5158,10 @@
     if(lineaVerif(n)) partes.push(lineaVerif(n));
     return captionConTope(partes, iCuerpo);
   }
-  // "✓ Verificá: fonte.city/v/BBDE-9B07": avisos y fechas oficiales, y noticias. No en ofertas ni avisos de vecinos.
+  // "✓ Verificá: fonte.city/v/BBDE-9B07": solo avisos y fechas oficiales. No en noticias, ofertas ni avisos de vecinos.
   function lineaVerif(n){
     const t = (n && n.__tipo) || "n";
-    if(!(t === "c" || t === "f" || t === "n" || t === "fecha") || !n || !n.id) return "";
+    if(!(t === "c" || t === "f" || t === "fecha") || !n || !n.id) return ""; // solo avisos y fechas oficiales; no noticias
     const c = codigoVerif(n);
     return c ? "✓ Verificá: fonte.city/v/" + c : "";
   }
@@ -5810,7 +5810,7 @@
 
   // ================= FRANJA DE VERIFICACIÓN (07/12) =================
   // Debajo de cada placa va una franja fina con el código corto: "✓ Verificá en fonte.city/v/BBDE-9B07".
-  // Avisos y fechas suman "Si no aparece en Fonte, no lo publicó <institución>"; las noticias, solo el código.
+  // Debajo: "Si no aparece en Fonte, no lo publicó <institución>".
   // Feed (4:5): la imagen se alarga hacia abajo. Historia (9:16): la franja ocupa el margen libre de abajo
   // y la imagen sigue siendo 1080x1920 (las historias tapan ese borde). Nada se dibuja encima de la placa.
   // El código es la columna "codigo" si existe; si no, los primeros 8 caracteres del id (XXXX-XXXX).
@@ -5822,10 +5822,10 @@
     return /^[0-9A-F]{8}/.test(h) ? h.slice(0, 4) + "-" + h.slice(4, 8) : "";
   }
   function esPiezaOficial(n){ return !!n && (n.__tipo === "c" || n.__tipo === "f"); }
-  // La franja va en avisos y fechas oficiales y en noticias. Las ofertas y los avisos de vecinos no la llevan.
+  // La franja va solo en avisos y fechas oficiales. Noticias, ofertas y avisos de vecinos no la llevan.
   function llevaFranja(n){
     const t = (n && n.__tipo) || "n";
-    return t === "c" || t === "f" || t === "n" || t === "fecha";
+    return t === "c" || t === "f" || t === "fecha"; // solo lo oficial; las noticias no llevan franja (07/12)
   }
   function nombreInstPieza(n){
     const nom = String((n && (n.fuente_etiqueta || n.lugar || n.institucion)) || "").trim();
