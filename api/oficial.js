@@ -397,7 +397,7 @@ function enviar(res, status, html, cache){
 
 
 // ================= /v/<código> (07/12) =================
-// fonte.city/v/BBDE-9B07 → la página del aviso/fecha/noticia con ese código, con el bloque
+// fonte.city/v/BBDE-9B07 → la página del aviso o fecha oficial con ese código (las noticias no se buscan), con el bloque
 // "Este aviso es auténtico". El código son los primeros 8 caracteres del id (XXXX-XXXX).
 // Si la base tiene la columna "codigo" (migración no aplicada todavía) se busca por ella;
 // si no, se busca por el comienzo del id (rango de uuid). Solo lectura.
@@ -430,10 +430,10 @@ async function buscarPorCodigo(codigo){
     }catch(e){ return []; } // la columna todavía no existe → alcanza con el comienzo del id
   };
   const unir = (a, b)=>{ const v = new Set(a.map(x => x.id)); return a.concat(b.filter(x => !v.has(x.id))); };
-  const [comsP, fechasP, notas, comsC, fechasC] = await Promise.all([
+  // Solo lo oficial: avisos (comunicados) y fechas de instituciones. Las noticias no tienen código de verificación.
+  const [comsP, fechasP, comsC, fechasC] = await Promise.all([
     buscarPorPrefijo("comunicados", codigo),
     buscarPorPrefijo("institucion_fechas", codigo, "&activa=eq.true"),
-    buscarPorPrefijo("noticias", codigo, "&publicada=eq.true"),
     porColumna("comunicados"),
     porColumna("institucion_fechas", "&activa=eq.true"),
   ]);
@@ -441,7 +441,6 @@ async function buscarPorCodigo(codigo){
   const lista = [];
   coms.forEach(r => lista.push({ tipo:"c", r }));
   fechas.forEach(r => lista.push({ tipo:"f", r }));
-  notas.forEach(r => lista.push({ tipo:"n", r }));
   return lista;
 }
 
@@ -471,16 +470,7 @@ function bloqueAutentico(b){
   const cod = guardado || codigo;
   let titulo, sub, como;
   const filas = [];
-  if(tipo === "n"){
-    const fuente = String(r.fuente_etiqueta || "").trim();
-    titulo = "Esta noticia está publicada en Fonte";
-    sub = fuente ? "Noticia de " + esc(fuente) + "." : "Noticia publicada en Fonte.";
-    const pub = r.published_at || r.created_at;
-    filas.push(["Código", `<code>${esc(cod)}</code> · el mismo de la placa`]);
-    if(pub) filas.push(["Publicado", esc(fechaHora(pub)) + " (hora de Quitilipi)"]);
-    como = `<b>¿Te llegó una imagen con esta noticia?</b> Compará con lo que dice acá. Si no coincide, pudo haber sido editada.`;
-  } else {
-    const nombreInst = (inst && inst.nombre) || r.institucion || "la institución";
+  const nombreInst = (inst && inst.nombre) || r.institucion || "la institución";
     const que = tipo === "f" ? "Esta fecha es auténtica" : "Este aviso es auténtico";
     titulo = que;
     sub = `Lo publicó <b style="display:inline;font-family:var(--sans);font-size:inherit">${esc(nombreInst)}</b> desde su cuenta verificada en Fonte.`;
@@ -490,10 +480,9 @@ function bloqueAutentico(b){
     if(vig) filas.push([tipo === "f" ? "Cuándo" : "Vigente", vig]);
     const cam = cambiosTexto(r);
     if(cam) filas.push(["Cambios", cam]);
-    como = `<b>¿Te llegó una imagen o un mensaje?</b> Compará con lo que dice acá. Si no coincide, no lo publicó ${esc(nombreInst)}. Fonte comprueba que la cuenta es de la institución y solo corrige errores de ortografía: no cambia datos, fechas ni horarios.`;
-  }
+    como = `<b>¿Te llegó una imagen o un mensaje?</b> Compará con lo que dice acá. Si no coincide, no lo publicó ${esc(nombreInst)}. Fonte comprueba que la cuenta es de la institución y solo corrige errores de ortografía.`;
   const otros = (b.otros || []).map(o => {
-    const href = o.tipo === "n" ? "/?n=" + encodeURIComponent(o.r.id) : "/" + (o.tipo === "f" ? "fecha" : "aviso") + "/" + encodeURIComponent(o.r.id);
+    const href = "/" + (o.tipo === "f" ? "fecha" : "aviso") + "/" + encodeURIComponent(o.r.id);
     return `<a class="otro" href="${esc(href)}">${esc(o.r.titulo || "Otra publicación")} ›</a>`;
   }).join("");
   return `<div class="auth">
@@ -518,23 +507,6 @@ function paginaCodigoNoEsta(codigoMostrado, items){
     + listaHoy(items) + PIE + "</body></html>";
 }
 
-function paginaNoticiaVerif(r, auth, items){
-  const titulo = r.titulo || "Noticia";
-  const foto = urlSegura(r.imagen_url);
-  const fuente = String(r.fuente_etiqueta || "").trim();
-  const texto = String(r.resumen_extendido || r.resumen_corto || "");
-  const abrir = "/?n=" + encodeURIComponent(r.id);
-  const desc = (fuente ? fuente + " — " : "") + recortar(texto, 170);
-  return cabecera({ titulo, descripcion: desc, url: SITIO + "/v/" + codigoDeId(r.id), imagen: foto, imagenAlt: titulo, publicado: r.published_at || r.created_at, noindex: true })
-    + `<div class="origen">Noticia en Fonte · no hace falta descargar nada</div>`
-    + (auth || "")
-    + `<article class="card post">
-  <div class="body" style="padding-top:16px">${fuente ? `<span class="tipo">${esc(fuente)}</span>` : ""}<h1>${esc(titulo)}</h1>${foto ? `<img class="foto" src="${esc(foto)}" alt="">` : ""}${texto ? `<p class="texto">${esc(texto)}</p>` : ""}</div>
-</article>
-<div class="acts"><a class="btn ink" href="${esc(abrir)}">Ver en Fonte ›</a>${urlSegura(r.url_original) ? `<a class="btn line" href="${esc(urlSegura(r.url_original))}" target="_blank" rel="noopener">Nota original ↗</a>` : ""}</div>`
-    + listaHoy(items) + PIE + "</body></html>";
-}
-
 async function manejarCodigo(req, res, codigoCrudo){
   const codigo = normalizarCodigo(codigoCrudo);
   const mostrado = (()=>{ let t = String(codigoCrudo || "").slice(0, 20); try{ t = decodeURIComponent(t); }catch(e){} return t.toUpperCase(); })();
@@ -546,14 +518,9 @@ async function manejarCodigo(req, res, codigoCrudo){
     if(!lista.length){
       return enviar(res, 404, paginaCodigoNoEsta(codigo, await hoyEnQuitilipi()), "public, s-maxage=30, stale-while-revalidate=60");
     }
-    const elegido = lista[0]; // orden: avisos → fechas → noticias
+    const elegido = lista[0]; // orden: avisos → fechas
     const otros = lista.slice(1);
     const r = elegido.r;
-    if(elegido.tipo === "n"){
-      const items = await hoyEnQuitilipi();
-      const auth = bloqueAutentico({ tipo:"n", r, otros });
-      return enviar(res, 200, paginaNoticiaVerif(r, auth, items), "public, s-maxage=60, stale-while-revalidate=120");
-    }
     const tipo = elegido.tipo;
     const [inst, items] = await Promise.all([
       r.institucion_id ? suave(fila("instituciones", r.institucion_id, "&activa=eq.true")) : Promise.resolve(null),

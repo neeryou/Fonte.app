@@ -2010,7 +2010,7 @@
       <button class="mas-volver" id="masVolver" type="button">‹ Volver</button>
       <div class="mas-sobre-txt">
         <p><b>Fonte</b> junta en un solo lugar lo oficial y útil de Quitilipi: la farmacia de turno, los cortes y avisos, las fechas de vacunación, ferias y trámites, y la información de la Municipalidad, el Hospital, la Comisaría, Bomberos y otras instituciones.</p>
-        <p>Lo publican las propias instituciones, con su nombre y su sello de verificadas. Fonte no cambia los datos: solo los ordena para que se entiendan rápido y se puedan compartir.</p>
+        <p>Lo publican las propias instituciones, con su nombre y su sello de verificadas. Fonte solo corrige errores de ortografía y los ordena para que se entiendan rápido y se puedan compartir.</p>
         <p>Los vecinos también pueden avisar un bache, un corte de luz o algo que está pasando, y abajo están las noticias del pueblo con el link a su fuente.</p>
         <p>Si ves algo que debería estar acá, avisanos con «Avisos de vecinos». Si sos de una institución y querés publicar, escribinos.</p>
       </div>
@@ -6284,7 +6284,7 @@
     if(pip) pip.classList.toggle("on", urg.some(c=> !vistos.has(String(c.id))));
     const hoyIso = fechaBA(new Date(ahoraServidor()));
     const fdia = new Intl.DateTimeFormat("es-AR",{ timeZone:"America/Argentina/Buenos_Aires", weekday:"long", day:"numeric", month:"long" }).format(new Date(ahoraServidor()));
-    let h = '<div class="ofx-ver"><span class="ck">✓</span><span>Lo publican las instituciones desde su cuenta verificada · <b>Fonte no cambia lo que dicen</b></span></div>';
+    let h = '<div class="ofx-ver"><span class="ck">✓</span><span>Lo publican las instituciones desde su cuenta verificada · <b>Fonte solo corrige errores de ortografía</b></span></div>';
 
     // ---------- 1) AHORA ----------
     h += '<section class="blq blq-ahora' + (urg.length ? ' hay' : '') + '"><div class="blq-h"><span class="ic">' + (urg.length ? '⚡' : '✓') + '</span><span class="t">Ahora</span>'
