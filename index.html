@@ -1588,6 +1588,51 @@
   .inst-filtro .if.on{ background:var(--ink); color:var(--paper); border-color:var(--ink); }
   .inst-filtro .if.on .n{ background:rgba(255,255,255,.18); color:var(--paper); }
   .hoy-sub.inst{ margin-top:14px; }
+
+  /* ===== Fase 1b (10/12): Inicio nuevo · Reportes · En vivo · sin Oficial visible ===== */
+  .tabs-main{ display:none !important; }
+  #institucionesWrap, #panelOficial{ display:none !important; }
+  .f1b{ padding-bottom:8px; }
+  .f1b-farm{ display:flex; align-items:center; gap:11px; width:calc(100% - 36px); margin:14px 18px 0; text-align:left; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:11px 14px; font-family:var(--sans); color:var(--ink); cursor:pointer; }
+  .f1b-farm .e{ font-size:1.15rem; }
+  .f1b-farm .tx{ flex:1; min-width:0; }
+  .f1b-farm .l{ font-size:.54rem; font-weight:800; letter-spacing:.09em; text-transform:uppercase; color:var(--ink-faint); }
+  .f1b-farm .v{ font-size:.82rem; font-weight:700; color:var(--ink); margin-top:2px; }
+  .f1b-farm .s{ font-size:.66rem; font-weight:700; color:var(--ink-soft); margin-top:2px; }
+  .f1b-sec{ display:flex; align-items:baseline; gap:8px; padding:20px 18px 9px; }
+  .f1b-sec .t{ font-family:var(--serif); font-weight:700; font-size:1.18rem; letter-spacing:-.01em; white-space:nowrap; color:var(--ink); }
+  .f1b-sec .s{ font-family:var(--sans); font-size:.62rem; color:var(--ink-faint); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+  .f1b-sec .more{ margin-left:auto; font-family:var(--sans); font-size:.68rem; font-weight:700; color:var(--ink-soft); background:none; border:0; padding:0; white-space:nowrap; cursor:pointer; }
+  .f1b-chips{ position:static !important; padding:2px 0 10px !important; background:none !important; border-bottom:0 !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
+  .f1b-chips .ofx-sp .bd{ background:var(--terracota); }
+  .f1b-chips .ofx-sp.on .bd{ background:var(--paper); }
+  .f1b-zona{ padding-top:4px; }
+  .f1b-zona .z-lead .ph-img{ aspect-ratio:16/9; border-radius:12px; }
+  .f1b-zona .z-lead .h{ font-size:1.32rem; }
+  .f1b-zona .state{ padding:26px 0; }
+  .f1b-vertodas{ display:block; width:calc(100% - 36px); margin:12px 18px 0; text-align:center; font-family:var(--sans); font-weight:800; font-size:.78rem; padding:12px; border-radius:12px; border:1.5px solid var(--ink); color:var(--ink); background:none; cursor:pointer; }
+  .f1b-vertodas .n{ font-weight:600; color:var(--ink-soft); }
+  .f1b-row{ display:grid; grid-template-columns:minmax(0,1fr) 88px; gap:12px; padding:13px 18px; border-top:1px solid var(--line); align-items:start; cursor:pointer; }
+  .f1b-row.sf{ grid-template-columns:minmax(0,1fr); }
+  .f1b-row .k{ display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
+  .f1b-tag{ display:inline-block; font-family:var(--sans); font-size:.52rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#fff; background:#B7791F; border-radius:3px; padding:3px 7px; }
+  .f1b-row .h{ font-family:var(--serif); font-weight:700; font-size:.98rem; line-height:1.2; margin:6px 0 0; letter-spacing:-.008em; color:var(--ink); }
+  .f1b-row .d{ font-family:var(--sans); font-size:.7rem; color:var(--ink-soft); line-height:1.35; margin-top:4px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .f1b-row .ph{ width:88px; height:88px; border-radius:8px; background-size:cover; background-position:center; background-color:var(--paper-2); }
+  .f1b-aut{ display:flex; flex-direction:column; gap:2px; margin-top:6px; font-family:var(--sans); font-size:.62rem; color:var(--ink-faint); }
+  .f1b-aut .l1{ display:flex; align-items:center; gap:4px; flex-wrap:wrap; }
+  .f1b-aut b{ color:var(--ink); font-weight:800; }
+  .f1b-aut .rv{ color:#2E7D4F; font-weight:700; }
+  .f1b-aut .ck{ display:inline-flex; align-items:center; justify-content:center; width:13px; height:13px; border-radius:50%; background:#1B3A5C; color:#fff; font-size:.5rem; font-weight:800; }
+  .f1b-manda{ display:flex; align-items:center; justify-content:space-between; gap:10px; width:calc(100% - 36px); margin:10px 18px 0; padding:9px 12px; border:1px dashed var(--line-strong); border-radius:11px; font-family:var(--sans); font-size:.72rem; color:var(--ink-soft); background:none; text-align:left; cursor:pointer; }
+  .f1b-manda b{ font-weight:800; color:var(--ink); white-space:nowrap; }
+  .f1b-vacio{ padding:4px 18px 0; font-family:var(--sans); font-size:.72rem; color:var(--ink-faint); }
+  .f1b-estado{ margin:6px 0 10px; padding:26px 18px 24px; border-radius:16px; background:#18130E; color:#FBF8F1; text-align:center; font-family:var(--sans); }
+  .f1b-estado .ic{ width:54px; height:54px; border-radius:50%; margin:0 auto 12px; display:flex; align-items:center; justify-content:center; background:rgba(251,248,241,.08); border:1px solid rgba(251,248,241,.18); color:rgba(251,248,241,.75); }
+  .f1b-estado .ic svg{ width:28px; height:28px; }
+  .f1b-estado .h{ font-family:var(--serif); font-weight:700; font-size:1.25rem; line-height:1.15; color:#FBF8F1; }
+  .f1b-estado .p{ font-size:.74rem; color:rgba(251,248,241,.72); margin-top:6px; line-height:1.4; }
+  .ap-card .f1b-aut{ margin-top:4px; }
 </style>
 </head>
 <body>
@@ -1617,6 +1662,20 @@
 
 <div class="riel-marco" id="rielMarco">
 <div id="panelCiudad">
+  <div class="f1b" id="inicioF1b">
+    <button type="button" class="f1b-farm" id="f1bFarm"><span class="e" aria-hidden="true">💊</span><span class="tx"><span class="l" style="display:block">Farmacia de turno</span><span class="v" id="f1bFarmV" style="display:block">Cargando…</span><span class="s" id="f1bFarmS" style="display:block">Ver cronograma ›</span></span></button>
+    <div class="f1b-sec"><span class="t">Noticias</span><span class="s">de otros medios</span></div>
+    <nav class="ofx-salto f1b-chips" aria-label="Zona de las noticias"><div class="ofx-salto-in" id="f1bChips">
+      <button type="button" class="ofx-sp" data-f1z="local"><span class="bd"></span>Quitilipi</button>
+      <button type="button" class="ofx-sp" data-f1z="region"><span class="bd"></span>Chaco</button>
+      <button type="button" class="ofx-sp" data-f1z="pais"><span class="bd"></span>Argentina</button>
+    </div></nav>
+    <div class="wrap f1b-zona"><div class="zlist" id="f1bLista"><div class="state"><div class="spinner"></div><div class="big">Cargando noticias…</div></div></div></div>
+    <button type="button" class="f1b-vertodas" id="f1bVerTodas">Ver todas las noticias<span class="n" id="f1bSemana"></span> ›</button>
+    <div class="f1b-sec"><span class="t">Reportes</span><span class="s">lo que mandan los vecinos</span><button type="button" class="more" id="f1bRepVer">Ver todo ›</button></div>
+    <div id="f1bReportes"></div>
+    <button type="button" class="f1b-manda" id="f1bManda"><span>¿Viste algo en tu barrio?</span><b>+ Mandá tu noticia</b></button>
+  </div>
   <div class="inst-home" id="institucionesWrap" style="display:none">
     <div class="of-head">
       <button type="button" class="inst-home-bar" id="instHomeBtn" aria-expanded="false">
@@ -1928,7 +1987,7 @@
 
 <div class="backdrop" id="backdropVecinos"></div>
 <div class="sheet2" id="sheetVecinos">
-  <div class="sheet2-top"><span class="b" style="display:inline-flex;align-items:center;gap:7px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--terracota)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>Vecinos</span><button class="close" id="closeVecinos">Cerrar ✕</button></div>
+  <div class="sheet2-top"><span class="b" style="display:inline-flex;align-items:center;gap:7px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--terracota)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5"/><circle cx="10.5" cy="14" r="2.3"/><path d="M12.3 15.8l2 2"/></svg>Reportes</span><button class="close" id="closeVecinos">Cerrar ✕</button></div>
   <div class="sheet2-body" id="vecinosBody"></div>
 </div>
 
@@ -1952,18 +2011,30 @@
     <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
     <span>Inicio</span></button>
   <button class="bn-item" id="navVecinos">
-    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
-    <span>Vecinos</span><span class="bn-badge" id="navVecinosN" style="display:none">0</span></button>
+    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5"/><circle cx="10.5" cy="14" r="2.3"/><path d="M12.3 15.8l2 2"/></svg>
+    <span>Reportes</span><span class="bn-badge" id="navVecinosN" style="display:none">0</span></button>
   <button class="bn-item center" id="navPublicar">
     <span class="ic-circle"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
     <span>Publicar</span></button>
-  <button class="bn-item" id="navBuscar">
-    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-    <span>Buscar</span></button>
+  <button class="bn-item" id="navEnVivo">
+    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 010 8.4M7.8 16.2a6 6 0 010-8.4M19.1 4.9a10 10 0 010 14.2M4.9 19.1a10 10 0 010-14.2"/></svg>
+    <span>En vivo</span></button>
   <button class="bn-item" id="navMas">
     <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>
     <span>Más</span></button>
 </nav>
+
+<div class="backdrop" id="backdropEnVivo"></div>
+<div class="sheet2" id="sheetEnVivo">
+  <div class="sheet2-top"><span class="b">En vivo</span><button class="close" id="closeEnVivo">Cerrar ✕</button></div>
+  <div class="sheet2-body">
+    <div class="f1b-estado">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 010 8.4M7.8 16.2a6 6 0 010-8.4M19.1 4.9a10 10 0 010 14.2M4.9 19.1a10 10 0 010-14.2"/></svg></div>
+      <div class="h">Ahora no hay transmisiones</div>
+      <div class="p">Cuando haya una transmisión en vivo desde Quitilipi, la vas a ver acá.</div>
+    </div>
+  </div>
+</div>
 
 <div class="backdrop" id="backdropMas"></div>
 <div class="sheet2" id="sheetMas">
@@ -1976,8 +2047,23 @@
         <span class="tx">Reportero<span class="sub">Publicar notas, avisos y comunicados</span></span>
       </a>
     </div>
+    <div class="mas-grupo" id="masGrupoUtiles">
+      <div class="mas-titulo">Datos útiles</div>
+      <button class="mas-item" id="masFarmacia" type="button">
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M12 12v5M9.5 14.5h5M8 9V6a4 4 0 0 1 8 0v3"/></svg></span>
+        <span class="tx">Farmacia de turno<span class="sub">Cuál está hoy y el cronograma</span></span>
+      </button>
+      <button class="mas-item" id="masNoticias" type="button">
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg></span>
+        <span class="tx">Noticias<span class="sub">Quitilipi, Chaco, el país y el mundo</span></span>
+      </button>
+    </div>
     <div class="mas-grupo" id="masGrupoAjustes">
       <div class="mas-titulo">Ajustes</div>
+      <button class="mas-item" id="masBuscar" type="button">
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span>
+        <span class="tx">Buscar</span>
+      </button>
       <button class="mas-item" id="masTema" type="button">
         <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
         <span class="tx">Tema claro / oscuro</span>
@@ -2355,6 +2441,7 @@
     if(isFinite(fin)){ const ms = fin - Date.now() + 5000; if(ms > 0 && ms < 26*3600000) farmTimer = setTimeout(()=>{ FARM.semana = null; cargarFarmacia(); }, ms); }
   }
   function pintarTickFarm(){
+    try{ pintarInicioFarm(); }catch(e){}
     // La farmacia ya no va en la franja de arriba: se muestra una sola vez, en "Hoy" de Oficial.
     const el = document.getElementById("tickFarm");
     if(!el) return;
@@ -2438,6 +2525,7 @@
     el.addEventListener("keydown", (e)=>{ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); abrirHoy(el.dataset.hoy); } });
   });
   document.querySelectorAll("#sheetHoy .seg button").forEach(b => b.addEventListener("click", ()=> tabHoy(b.dataset.tab)));
+  window.cerrarHoy = cerrarHoy;
   document.getElementById("closeHoy").addEventListener("click", cerrarHoy);
   document.getElementById("backdropHoy").addEventListener("click", cerrarHoy);
   document.addEventListener("keydown", (e)=>{ if(e.key === "Escape" && document.getElementById("sheetHoy").classList.contains("show")) cerrarHoy(); });
@@ -2596,6 +2684,7 @@
       NOTICIAS = unificarFuentes(generales.concat((NOTICIAS_LOCALES || []).filter(n => !ids.has(String(n.id)))));
       render();
     renderCiudad();
+    try{ pintarInicioNoticias(); }catch(e){ console.warn("Inicio noticias", e); }
     if(typeof intentarEnlace === "function") intentarEnlace();
     }catch(e){
       document.getElementById("feed").innerHTML =
@@ -4251,6 +4340,7 @@
   // Fila de "recién publicados" en Inicio, igual que instituciones/urgentes: solo lo nuevo,
   // y lo que se toca para ver se saca de acá y queda en la lista completa (Vecinos).
   function pintarAvisosHome(){
+    try{ pintarInicioReportes(); }catch(e){ console.warn("Inicio reportes", e); }
     const wrap = document.getElementById("avisosWrap");
     if(!wrap) return;
     const row = document.getElementById("avisosRow");
@@ -6472,14 +6562,14 @@
   const ONB = [
     {
       ico: '<div class="onb-logo">Fonte<i>.</i></div>',
-      h: "Lo oficial de Quitilipi<br>en un solo lugar",
-      p: "Lo publican las propias instituciones. Sin vueltas.",
+      h: "Lo que pasa en Quitilipi<br>en un solo lugar",
+      p: "Noticias, datos útiles y lo que mandan los vecinos.",
       extra: '<div class="onb-lista">'
+        + '<div class="onb-it"><span class="ic" style="background:color-mix(in srgb,var(--region) 12%,var(--paper))">📰</span><div><b>Noticias</b><span class="tx">De Quitilipi, Chaco, el país y el mundo, con el link a su fuente</span></div></div>'
         + '<div class="onb-it"><span class="ic" style="background:color-mix(in srgb,var(--ciudad) 14%,var(--paper))">💊</span><div><b>Farmacia de turno</b><span class="tx">Cuál está abierta ahora, con teléfono</span></div></div>'
-        + '<div class="onb-it"><span class="ic" style="background:color-mix(in srgb,var(--urgente) 12%,var(--paper))">🚰</span><div><b>Cortes y avisos</b><span class="tx">Agua, luz, calles cortadas, urgencias</span></div></div>'
-        + '<div class="onb-it"><span class="ic" style="background:color-mix(in srgb,var(--int) 14%,var(--paper))">📅</span><div><b>Fechas</b><span class="tx">Vacunación, ferias, trámites y eventos</span></div></div>'
-        + '<div class="onb-it"><span class="ic" style="background:color-mix(in srgb,var(--region) 12%,var(--paper))">🏛️</span><div><b>Instituciones</b><span class="tx">Municipalidad, Hospital, Comisaría, Bomberos</span></div></div>'
-        + '</div><div class="onb-nota">Las noticias del pueblo están en la pestaña Ciudad.</div>'
+        + '<div class="onb-it"><span class="ic" style="background:color-mix(in srgb,var(--int) 14%,var(--paper))">📍</span><div><b>Reportes</b><span class="tx">Lo que mandan los vecinos, revisado por Fonte</span></div></div>'
+        + '<div class="onb-it"><span class="ic" style="background:color-mix(in srgb,var(--urgente) 12%,var(--paper))">＋</span><div><b>Mandá tu noticia</b><span class="tx">Una foto o lo que viste en tu barrio</span></div></div>'
+        + '</div>'
     }
   ];
   let onbPaso = 0;
@@ -7040,7 +7130,7 @@
     }, 420);
   }
   function navBarra(){
-    const TAB = { sheetVecinos:"navVecinos", sheetBuscar:"navBuscar", sheetMas:"navMas" };
+    const TAB = { sheetVecinos:"navVecinos", sheetBuscar:"navMas", sheetMas:"navMas", sheetEnVivo:"navEnVivo" };
     let act = "navInicio";
     NAV.pila.forEach(c=>{ if(TAB[c.id]) act = TAB[c.id]; });
     document.querySelectorAll(".bn-item").forEach(b=>b.classList.toggle("active", b.id === act));
@@ -7102,12 +7192,14 @@
         sheetOficiales:   { cerrar: raw("cerrarOficiales") },
         sheetVecinos:     { cerrar: raw("cerrarVecinos") },
         sheetMas:         { cerrar: raw("cerrarMasPanel") },
+        sheetEnVivo:      { cerrar: raw("cerrarEnVivo") },
+        sheetHoy:         { cerrar: raw("cerrarHoy") },
         lightbox:         { cerrar: raw("cerrarFoto") },
         onb:              { cerrar: raw("cerrarOnb"), sinZ:true },
         panelMas:         { cerrar: ()=> irAPestanaPrincipal("ciudad"), sinZ:true },
         masSobreVista:    { cerrar: ()=>{
                               document.getElementById("masSobreVista").classList.add("hide");
-                              ["masGrupoReportero","masGrupoAjustes","masGrupoFonte"].forEach(x=>document.getElementById(x).classList.remove("hide"));
+                              ["masGrupoReportero","masGrupoUtiles","masGrupoAjustes","masGrupoFonte"].forEach(x=>document.getElementById(x).classList.remove("hide"));
                             }, sinZ:true },
       }
     };
@@ -7120,7 +7212,7 @@
       closeForm:"sheetForm", backdropForm:"sheetForm", closeTemas:"sheetTemas", backdropTemas:"sheetTemas",
       closeBuscar:"sheetBuscar", backdropBuscar:"sheetBuscar", closeMios:"sheetMios", backdropMios:"sheetMios",
       closeOficiales:"sheetOficiales", backdropOficiales:"sheetOficiales", closeVecinos:"sheetVecinos", backdropVecinos:"sheetVecinos",
-      closeMas:"sheetMas", backdropMas:"sheetMas", lightboxCerrar:"lightbox", masVolver:"masSobreVista"
+      closeMas:"sheetMas", backdropMas:"sheetMas", closeEnVivo:"sheetEnVivo", backdropEnVivo:"sheetEnVivo", closeHoy:"sheetHoy", backdropHoy:"sheetHoy", lightboxCerrar:"lightbox", masVolver:"masSobreVista"
     };
     document.addEventListener("click", (e)=>{
       const t = e.target;
@@ -7187,7 +7279,7 @@
   // la hoja sigue al dedo y, pasados ~80 px, se cierra por el mismo camino que "atrás".
   (function(){
     const HOJAS = ["sheetAporte","sheetOferta","sheetFechas","sheetForm","sheetTemas","sheetBuscar",
-                   "sheetMios","sheetOficiales","sheetVecinos","sheetMas"];
+                   "sheetMios","sheetOficiales","sheetVecinos","sheetMas","sheetEnVivo"];
     const UMBRAL = 80;
     HOJAS.forEach(id=>{
       const hoja = document.getElementById(id);
@@ -7259,6 +7351,9 @@
     const pCiudad = document.getElementById("panelCiudad");
     const pMas = document.getElementById("panelMas");
     if(!marco || !pCiudad || !pMas) return;
+    // Fase 1b: ya no hay pestañas Oficial / Ciudad arriba; "Ver todas las noticias" abre
+    // Más noticias y se vuelve con atrás o con Inicio. Sin el deslizamiento lateral.
+    if(true) return;
 
     let x0=null, y0=null, siguiendo=false, decidido=false, esVertical=false, preparado=false, ancho=0;
     let empezóEnMas = false; // pestaña al inicio del gesto (no confiar en display durante el arrastre)
@@ -7459,16 +7554,130 @@
     }
   });
 
+  // ================= FASE 1b: INICIO NUEVO (Noticias · Reportes) Y EN VIVO =================
+  const F1B_AUT = '<div class="f1b-aut"><span class="l1"><span aria-hidden="true">👤</span><b>Enviado por un vecino</b><span class="rv">· revisado por Fonte</span><span class="ck" aria-label="revisado">✓</span></span></div>';
+  const F1B_ZONAS = { local:"Quitilipi", region:"Chaco", pais:"Argentina" };
+  let f1bZona = null;          // la que eligió la persona tocando un chip (null = automática)
+  function f1bNotasDe(z){
+    let base;
+    if(z === "local") base = (NOTICIAS_LOCALES || NOTICIAS).filter(n => ONDAS_LOCALES.has(n.onda));
+    else base = (NOTICIAS || []).filter(n => n.onda === z);
+    const vistos = new Set();
+    return base.filter(n => n && n.titulo && String(n.titulo).trim() && !/\(prueba\)/i.test(n.titulo) && !vistos.has(String(n.id)) && vistos.add(String(n.id)))
+               .sort((a,b)=> msNota(b) - msNota(a));
+  }
+  // Sin fotos de Policiales en Inicio (evita miniaturas de personas detenidas o esposadas)
+  const f1bSinFoto = (n)=> n.categoria === "policiales";
+  function f1bTiempo(n){ return tiempoDesde(fechaNota(n)); }
+  function pintarInicioNoticias(){
+    const lista = document.getElementById("f1bLista");
+    if(!lista) return;
+    const zonas = {}; Object.keys(F1B_ZONAS).forEach(z=> zonas[z] = f1bNotasDe(z));
+    // chip inicial: la zona con la nota más nueva
+    let auto = "local", mejor = -1;
+    Object.keys(zonas).forEach(z=>{ const t = zonas[z][0] ? msNota(zonas[z][0]) : -1; if(t > mejor){ mejor = t; auto = z; } });
+    const z = (f1bZona && zonas[f1bZona] && zonas[f1bZona].length) ? f1bZona : auto;
+    document.querySelectorAll("#f1bChips [data-f1z]").forEach(b=>{ const on = b.dataset.f1z === z; b.classList.toggle("on", on); if(on) b.setAttribute("aria-current","true"); else b.removeAttribute("aria-current"); });
+    const notas = zonas[z].slice(0, 4);
+    if(!notas.length){
+      lista.innerHTML = '<div class="state"><div class="big">Todavía no hay noticias de '+esc(F1B_ZONAS[z])+'.</div></div>';
+    } else {
+      const lead = notas[0];
+      const catTag = (n)=>{ const c = CAT_COLOR[n.categoria] || "#8B8271"; return n.categoria ? '<span class="ctag" style="--ac:'+c+'">'+esc(CAT_NOMBRE[n.categoria]||n.categoria)+'</span>' : ''; };
+      const fuente = (n)=> n.fuente_etiqueta ? '<span class="fuente-tag">'+esc(n.fuente_etiqueta)+'</span>' : '';
+      let h = '<a class="article z-lead" data-id="'+esc(lead.id)+'">'
+        + ((!f1bSinFoto(lead) && urlSegura(lead.imagen_url)) ? '<div class="ph-img" style="'+bgDe(lead, true)+'"></div>' : '')
+        + '<h3 class="h">'+esc(lead.titulo)+'</h3>'
+        + (lead.resumen_corto ? '<p class="dek">'+esc(lead.resumen_corto)+'</p>' : '')
+        + '<div class="byl">'+catTag(lead)+fuente(lead)+'<span class="src">'+f1bTiempo(lead)+'</span></div></a>';
+      notas.slice(1).forEach(n=>{
+        const lugar = n.lugar ? esc(n.lugar) : esc(F1B_ZONAS[z]);
+        const mini = f1bSinFoto(n) ? "" : miniFoto(n, 56);
+        const c = CAT_COLOR[n.categoria] || "#8B8271";
+        h += '<a class="article li'+(mini?' foto':'')+'" data-id="'+esc(n.id)+'" style="--ac:'+c+'">' + mini
+          + '<div><h4 class="h">'+esc(n.titulo)+'</h4>'
+          + '<div class="meta-row">'+catTag(n)+fuente(n)+'<span class="src">'+lugar+'</span><span class="src">'+f1bTiempo(n)+'</span></div></div></a>';
+      });
+      lista.innerHTML = h;
+      const leidas = getLeidos();
+      lista.querySelectorAll(".article[data-id]").forEach(el=>{ if(leidas.has(String(el.getAttribute("data-id")))) el.classList.add("leida"); });
+    }
+    // "· N esta semana": lo de los últimos 7 días que hay en Más noticias
+    const corte = ahoraServidor() - 7*86400000;
+    const semana = (NOTICIAS || []).filter(n => n && n.titulo && msNota(n) >= corte).length;
+    const sp = document.getElementById("f1bSemana");
+    if(sp) sp.textContent = semana ? " · " + semana + " esta semana" : "";
+  }
+  function pintarInicioFarm(){
+    const v = document.getElementById("f1bFarmV"), s2 = document.getElementById("f1bFarmS");
+    if(!v) return;
+    if(FARM.ahora && FARM.ahora.length){
+      const nombres = FARM.ahora.map(f=> f.farmacia).filter(Boolean);
+      v.textContent = nombres.slice(0,2).join(" + ");
+      const hasta = leyendaHastaFarm(FARM.ahora[0].hasta);
+      s2.textContent = (hasta ? hasta + " · " : "") + "Ver cronograma ›";
+    } else {
+      v.textContent = FARM.ok ? "Sin turno cargado ahora" : "Farmacia de turno";
+      s2.textContent = "Ver cronograma ›";
+    }
+  }
+  function pintarInicioReportes(){
+    const box = document.getElementById("f1bReportes");
+    if(!box) return;
+    const lista = (APORTES || []).slice().sort((a,b)=> new Date(b.created_at||0) - new Date(a.created_at||0)).slice(0, 3);
+    if(!lista.length){ box.innerHTML = '<div class="f1b-vacio">Todavía no hay reportes de los vecinos.</div>'; return; }
+    box.innerHTML = lista.map(a=>{
+      const cat = CAT_APORTE.find(c=>c.id===a.categoria) || {label:"Aviso", icon:"📍"};
+      const foto = urlSegura(fotosDe(a)[0] || "");
+      return '<article class="f1b-row'+(foto?'':' sf')+'" data-aporte-id="'+esc(a.id)+'"><div>'
+        + '<div class="k"><span class="f1b-tag">De los vecinos</span></div>'
+        + '<h3 class="h">'+esc(a.titulo || cat.label)+'</h3>'
+        + (a.descripcion ? '<div class="d">'+esc(a.descripcion)+'</div>' : '')
+        + '<div class="f1b-aut"><span class="l1"><span aria-hidden="true">👤</span><b>Enviado por un vecino</b><span class="rv">· revisado por Fonte</span><span class="ck" aria-label="revisado">✓</span></span><span>'+esc(horaAviso(a.created_at))+'</span></div>'
+        + '</div>' + (foto ? '<div class="ph" style="--lzbg:url(\''+esc(miniDe(foto))+'\')"></div>' : '') + '</article>';
+    }).join("");
+  }
+  (function(){
+    const ini = document.getElementById("inicioF1b");
+    if(!ini) return;
+    ini.addEventListener("click", (e)=>{
+      const chip = e.target.closest("[data-f1z]");
+      if(chip){ f1bZona = chip.dataset.f1z; pintarInicioNoticias(); return; }
+      const art = e.target.closest(".article[data-id]");
+      if(art){ abrir(art.getAttribute("data-id")); return; }
+      const ap = e.target.closest("[data-aporte-id]");
+      if(ap){ abrirAporte(ap.getAttribute("data-aporte-id")); return; }
+      if(e.target.closest("#f1bFarm")){ abrirHoy("farmacia"); return; }
+      if(e.target.closest("#f1bVerTodas")){ irAPestanaPrincipal("mas"); return; }
+      if(e.target.closest("#f1bRepVer")){ abrirVecinos(); return; }
+      if(e.target.closest("#f1bManda")){ document.getElementById("fabAportar").click(); return; }
+    });
+  })();
+  function abrirEnVivo(){
+    navAlFrente("sheetEnVivo");
+    document.getElementById("backdropEnVivo").classList.add("show");
+    document.getElementById("sheetEnVivo").classList.add("show");
+  }
+  function cerrarEnVivo(){
+    document.getElementById("backdropEnVivo").classList.remove("show");
+    document.getElementById("sheetEnVivo").classList.remove("show");
+  }
+  window.cerrarEnVivo = cerrarEnVivo;
+  document.getElementById("closeEnVivo").addEventListener("click", cerrarEnVivo);
+  document.getElementById("backdropEnVivo").addEventListener("click", cerrarEnVivo);
+
   // ================= BARRA INFERIOR =================
   (function(){
     const items = document.querySelectorAll(".bn-item");
     function marcar(activo){ items.forEach(b=>b.classList.toggle("active", b===activo)); }
     document.getElementById("navInicio").addEventListener("click", function(){
+      // desde "Ver todas las noticias" vuelve a Inicio (el observador acomoda el historial)
+      if(document.getElementById("panelMas").style.display === "block") irAPestanaPrincipal("ciudad");
       window.scrollTo({ top:0, behavior:"smooth" }); marcar(this);
     });
-    document.getElementById("navBuscar").addEventListener("click", function(){
+    document.getElementById("navEnVivo").addEventListener("click", function(){
       marcar(this);
-      abrirBuscar();
+      abrirEnVivo();
     });
     document.getElementById("navPublicar").addEventListener("click", function(){
       document.getElementById("fabAportar").click();
@@ -7484,6 +7693,7 @@
       // al cerrar, siempre vuelve al menú principal (no se queda trabado en "Sobre Fonte")
       document.getElementById("masSobreVista").classList.add("hide");
       document.getElementById("masGrupoReportero").classList.remove("hide");
+      document.getElementById("masGrupoUtiles").classList.remove("hide");
       document.getElementById("masGrupoAjustes").classList.remove("hide");
       document.getElementById("masGrupoFonte").classList.remove("hide");
     }
@@ -7491,6 +7701,9 @@
     document.getElementById("closeMas").addEventListener("click", cerrarMas);
     document.getElementById("backdropMas").addEventListener("click", cerrarMas);
     // reusa el mismo interruptor de tema que ya existe en la barra de clima
+    document.getElementById("masBuscar").addEventListener("click", ()=>{ cerrarMas(); setTimeout(abrirBuscar, 30); });
+    document.getElementById("masFarmacia").addEventListener("click", ()=>{ cerrarMas(); setTimeout(()=> abrirHoy("farmacia"), 30); });
+    document.getElementById("masNoticias").addEventListener("click", ()=>{ cerrarMas(); setTimeout(()=> irAPestanaPrincipal("mas"), 30); });
     document.getElementById("masTema").addEventListener("click", ()=>{
       const btnReal = document.getElementById("temaBtn");
       if(btnReal) btnReal.click();
@@ -7510,6 +7723,7 @@
     });
     document.getElementById("masSobre").addEventListener("click", ()=>{
       document.getElementById("masGrupoReportero").classList.add("hide");
+      document.getElementById("masGrupoUtiles").classList.add("hide");
       document.getElementById("masGrupoAjustes").classList.add("hide");
       document.getElementById("masGrupoFonte").classList.add("hide");
       document.getElementById("masSobreVista").classList.remove("hide");
@@ -7517,6 +7731,7 @@
     document.getElementById("masVolver").addEventListener("click", ()=>{
       document.getElementById("masSobreVista").classList.add("hide");
       document.getElementById("masGrupoReportero").classList.remove("hide");
+      document.getElementById("masGrupoUtiles").classList.remove("hide");
       document.getElementById("masGrupoAjustes").classList.remove("hide");
       document.getElementById("masGrupoFonte").classList.remove("hide");
     });
@@ -7571,14 +7786,14 @@
     let html = "";
 
     // ---- avisos de vecinos ----
-    html += '<div class="rail-title" style="margin-bottom:10px">📍 Avisos de vecinos</div>';
+    html += '<div class="rail-title" style="margin-bottom:10px">Lo que mandan los vecinos</div>';
     if(!(APORTES||[]).length){
-      html += '<div class="vacio" style="padding:20px 10px 26px"><div class="ic">📍</div><div class="t">Todavía no hay avisos de vecinos</div>'
-        + '<div class="p">Acá van a aparecer los avisos de vecinos: baches, cortes de luz, agua estancada, alumbrado.</div>'
-        + '<button class="b" id="vacioAportar2">+ Aviso de vecinos</button></div>';
+      html += '<div class="vacio" style="padding:20px 10px 26px"><div class="ic">📍</div><div class="t">Todavía no hay reportes</div>'
+        + '<div class="p">Acá van a aparecer los reportes de los vecinos: baches, cortes de luz, agua estancada, alumbrado.</div>'
+        + '<button class="b" id="vacioAportar2">+ Mandá tu noticia</button></div>';
     } else {
       html += '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 0 10px">'
-        + '<span style="font-family:var(--sans);font-size:.7rem;color:var(--ink-faint)">Lo que avisan los vecinos de Quitilipi</span>'
+        + '<span style="font-family:var(--sans);font-size:.7rem;color:var(--ink-faint)">Revisado por Fonte antes de publicarse</span>'
         + '<button id="verMisAportes2" style="font-family:var(--sans);font-size:.72rem;font-weight:700;color:var(--region);background:none;border:0;flex:0 0 auto">📋 Mis avisos ›</button></div>'
         + APORTES.map(a=>{
           const cat = CAT_APORTE.find(c=>c.id===a.categoria) || {label:"Aviso", icon:"📍"};
@@ -7593,11 +7808,12 @@
             + '<div class="h">'+esc(a.titulo || cat.label)+'</div>'
             + (a.descripcion ? '<div class="m">'+esc(a.descripcion)+'</div>' : '')
             + '<div class="m">'+cuando+'</div>'
+            + F1B_AUT
             + (res ? '<span class="est">✓ Resuelto</span>'
                    : (nC ? '<span class="conf">👥 '+nC+(nC===1?" vecino lo confirma":" vecinos lo confirman")+'</span>' : ''))
             + '</div></div>';
         }).join("")
-        + '<div class="vacio" style="padding:6px 0 4px"><button class="b" id="vacioAportar2">+ Aviso de vecinos</button></div>';
+        + '<div class="vacio" style="padding:6px 0 4px"><button class="b" id="vacioAportar2">+ Mandá tu noticia</button></div>';
     }
 
     // (Las instituciones verificadas están en Inicio → Oficial, y las alertas oficiales
@@ -7687,7 +7903,7 @@
     if(!res.length){ cont.innerHTML = '<p class="foot-note">Sin resultados para “'+esc(q)+'”.</p>'; return; }
     const COLORES = {
       noticia:{ c:"var(--ciudad)", t:"Noticia" }, aviso:{ c:"var(--region)", t:"Aviso" },
-      oferta:{ c:"var(--int)", t:"Comercio" }, comunicado:{ c:"var(--barrio)", t:"Oficial" },
+      oferta:{ c:"var(--int)", t:"Comercio" }, comunicado:{ c:"var(--barrio)", t:"Comunicado" },
       institucion:{ c:"var(--barrio)", t:"Servicio" },
     };
     cont.innerHTML = res.slice(0,40).map((r,i)=>{
