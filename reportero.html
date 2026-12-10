@@ -1248,14 +1248,20 @@
   let extendidoOriginal = "";
 
   const CAT_APORTE = [
-    {id:"agua_estancada", label:"Agua estancada", icon:"💧"},
-    {id:"calle_mal_estado", label:"Calle en mal estado", icon:"🕳️"},
-    {id:"corte_luz", label:"Corte de luz", icon:"⚡"},
-    {id:"corte_agua", label:"Corte de agua", icon:"🚱"},
-    {id:"alumbrado", label:"Alumbrado público", icon:"💡"},
-    {id:"residuos", label:"Basural / residuos", icon:"🗑️"},
-    {id:"arbol_caido", label:"Árbol o poste caído", icon:"🌳"},
-    {id:"otro_riesgo", label:"Otro riesgo", icon:"⚠️"}
+    // los 4 tipos que se eligen hoy al mandar (maqueta Fase 1b)
+    {id:"noticia", label:"Una noticia", icon:"📰"},
+    {id:"problema_servicio", label:"Problema de un servicio", icon:"🔧"},
+    {id:"foto_video", label:"Foto o video", icon:"📷"},
+    {id:"otra_cosa", label:"Otra cosa", icon:"•"},
+    // tipos viejos: ya no se ofrecen, pero los avisos guardados con ellos se siguen mostrando bien
+    {id:"agua_estancada", label:"Agua estancada", icon:"💧", viejo:true},
+    {id:"calle_mal_estado", label:"Calle en mal estado", icon:"🕳️", viejo:true},
+    {id:"corte_luz", label:"Corte de luz", icon:"⚡", viejo:true},
+    {id:"corte_agua", label:"Corte de agua", icon:"🚱", viejo:true},
+    {id:"alumbrado", label:"Alumbrado público", icon:"💡", viejo:true},
+    {id:"residuos", label:"Basural / residuos", icon:"🗑️", viejo:true},
+    {id:"arbol_caido", label:"Árbol o poste caído", icon:"🌳", viejo:true},
+    {id:"otro_riesgo", label:"Otro riesgo", icon:"⚠️", viejo:true}
   ];
 
   const VISTAS = ["viewHoy","viewCargar","viewArchivo","viewAportes","viewOfertas","viewInstituciones","viewEstadisticas"];

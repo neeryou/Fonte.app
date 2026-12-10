@@ -1681,6 +1681,8 @@
   .fx-rev{ display:flex; gap:10px; align-items:flex-start; padding:11px 12px; margin-bottom:16px; border-radius:12px; background:color-mix(in srgb,#2E7D4F 8%,var(--paper)); border:1px solid #2E7D4F33; font-family:var(--sans); font-size:.72rem; line-height:1.4; color:var(--ink-soft); }
   .fx-rev .ic{ width:22px; height:22px; border-radius:50%; background:#2E7D4F; color:#fff; display:flex; align-items:center; justify-content:center; font-size:.65rem; font-weight:800; flex:0 0 auto; }
   .fx-rev b{ color:var(--ink); }
+  #catGridForm{ grid-template-columns:1fr 1fr; }
+  #catGridForm .cat-opt{ display:flex; align-items:center; justify-content:center; min-height:44px; line-height:1.25; }
   #catGridForm .cat-opt.sel{ background:var(--ink); border-color:var(--ink); color:var(--paper); font-weight:700; }
   .fx-drop{ display:flex; align-items:center; gap:12px; border:1.5px dashed var(--line-strong); border-radius:12px; padding:14px; margin-bottom:12px; font-family:var(--sans); background:var(--surface); cursor:pointer; color:var(--ink); }
   .fx-drop > span{ font-size:1.4rem; }
@@ -2611,20 +2613,27 @@
 
   // ---- aportes del pueblo ----
   const CAT_APORTE = [
-    {id:"agua_estancada", label:"Agua estancada", icon:"💧"},
-    {id:"calle_mal_estado", label:"Calle en mal estado", icon:"🕳️"},
-    {id:"corte_luz", label:"Corte de luz", icon:"⚡"},
-    {id:"corte_agua", label:"Corte de agua", icon:"🚱"},
-    {id:"alumbrado", label:"Alumbrado público", icon:"💡"},
-    {id:"residuos", label:"Basural / residuos", icon:"🗑️"},
-    {id:"arbol_caido", label:"Árbol o poste caído", icon:"🌳"},
-    {id:"otro_riesgo", label:"Otro riesgo", icon:"⚠️"}
+    // los 4 tipos que se eligen hoy al mandar (maqueta Fase 1b)
+    {id:"noticia", label:"Una noticia", icon:"📰"},
+    {id:"problema_servicio", label:"Problema de un servicio", icon:"🔧"},
+    {id:"foto_video", label:"Foto o video", icon:"📷"},
+    {id:"otra_cosa", label:"Otra cosa", icon:"•"},
+    // tipos viejos: ya no se ofrecen, pero los avisos guardados con ellos se siguen mostrando bien
+    {id:"agua_estancada", label:"Agua estancada", icon:"💧", viejo:true},
+    {id:"calle_mal_estado", label:"Calle en mal estado", icon:"🕳️", viejo:true},
+    {id:"corte_luz", label:"Corte de luz", icon:"⚡", viejo:true},
+    {id:"corte_agua", label:"Corte de agua", icon:"🚱", viejo:true},
+    {id:"alumbrado", label:"Alumbrado público", icon:"💡", viejo:true},
+    {id:"residuos", label:"Basural / residuos", icon:"🗑️", viejo:true},
+    {id:"arbol_caido", label:"Árbol o poste caído", icon:"🌳", viejo:true},
+    {id:"otro_riesgo", label:"Otro riesgo", icon:"⚠️", viejo:true}
   ];
   // color de cada ícono en la fila de "Avisos de vecinos" de Inicio
   const CAT_APORTE_COLOR = {
     agua_estancada:"var(--region)", calle_mal_estado:"var(--int)", corte_luz:"var(--urgente)",
     corte_agua:"var(--region)", alumbrado:"var(--int)", residuos:"var(--barrio)",
-    arbol_caido:"var(--barrio)", otro_riesgo:"var(--urgente)"
+    arbol_caido:"var(--barrio)", otro_riesgo:"var(--urgente)",
+    noticia:"var(--region)", problema_servicio:"var(--urgente)", foto_video:"var(--barrio)", otra_cosa:"var(--int)"
   };
   let APORTES = [];
   // Columnas que la app pública realmente muestra de un aviso de vecinos (nunca dispositivo_id).
@@ -5938,15 +5947,21 @@
 
   // ================= FORMULARIO: APORTÁ UN DATO =================
   let categoriaSeleccionada = null;
-  document.getElementById("catGridForm").innerHTML = CAT_APORTE.map(c=>
-    '<div class="cat-opt" data-id="'+c.id+'">'+c.icon+'<br>'+c.label+'</div>'
+  document.getElementById("catGridForm").innerHTML = CAT_APORTE.filter(c=>!c.viejo).map(c=>
+    '<div class="cat-opt" data-id="'+c.id+'">'+c.icon+' '+c.label+'</div>'
   ).join("");
+  // como en la maqueta: arranca marcado "Una noticia"
+  function tipoPorDefecto(){
+    categoriaSeleccionada = "noticia";
+    document.querySelectorAll("#catGridForm .cat-opt").forEach(x=>x.classList.toggle("sel", x.getAttribute("data-id")==="noticia"));
+  }
   document.querySelectorAll("#catGridForm .cat-opt").forEach(el=>{
     el.addEventListener("click", ()=>{
       categoriaSeleccionada = el.getAttribute("data-id");
       document.querySelectorAll("#catGridForm .cat-opt").forEach(x=>x.classList.toggle("sel", x===el));
     });
   });
+  tipoPorDefecto();
   function abrirForm(){
     navAlFrente("sheetForm");
     document.getElementById("backdropForm").classList.add("show");
@@ -5964,7 +5979,7 @@
     const msg = document.getElementById("formMsg");
     const btn = document.getElementById("fSubmit");
     msg.textContent = "";
-    if(!categoriaSeleccionada){ msg.textContent = "Elegí una categoría."; return; }
+    if(!categoriaSeleccionada){ msg.textContent = "Elegí qué querés mandar."; return; }
 
     btn.disabled = true;
     msg.textContent = "Verificando…";
@@ -6046,8 +6061,7 @@
           document.getElementById("geoStatus").textContent = "Si no marcás nada, se pide tu ubicación al enviar.";
           geoLatManual = null; geoLngManual = null;
           fileInput.value = "";
-          categoriaSeleccionada = null;
-          document.querySelectorAll("#catGridForm .cat-opt").forEach(x=>x.classList.remove("sel"));
+          tipoPorDefecto();
           msg.textContent = "";
         }, 1800);
       }catch(e){ btn.disabled=false; console.error("Fonte / error de red al enviar aporte:", e); msg.textContent = "No se pudo enviar: " + e.message; }
