@@ -1805,6 +1805,37 @@
   .ed-pg.fin .again{ font-family:var(--sans); font-size:.72rem; font-weight:800; color:var(--ink-soft); border:0; background:none; cursor:pointer; }
   .ed-pg.fin .sig{ font-family:var(--sans); font-size:.6rem; color:var(--ink-faint); }
   @media (max-width:370px){ .m-cols{ grid-template-columns:1fr 92px; } .m-tit{ font-size:1.28rem; } .m-h3{ font-size:1.2rem; } .c-fonte{ font-size:1.4rem; } .m-hd .nm{ font-size:1.18rem; } }
+
+  /* ---- v2: páginas que se deslizan un poco hacia abajo ---- */
+  .ed-car{ touch-action:auto; }
+  .ed-pg.sc{ overflow-x:hidden; overflow-y:auto; overscroll-behavior-y:contain; -webkit-overflow-scrolling:touch; scrollbar-width:none; touch-action:pan-x pan-y; }
+  .ed-pg.sc::-webkit-scrollbar{ display:none; }
+  .ed-pg.sc > .m-foto{ flex:none; aspect-ratio:16/9; min-height:0; max-height:none; }
+  .ed-pg.tapa.sc{ gap:10px; }
+  .tp1{ display:flex; flex-direction:column; gap:6px; flex:none; }
+  .tp1 > *{ flex:none; }
+  .tp2{ display:flex; flex-direction:column; gap:10px; }
+  .ed-pg .m-brs{ margin-top:2px; }
+  .m-par{ display:grid; grid-template-columns:1fr 1fr; gap:10px; padding-top:6px; }
+  .m-par.uno{ grid-template-columns:1fr; }
+  .m-pc{ display:block; min-width:0; }
+  .m-pc .im{ display:block; aspect-ratio:4/3; background-size:cover; background-position:center; background-color:var(--paper-2); border-radius:4px; margin-bottom:5px; }
+  .m-pc h4{ font-family:var(--serif); font-weight:700; font-size:.84rem; line-height:1.15; margin:3px 0 0; color:var(--ink); display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; }
+  .m-row{ display:flex; gap:10px; align-items:flex-start; padding:8px 0; border-bottom:1px dotted var(--line-strong); }
+  .m-row .th{ flex:0 0 62px; width:62px; height:62px; border-radius:5px; background-size:cover; background-position:center; background-color:var(--paper-2); }
+  .m-row > div{ flex:1; min-width:0; }
+  .m-row h4{ font-family:var(--serif); font-weight:700; font-size:.88rem; line-height:1.15; margin:3px 0 0; color:var(--ink); }
+  .m-trio{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; padding-top:6px; }
+  .m-trio a{ display:block; min-width:0; }
+  .m-trio .im{ display:block; aspect-ratio:4/3; background-size:cover; background-position:center; background-color:var(--paper-2); border-radius:3px; margin-bottom:4px; }
+  .m-trio h4{ font-family:var(--serif); font-weight:700; font-size:.68rem; line-height:1.14; margin:2px 0 0; color:var(--ink); display:-webkit-box; -webkit-line-clamp:5; -webkit-box-orient:vertical; overflow:hidden; }
+  .m-trio .a-k{ font-size:.46rem; }
+  .ed-mas{ position:sticky; bottom:-9px; margin:-38px -12px -9px; height:46px; display:flex; align-items:flex-end; justify-content:center; padding-bottom:12px; background:linear-gradient(180deg, rgba(251,248,241,0), var(--paper) 78%); pointer-events:none; z-index:3; transition:opacity .2s; border-radius:0 0 10px 10px; }
+  [data-tema="oscuro"] .ed-mas{ background:linear-gradient(180deg, rgba(0,0,0,0), var(--paper) 78%); }
+  .ed-mas span{ font-family:var(--sans); font-size:.62rem; font-weight:800; color:var(--terracota); background:var(--paper); border:1px solid var(--line-strong); border-radius:999px; padding:3px 11px; box-shadow:0 1px 4px rgba(20,18,13,.12); animation:edBaja 1.6s ease-in-out infinite; }
+  .ed-pg.sin-mas .ed-mas{ opacity:0; }
+  @keyframes edBaja{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(2px); } }
+  @media (prefers-reduced-motion:reduce){ .ed-mas span{ animation:none; } }
 </style>
 </head>
 <body class="en-inicio">
@@ -7885,7 +7916,7 @@
   // 8 páginas que se deslizan al costado; cada una entra en una pantalla (el texto largo se recorta
   // en el último límite de palabra con «…»). Se arma sola con lo que ya bajó la app
   // (NOTICIAS, NOTICIAS_LOCALES, APORTES, FARM, CLIMA) + el primer párrafo de resumen_extendido.
-  var _edTimer = null, ED_HTML = "", ED_PG = 0, ED_FOTO_MALA = new Set(), ED_FOTO_OK = new Set(), ED_EXT = {}, ED_EXT_PEDIDO = new Set();
+  var ED_NOMBRES = new Set(), _edTimer = null, ED_HTML = "", ED_PG = 0, ED_FOTO_MALA = new Set(), ED_FOTO_OK = new Set(), ED_EXT = {}, ED_EXT_PEDIDO = new Set();
   function pedirEdicion(){ clearTimeout(_edTimer); _edTimer = setTimeout(()=>{ try{ pintarEdicion(); }catch(e){ console.warn("Edición del día", e); } }, 40); }
   var ED_TZ = "America/Argentina/Buenos_Aires";
   var ED_DIAS = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
@@ -7926,8 +7957,10 @@
     const out = new Set(); const ws = String(t||"").split(/\s+/);
     ws.forEach((w, i)=>{
       const c = w.replace(/[^\wÁÉÍÓÚÑáéíóúñü]/g,"");
-      if(i === 0 || c.length < 4 || !/^[A-ZÁÉÍÓÚÑ]/.test(c)) return;
-      const k = normalizar(c); if(ED_VACIAS.has(k)) return; out.add(k);
+      if(c.length < 4 || !/^[A-ZÁÉÍÓÚÑ]/.test(c)) return;
+      const k = normalizar(c); if(ED_VACIAS.has(k)) return;
+      if(i === 0 && !ED_NOMBRES.has(k)) return;   // la primera palabra cuenta solo si es un nombre (River, Boca…) y no un verbo
+      out.add(k);
     });
     return out;
   }
@@ -7964,6 +7997,9 @@
     });
     if(!todas.length) return null;
     todas.sort((a,b)=> msNota(b) - msNota(a));
+    // nombres propios que aparecen en medio de algún título: así también cuenta la primera palabra ("River campeón…")
+    ED_NOMBRES = new Set();
+    todas.forEach(n=> String(n.titulo).split(/\s+/).forEach((w, i)=>{ if(i === 0) return; const c = w.replace(/[^\wÁÉÍÓÚÑáéíóúñü]/g,""); if(c.length >= 4 && /^[A-ZÁÉÍÓÚÑ]/.test(c)) ED_NOMBRES.add(normalizar(c)); }));
     ED_FOTO_REP = {};
     todas.forEach(n=>{ n.__tk = edTokens(n.titulo); n.__pr = edPropios(n.titulo); const u = edUrlFoto(n); if(u) ED_FOTO_REP[u] = (ED_FOTO_REP[u]||0) + 1; });
     const usadas = [];
@@ -7971,19 +8007,21 @@
     let tapaPr = new Set();
     const libre = (n)=>{
       if(usadas.some(u => misma(u, n))) return false;
-      if(tapaPr.size && edComun(tapaPr, n.__tk) > 0 && usadas.filter(u => edComun(tapaPr, u.__tk) > 0).length >= 2) return false;   // un mismo tema, 2 notas como máximo
+      // un mismo tema (el de la Tapa), 2 notas como máximo en toda la edición
+      if(tapaPr.size && edComun(tapaPr, n.__pr) > 0 && usadas.filter(u => edComun(tapaPr, u.__pr) > 0).length >= 2) return false;
       return true;
     };
     const usar = (n)=>{ if(n) usadas.push(n); return n; };
     const esLocal = (n)=> ONDAS_LOCALES.has(n.onda);
     const dentro = (n, h)=> ahora - msNota(n) <= h*3600000;
-    // ---- Tapa: Quitilipi de las últimas 24 h con foto; si no, la historia más cubierta del día ----
-    let tapa = todas.find(n => esLocal(n) && dentro(n, 24) && edConFoto(n));
+    const qOk = (n)=> edConFoto(n) && !edSensible(n);
+    // ---- Tapa ----
+    let tapa = todas.find(n => esLocal(n) && dentro(n, 24) && qOk(n));
     if(!tapa){
       const cand = todas.filter(n => !esLocal(n) && dentro(n, 24) && edConFoto(n) && n.resumen_corto);
       let best = null, bs = -1;
       cand.forEach(n=>{
-        const s = todas.filter(m => m !== n && dentro(m, 36) && edComun(n.__pr, m.__pr) > 0).length;
+        const s = todas.filter(m => m !== n && dentro(m, 36) && edComun(n.__pr, m.__pr) > 0).length * 10 + n.__pr.size;   // más cubierta; a igualdad, el titular con más nombres propios
         if(s > bs){ bs = s; best = n; }
       });
       tapa = best || todas.find(n => edConFoto(n) && n.resumen_corto) || todas.find(n => !edSensible(n)) || todas[0];
@@ -7991,40 +8029,42 @@
     usar(tapa); tapaPr = tapa.__pr;
     const primera = (lista, cond)=> lista.find(n => libre(n) && (!cond || cond(n)));
     const tomar = (lista, k, cond)=>{ const out = []; for(const n of lista){ if(out.length >= k) break; if(libre(n) && (!cond || cond(n))) out.push(usar(n)); } return out; };
-    // ---- Contratapa: algo liviano con foto (otros / espectáculos / tecnología / cultura) ----
+    // ---- Contratapa ----
     const LIV = new Set(["otros","espectaculos","tecnologia","cultura","ciencia","sociedad","salud","turismo"]);
     const contraOk = (n)=> !esLocal(n) && dentro(n, 48) && LIV.has(n.categoria) && edConFoto(n) && !edSensible(n);
     const contra = usar(primera(todas, n => n.onda === "mundo" && contraOk(n)) || primera(todas, contraOk) || null);
+    const breves = tomar(todas.filter(n => !esLocal(n)), 3, n => dentro(n, 24) && !edSensible(n));
     // ---- secciones ----
     const zona = (o)=> todas.filter(n => n.onda === o && n.categoria !== "deportes");
     const dep = todas.filter(n => n.categoria === "deportes" && !esLocal(n));
-    const abre = (lista)=> usar(primera(lista, n => dentro(n, 36) && edConFoto(n) && n.resumen_corto) || primera(lista, n => n.resumen_corto) || primera(lista));
-    // Quitilipi
-    const loc = todas.filter(esLocal);
-    const qA = usar(primera(loc));
-    const qB = tomar(loc, 2);
-    const chA = abre(zona("region"));
-    const paA = abre(zona("pais"));
-    const deA = abre(dep);
-    const muA = abre(zona("mundo"));
-    // La frase / El dato: de la nota principal o, si no tiene, de otra nota de la misma sección
+    const distinta = (n)=> edComun(tapaPr, n.__pr) === 0;
+    const abre = (lista)=> usar(primera(lista, n => dentro(n, 36) && qOk(n) && n.resumen_corto && distinta(n)) || primera(lista, n => dentro(n, 36) && qOk(n) && n.resumen_corto) || primera(lista, n => n.resumen_corto) || primera(lista));
     const extra = (lista, a, tipo)=>{
       if(a && (tipo === "c" ? edCita(a) : edDato(a))) return a;
       const n = primera(lista, m => dentro(m, 48) && (tipo === "c" ? edCita(m) : edDato(m)));
       return usar(n || null);
     };
-    const chD = extra(zona("region"), chA, "d"), chC = extra(zona("region"), chA, "c");
-    const chM = tomar(zona("region"), 1);
-    const paD = extra(zona("pais"), paA, "d"), paC = extra(zona("pais").concat(zona("mundo")), paA, "c");
-    const paB = tomar(zona("pais"), 1, n => dentro(n, 36));
+    // Quitilipi: abre la más nueva CON foto válida que no sea policial ni sensible; las policiales van abajo, en fila y sin foto
+    const loc = todas.filter(esLocal);
+    const qA = usar(primera(loc, n => qOk(n) && n.resumen_corto) || primera(loc, n => qOk(n)) || primera(loc));
+    const qPar = tomar(loc, 2, qOk);
+    const qFil = tomar(loc, 3);
+    const rg = zona("region"), pa = zona("pais"), mu = zona("mundo");
+    const chA = abre(rg), paA = abre(pa), deA = abre(dep), muA = abre(mu);
+    const chD = extra(rg, chA, "d"), chC = extra(rg, chA, "c");
+    const paD = extra(pa, paA, "d"), paC = extra(pa.concat(mu), paA, "c");
     const deC = extra(dep, deA, "c"), deD = extra(dep, deA, "d");
-    const deM = tomar(dep, 1, n => dentro(n, 48));
-    const muC = extra(zona("mundo"), muA, "c");
-    const muB = tomar(zona("mundo"), 2, n => dentro(n, 36));
-    // En pocas líneas (tapa): las más nuevas que quedaron libres
-    const breves = tomar(todas.filter(n => !esLocal(n)), 3, n => dentro(n, 24));
+    const muC = extra(mu, muA, "c");
+    const par = (lista)=> tomar(lista, 2, n => qOk(n) && dentro(n, 96));
+    const chPar = par(rg), chFil = tomar(rg, 3);
+    const paPar = par(pa), paB = tomar(pa, 4, n => dentro(n, 48));
+    const dePar = par(dep), deFil = tomar(dep, 3, n => dentro(n, 96));
+    const muPar = par(mu), muB = tomar(mu, 4, n => dentro(n, 48));
+    // Tapa: las más nuevas que quedaron libres
+    const tpTrio = tomar(todas, 3, n => qOk(n) && dentro(n, 48));
+    const tpBreves = tomar(todas, 4, n => dentro(n, 48) && !edSensible(n));
     const aps = (APORTES || []).slice().sort((a,b)=> new Date(b.created_at||0) - new Date(a.created_at||0));
-    return { ahora, tapa, breves, qA, qB, chA, chD, chC, chM, paA, paD, paC, paB, deA, deC, deD, deM, muA, muC, muB, contra, ap:aps[0] || null, usadas };
+    return { ahora, tapa, breves, tpTrio, tpBreves, qA, qPar, qFil, chA, chD, chC, chPar, chFil, paA, paD, paC, paPar, paB, deA, deC, deD, dePar, deFil, muA, muC, muPar, muB, contra, aps, usadas, loc };
   }
 
   function pintarEdicion(){
@@ -8038,16 +8078,22 @@
     const hd = (t, col, n, ver)=> '<div class="m-hd" style="--w:'+col+'"><span class="nm">'+t+'</span><i>pág. '+n+' de '+T+'</i><button type="button" data-ed-vermas="'+ver+'">Ver más ›</button></div>';
     const foto = (n)=> (n && edConFoto(n)) ? '<a class="m-foto" data-ed-id="'+esc(n.id)+'" data-ed-foto="'+esc(n.id)+'" style="'+edBg(n)+'"></a>' : '';
     const titu = (n, cls)=> '<a data-ed-id="'+esc(n.id)+'"><h3 class="'+cls+'">'+esc(n.titulo)+'</h3></a>';
-    const cuerpo = (n)=> edFit("m-baj", n.resumen_corto, 1, 14) + edFit("m-p2", edParrafo(n), 2, 8) + SL(n);
+    const cuerpoSc = (n)=> edFit("m-baj", n.resumen_corto, 1, 14) + edFit("m-p2", edCorta(edParrafo(n), 460), 2, 8) + SL(n);
     const dato = (n)=>{ if(!n) return ""; const d = edDato(n); return d ? '<a class="m-box m-dato" data-ed-id="'+esc(n.id)+'"><div class="m-box-k">El dato</div><div class="num">'+esc(String(d.numero))+'</div><div class="m-dato-l">'+esc(edCorta(d.etiqueta, 70))+'</div></a>' : ""; };
     const frase = (n, max)=>{ if(!n) return ""; const c = edCita(n); return c ? '<a class="m-box m-frase" data-ed-id="'+esc(n.id)+'"><div class="m-box-k">La frase</div><blockquote>“'+esc(edCorta(c.texto, max||95))+'”</blockquote>'+(c.quien ? '<div class="q">— '+esc(c.quien)+'</div>' : '')+'</a>' : ""; };
     const duo = (a, b)=>{ const x = [a, b].filter(Boolean); return x.length ? '<div class="m-duo'+(x.length === 1 ? ' one' : '')+'">'+x.join("")+'</div>' : ""; };
     const breve = (n)=> '<a class="m-breve" data-ed-id="'+esc(n.id)+'"><b>'+esc(n.titulo)+'.</b> '+esc(edCorta(n.resumen_corto, 70))+' <span>'+esc(edFuente(n))+' · '+esc(edCuando(msNota(n)))+'</span></a>';
-    const mini = (n)=> '<a class="m-mini" data-ed-id="'+esc(n.id)+'">'+(edConFoto(n) ? '<span class="th" data-ed-foto="'+esc(n.id)+'" style="'+edBg(n)+'"></span>' : '')+'<div>'+edK(n)+'<h4>'+esc(n.titulo)+'</h4></div></a>';
     const brs = (k, l)=> l.length ? '<div class="m-brs"><div class="m-brs-k">'+k+'</div>'+l.map(breve).join("")+'</div>' : "";
+    // "de a dos" con foto
+    const pc = (n)=> '<a class="m-pc" data-ed-id="'+esc(n.id)+'"><span class="im" data-ed-foto="'+esc(n.id)+'" style="'+edBg(n)+'"></span>'+edK(n)+'<h4>'+esc(n.titulo)+'</h4>'+edBy(n)+'</a>';
+    const pares = (k, l)=> l.length ? '<div class="m-brs"><div class="m-brs-k">'+k+'</div><div class="m-par'+(l.length === 1 ? ' uno' : '')+'">'+l.map(pc).join("")+'</div></div>' : "";
+    // fila con miniatura (sin foto si es policial / sensible / la foto no carga)
+    const fila = (n)=> '<a class="m-row" data-ed-id="'+esc(n.id)+'">'+(edConFoto(n) ? '<span class="th" data-ed-foto="'+esc(n.id)+'" style="'+edBg(n)+'"></span>' : '')+'<div>'+edK(n)+'<h4>'+esc(n.titulo)+'</h4>'+edBy(n)+'</div></a>';
+    const filas = (k, l)=> l.length ? '<div class="m-brs"><div class="m-brs-k">'+k+'</div>'+l.map(fila).join("")+'</div>' : "";
     const vacio = (t)=> '<div class="m-nota">'+t+'</div>';
+    const mas = '<div class="ed-mas"><span>⌄ Hay más notas abajo</span></div>';
     const pages = [];
-    // ---- 1 Tapa ----
+    // ---- 1 Tapa (primera pantalla = papel; abajo, más portada) ----
     const x = E.tapa;
     let farmV = "Cargando…";
     if(FARM && FARM.ahora && FARM.ahora.length) farmV = FARM.ahora.map(f=> f.farmacia).filter(Boolean).slice(0,2).join(" + ");
@@ -8060,60 +8106,63 @@
       climaS = (par ? par[0].toLowerCase() : "") + (cc && typeof cc.temperature_2m === "number" ? " · ahora " + Math.round(cc.temperature_2m) + "°" : "");
     }
     const SECS = [["Quitilipi","var(--ciudad)"],["Chaco","var(--region)"],["País","var(--pais)"],["Deportes","#2F6B4A"],["Mundo","var(--mundo)"],["Contratapa","var(--ink)"]];
-    pages.push({ sec:"Tapa", h:'<section class="ed-pg tapa">'
+    const trio = E.tpTrio.length ? '<div class="m-brs"><div class="m-brs-k">Más en portada</div><div class="m-trio">'+E.tpTrio.map(n=>'<a data-ed-id="'+esc(n.id)+'"><span class="im" data-ed-foto="'+esc(n.id)+'" style="'+edBg(n)+'"></span>'+edK(n)+'<h4>'+esc(n.titulo)+'</h4></a>').join("")+'</div></div>' : "";
+    pages.push({ sec:"Tapa", h:'<section class="ed-pg tapa sc"><div class="tp1">'
       + '<div class="c-mast"><button type="button" class="c-ear" data-ed-farm="1"><b>💊 Farmacia</b><span>'+esc(farmV)+'</span></button><div class="c-title"><div class="c-fonte">FONTE</div><div class="c-ed">Edición del día</div></div><button type="button" class="c-ear r" data-ed-clima="1"><b>'+esc(climaB)+'</b><span>'+esc(climaS)+'</span></button></div>'
       + '<div class="c-fecha"><span>Quitilipi, '+esc(fecha)+' de '+p0.y+'</span><span>Pág. 1 de '+T+'</span></div>'
       + '<div class="c-volanta"><span class="a-pill">Tapa</span>'+edK(x)+'</div>' + titu(x, "m-tit")
       + '<div class="m-cols"><div class="m-col1">'+foto(x)+(edConFoto(x) ? '<div class="c-epi">'+esc(edFuente(x))+' · '+esc(edCuando(msNota(x)))+'</div>' : edBy(x))
       + edFit("m-baj", x.resumen_corto, 1, 14) + edFit("m-p1 cap", edParrafo(x), 2, 8) + '</div>'
       + '<aside class="m-col2"><div class="c-col2-k">En pocas líneas</div>' + (E.breves.length ? E.breves.map(b=>'<a class="c-breve" data-ed-id="'+esc(b.id)+'"><b>'+esc(b.titulo)+'</b><span>'+esc(edCorta(b.resumen_corto, 60))+'</span></a>').join("") : '<div class="c-breve"><span>Sin más notas de hoy.</span></div>') + '</aside></div>'
-      + '<div class="m-sum"><span class="k">Adentro</span>'+SECS.map((s,i)=>'<a data-ed-pag="'+(i+1)+'" style="--w:'+s[1]+'"><b>'+s[0]+'</b><i>'+(i+2)+'</i></a>').join("")+'</div>' + SL(x) + '</section>' });
+      + '<div class="m-sum"><span class="k">Adentro</span>'+SECS.map((s,i)=>'<a data-ed-pag="'+(i+1)+'" style="--w:'+s[1]+'"><b>'+s[0]+'</b><i>'+(i+2)+'</i></a>').join("")+'</div>' + SL(x) + '</div>'
+      + '<div class="tp2">' + trio + brs("Más en pocas líneas", E.tpBreves) + '</div>' + mas + '</section>' });
     // ---- 2 Quitilipi + cartas ----
-    let h = '<section class="ed-pg">' + hd("Quitilipi", "var(--ciudad)", 2, "local");
+    let h = '<section class="ed-pg sc">' + hd("Quitilipi", "var(--ciudad)", 2, "local");
     if(E.qA){
-      if(ahora - msNota(E.qA) > 36*3600000){ const p = edPartes(msNota(E.qA)); h += vacio("ⓘ No hay notas nuevas de Quitilipi desde el "+ED_DIAS[p.wd]+" "+p.d+" de "+ED_MESES[p.m-1]+"; esto es lo más reciente."); }
-      const q = E.qA, cf = edConFoto(q);
-      h += '<div class="m-abre'+(cf ? '' : ' nf')+'">'+(cf ? '<a class="th" data-ed-id="'+esc(q.id)+'" data-ed-foto="'+esc(q.id)+'" style="'+edBg(q)+'"></a>' : '')+'<div>'+edK(q)+'<a data-ed-id="'+esc(q.id)+'"><h3>'+esc(q.titulo)+'</h3></a>'+edBy(q)+'</div></div>'
-        + edFit("m-baj", q.resumen_corto, 1, 14) + edFit("m-p2", edParrafo(q), 2, 8) + SL(q) + brs("Más de Quitilipi", E.qB);
+      const q = E.qA;
+      if(E.loc.length && ahora - msNota(E.loc[0]) > 36*3600000){ const p = edPartes(msNota(E.loc[0])); h += vacio("ⓘ No hay notas nuevas de Quitilipi desde el "+ED_DIAS[p.wd]+" "+p.d+" de "+ED_MESES[p.m-1]+"; esto es lo más reciente."); }
+      h += foto(q) + edK(q) + titu(q, "m-h3") + edBy(q) + edFit("m-baj", q.resumen_corto, 1, 14) + edFit("m-p2", edCorta(edParrafo(q), 460), 2, 8) + SL(q)
+        + pares("Más de Quitilipi", E.qPar) + filas("También en Quitilipi", E.qFil);
     } else h += vacio("Todavía no hay noticias de Quitilipi.");
-    const ap = E.ap;
     h += '<div class="m-cartas"><div class="m-cartas-k"><span class="f1b-tag">Cartas de lectores</span><span>Reportes de vecinos</span></div>';
-    if(ap){
-      const cat = (typeof CAT_APORTE !== "undefined" && CAT_APORTE.find(c=>c.id===ap.categoria)) || { label:"Aviso" };
-      const fa = urlSegura((fotosDe(ap) || [])[0] || "");
-      h += '<div class="m-carta" data-ed-aporte="'+esc(ap.id)+'"><div class="tx"><h4>'+esc(ap.titulo || cat.label)+'</h4>'+(ap.descripcion ? '<p>'+esc(ap.descripcion)+'</p>' : '')
-        + '<div class="m-aut">Enviado por un vecino · <b>revisado por Fonte ✓</b> · '+esc(edCuando(new Date(ap.created_at).getTime()))+'</div></div>'
-        + (fa ? '<span class="th" style="background-image:url(\''+esc(miniDe(fa))+'\')"></span>' : '') + '</div>';
+    if(E.aps.length){
+      E.aps.slice(0, 3).forEach(ap=>{
+        const cat = (typeof CAT_APORTE !== "undefined" && CAT_APORTE.find(c=>c.id===ap.categoria)) || { label:"Aviso" };
+        const fa = urlSegura((fotosDe(ap) || [])[0] || "");
+        h += '<div class="m-carta" data-ed-aporte="'+esc(ap.id)+'"><div class="tx"><h4>'+esc(ap.titulo || cat.label)+'</h4>'+(ap.descripcion ? '<p>'+esc(ap.descripcion)+'</p>' : '')
+          + '<div class="m-aut">Enviado por un vecino · <b>revisado por Fonte ✓</b> · '+esc(edCuando(new Date(ap.created_at).getTime()))+'</div></div>'
+          + (fa ? '<span class="th" style="background-image:url(\''+esc(miniDe(fa))+'\')"></span>' : '') + '</div>';
+      });
     } else h += '<div class="m-aut">Todavía no hay reportes de los vecinos.</div>';
-    h += '<button type="button" class="m-mandar" data-ed-mandar="1"><span>¿Viste algo en tu barrio?</span><b>+ Mandar reporte</b></button></div></section>';
+    h += '<button type="button" class="m-mandar" data-ed-mandar="1"><span>¿Viste algo en tu barrio?</span><b>+ Mandar reporte</b></button></div>' + mas + '</section>';
     pages.push({ sec:"Quitilipi", h });
     // ---- 3..6 secciones ----
     const secc = (nom, col, n, ver, a, extraH)=>{
-      let s = '<section class="ed-pg">' + hd(nom, col, n, ver);
+      let s = '<section class="ed-pg sc">' + hd(nom, col, n, ver);
       if(!a) s += vacio("Hoy no hay notas nuevas de esta sección.");
-      else s += foto(a) + edK(a) + titu(a, "m-h3") + cuerpo(a) + extraH;
-      return s + '</section>';
+      else s += foto(a) + edK(a) + titu(a, "m-h3") + edBy(a) + cuerpoSc(a) + extraH;
+      return s + mas + '</section>';
     };
-    pages.push({ sec:"Chaco", h:secc("Chaco", "var(--region)", 3, "region", E.chA, duo(dato(E.chD), frase(E.chC)) + E.chM.map(mini).join("")) });
-    pages.push({ sec:"País", h:secc("País", "var(--pais)", 4, "pais", E.paA, duo(dato(E.paD), frase(E.paC)) + brs("En pocas líneas", E.paB)) });
-    pages.push({ sec:"Deportes", h:secc("Deportes", "#2F6B4A", 5, "pais", E.deA, duo(frase(E.deC), dato(E.deD)) + E.deM.map(mini).join("")) });
-    pages.push({ sec:"Mundo", h:secc("Mundo", "var(--mundo)", 6, "mundo", E.muA, duo(frase(E.muC, 110)) + brs("En pocas líneas", E.muB)) });
+    pages.push({ sec:"Chaco", h:secc("Chaco", "var(--region)", 3, "region", E.chA, duo(dato(E.chD), frase(E.chC)) + pares("Más de Chaco", E.chPar) + filas("También en Chaco", E.chFil)) });
+    pages.push({ sec:"País", h:secc("País", "var(--pais)", 4, "pais", E.paA, duo(dato(E.paD), frase(E.paC)) + pares("Más de Argentina", E.paPar) + brs("En pocas líneas", E.paB)) });
+    pages.push({ sec:"Deportes", h:secc("Deportes", "#2F6B4A", 5, "pais", E.deA, duo(frase(E.deC), dato(E.deD)) + pares("Más deportes", E.dePar) + filas("También en deportes", E.deFil)) });
+    pages.push({ sec:"Mundo", h:secc("Mundo", "var(--mundo)", 6, "mundo", E.muA, duo(frase(E.muC, 110)) + pares("Más del mundo", E.muPar) + brs("En pocas líneas", E.muB)) });
     // ---- 7 Contratapa ----
     const c = E.contra;
     pages.push({ sec:"Contratapa", h:'<section class="ed-pg dark"><div class="m-ct-k"><span>Contratapa</span><i>pág. 7 de '+T+'</i></div>'
       + (c ? foto(c) + edK(c) + titu(c, "m-h3") + edFit("m-baj", c.resumen_corto, 1, 14) + edFit("m-p2 one", edParrafo(c), 2, 8) + '<div>'+edBy(c)+'</div>' + SL(c) : '<div class="m-nota">Hoy no hay una nota liviana para la contratapa.</div>') + '</section>' });
     // ---- 8 Ya estás al día ----
     const sem = edSemana();
+    const ap = E.aps[0] || null;
     const notasN = E.usadas.filter(Boolean).length;
     const waTxt = "Edición del día de Fonte (" + fecha + "): " + x.titulo + "\nhttps://www.fonte.city";
     pages.push({ sec:"Ya estás al día", h:'<section class="ed-pg fin"><div class="m-rule"></div><div class="ck">✓</div><h2>Ya estás al día</h2><p class="ed">Edición del '+esc(fecha)+'</p>'
-      + '<div class="meta">'+notasN+' notas · '+T+' páginas'+(ap ? ' · 1 reporte de vecinos' : '')+' · actualizada '+edHora(ahora)+'</div>'
+      + '<div class="meta">'+notasN+' notas · '+T+' páginas'+(ap ? ' · '+Math.min(3, E.aps.length)+' reporte'+(Math.min(3, E.aps.length) > 1 ? 's' : '')+' de vecinos' : '')+' · actualizada '+edHora(ahora)+'</div>'
       + '<a class="wa" href="https://wa.me/?text='+encodeURIComponent(waTxt)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.4z"/></svg>Compartir por WhatsApp</a>'
       + '<button type="button" class="todas" data-ed-todas="1">Ver todas las noticias'+(sem ? ' ('+sem+')' : '')+' ›</button>'
       + '<button type="button" class="again" data-ed-pag="0">↺ Volver a la tapa</button><div class="sig">Se abre «Todas», con todas las noticias y sus formatos.</div></section>' });
     const html = '<div class="ed-bar"><span class="pgn"></span><span class="dots">'+pages.map((p,i)=>'<i data-ed-pag="'+i+'"></i>').join("")+'</span></div>'
       + '<div class="ed-car" id="edCar">'+pages.map(p=>p.h.replace('<section class="ed-pg', '<section data-sec="'+esc(p.sec)+'" class="ed-pg')).join("")+'</div>';
-    // primer párrafo: se pide una sola vez para las notas elegidas
     const falta = E.usadas.filter(n => n && !ED_EXT[String(n.id)] && !n.resumen_extendido && !ED_EXT_PEDIDO.has(String(n.id))).map(n=>String(n.id));
     if(falta.length){
       falta.forEach(id=> ED_EXT_PEDIDO.add(id));
@@ -8122,14 +8171,18 @@
     }
     if(html !== ED_HTML){
       const car0 = document.getElementById("edCar");
-      if(car0 && car0.clientWidth) ED_PG = edIdx(car0);
+      let sc0 = 0;
+      if(car0 && car0.clientWidth){ ED_PG = edIdx(car0); const pg0 = car0.querySelectorAll(".ed-pg")[ED_PG]; sc0 = pg0 ? pg0.scrollTop : 0; }
       ED_HTML = html; box.innerHTML = html;
       edMedir();
       const car = document.getElementById("edCar");
-      car.addEventListener("scroll", ()=>{ ED_PG = edIdx(car); edMarcar(); }, { passive:true });
+      let _t = null;
+      car.addEventListener("scroll", ()=>{ ED_PG = edIdx(car); edMarcar(); clearTimeout(_t); _t = setTimeout(edReponer, 220); }, { passive:true });
+      car.querySelectorAll(".ed-pg.sc").forEach(pg=> pg.addEventListener("scroll", ()=> edHintMas(pg), { passive:true }));
       edIr(ED_PG, false);
+      if(sc0){ const pg1 = car.querySelectorAll(".ed-pg")[ED_PG]; if(pg1) pg1.scrollTop = sc0; }
+      car.querySelectorAll(".ed-pg.sc").forEach(edHintMas);
     } else { edMedir(); }
-    // fotos: si no cargan (403) o son un logo chico, la nota pasa a ir sin foto
     box.querySelectorAll("[data-ed-foto]").forEach(el=>{
       const id = el.getAttribute("data-ed-foto"); if(ED_FOTO_OK.has(id)) return;
       const m = (el.getAttribute("style")||"").match(/url\('([^']+)'\)/); if(!m) return;
@@ -8140,13 +8193,22 @@
     });
   }
   function edIdx(car){ const ps = car.querySelectorAll(".ed-pg"); if(ps.length < 2) return 0; const w = ps[1].offsetLeft - ps[0].offsetLeft; return Math.max(0, Math.min(ps.length-1, Math.round(car.scrollLeft / w))); }
+  // cada página vuelve arriba cuando te vas a otra
+  function edReponer(){ document.querySelectorAll("#edCar .ed-pg").forEach((pg, k)=>{ if(k !== ED_PG && pg.scrollTop > 0) pg.scrollTop = 0; }); }
+  function edHintMas(pg){
+    const hay = pg.scrollHeight > pg.clientHeight + 24;
+    const alFinal = pg.scrollTop + pg.clientHeight >= pg.scrollHeight - 8;
+    pg.classList.toggle("sin-mas", !hay || alFinal);
+  }
   function edIr(i, suave){
     const car = document.getElementById("edCar"); if(!car) return;
     const ps = car.querySelectorAll(".ed-pg"); if(!ps.length) return;
     i = Math.max(0, Math.min(ps.length-1, i|0)); ED_PG = i;
+    if(ps[i] && ps[i].scrollTop && !suave) ps[i].scrollTop = ps[i].scrollTop; 
     const w = ps.length > 1 ? ps[1].offsetLeft - ps[0].offsetLeft : 0;
     car.scrollTo({ left:i*w, behavior: suave ? "smooth" : "instant" });
     edMarcar();
+    if(suave) setTimeout(()=>{ if(ps[i]) ps[i].scrollTop = 0; edReponer(); }, 450);
   }
   function edMarcar(){
     const car = document.getElementById("edCar"); if(!car) return;
@@ -8155,7 +8217,6 @@
     if(pg && ps[i]) pg.innerHTML = 'Pág. <b>'+(i+1)+'</b> de '+ps.length+' · '+esc(ps[i].getAttribute("data-sec") || "");
     document.querySelectorAll("#edicionHoy .ed-bar .dots i").forEach((d,k)=> d.classList.toggle("on", k === i));
   }
-  // alto del carrusel = lo que queda entre las pestañas y la barra de abajo; después se recorta el texto
   function edMedir(){
     document.body.classList.toggle("ed-on", pestanaActual() === "ciudad");
     const car = document.getElementById("edCar"); if(!car || !car.offsetParent) return;
@@ -8168,24 +8229,36 @@
   }
   function edAjustar(){
     document.querySelectorAll("#edCar .ed-pg").forEach(pg=>{
-      const els = Array.from(pg.querySelectorAll("[data-fit]")).sort((a,b)=> (+b.dataset.fit) - (+a.dataset.fit));
+      let box = pg, objetivo = 0;
+      if(pg.classList.contains("sc")){
+        // solo la primera pantalla de la Tapa se ajusta; el resto de las páginas fluye y se desliza hacia abajo
+        box = pg.querySelector(".tp1");
+        if(!box){ edHintMas(pg); return; }
+        const cs = getComputedStyle(pg);
+        box.style.height = "";
+        // la primera pantalla de la Tapa llega hasta ~44 px antes del borde de abajo: así asoma «Más en portada»
+        objetivo = Math.max(300, pg.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 44);
+      }
+      const els = Array.from(box.querySelectorAll("[data-fit]")).sort((a,b)=> (+b.dataset.fit) - (+a.dataset.fit));
       els.forEach(e=>{ e.textContent = e.dataset.full; });
-      const sobra = ()=> pg.scrollHeight > pg.clientHeight + 1;
+      box.querySelectorAll("[style*='display: none']").forEach(o=>{ o.style.display = ""; });
+      const sobra = ()=> objetivo ? box.offsetHeight > objetivo + 1 : box.scrollHeight > box.clientHeight + 1;
+      if(!box.classList.contains("tp1") && pg.classList.contains("sc")) return;
       for(const e of els){
         if(!sobra()) break;
         const ws = e.dataset.full.split(/\s+/), min = +e.dataset.min || 8;
-        let lo = min, hi = ws.length;   // búsqueda binaria de cuántas palabras entran
+        let lo = min, hi = ws.length;
         const poner = (k)=>{ e.textContent = k >= ws.length ? e.dataset.full : ws.slice(0, k).join(" ").replace(/[\s,;:.\-–]+$/,"") + "…"; };
         poner(lo);
         if(sobra()){ continue; }
         while(lo < hi){ const mid = Math.ceil((lo + hi) / 2); poner(mid); if(sobra()) hi = mid - 1; else lo = mid; }
         poner(lo);
       }
-      // si aún no entra, se esconden los recuadros de abajo (breves / nota corta) de a uno
-      const ocultables = pg.classList.contains("tapa")
-        ? Array.from(pg.querySelectorAll(".m-p1, .c-epi")).concat(Array.from(pg.querySelectorAll(".c-breve")).reverse())
-        : Array.from(pg.querySelectorAll(".m-brs .m-breve, .m-mini, .m-duo")).reverse();
-      for(const o of ocultables){ if(!sobra()) break; o.style.display = "none"; const b = o.closest(".m-brs"); if(b && !b.querySelector(".m-breve:not([style*=\"none\"])")) b.style.display = "none"; }
+      const ocultables = box.classList.contains("tp1")
+        ? Array.from(box.querySelectorAll(".m-p1, .c-epi")).concat(Array.from(box.querySelectorAll(".c-breve")).reverse())
+        : [];
+      for(const o of ocultables){ if(!sobra()) break; o.style.display = "none"; }
+      if(pg.classList.contains("sc")) edHintMas(pg);
     });
   }
   function pintarEdTabs(esMas){
