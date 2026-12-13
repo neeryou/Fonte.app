@@ -1691,6 +1691,93 @@
   .fx-anon{ display:flex; align-items:center; gap:9px; margin-top:14px; font-family:var(--sans); font-size:.7rem; color:var(--ink-soft); }
   .fx-anon .bx{ width:18px; height:18px; border-radius:5px; border:1.5px solid #2E7D4F; flex:0 0 auto; background:#2E7D4F; color:#fff; font-size:.62rem; font-weight:800; display:flex; align-items:center; justify-content:center; }
   #f1bSemana, #f1bN1{ font-weight:inherit!important; color:inherit!important; }
+
+  /* ===== EDICIÓN DEL DÍA (13/12, rama edicion-del-dia): Inicio = Diario de bolsillo + pestañas "Edición de hoy | Todas" ===== */
+  #inicioF1b{ display:none!important; }
+  .ed-tabs{ max-width:var(--wrap); margin:0 auto; padding:10px 18px 4px; }
+  .ed-tabs-in{ display:flex; gap:6px; padding:4px; border-radius:999px; background:var(--paper-2); border:1px solid var(--line); }
+  .ed-tab{ flex:1; border:0; background:none; font-family:var(--sans); font-weight:700; font-size:.8rem; color:var(--ink-soft); padding:9px 10px; border-radius:999px; letter-spacing:-.005em; cursor:pointer; }
+  .ed-tab.on{ background:var(--ink); color:var(--paper); font-weight:800; box-shadow:0 1px 3px rgba(20,18,13,.18); }
+  .ed-tab .n{ font-weight:600; opacity:.75; }
+  body.pg-on .ed-tabs{ display:none!important; }
+  #edicionHoy{ font-family:var(--serif); padding-bottom:14px; }
+  #edicionHoy a, #edicionHoy button{ -webkit-tap-highlight-color:transparent; }
+  .a-mast{ padding:12px 18px 0; text-align:center; }
+  .a-rule{ height:3px; background:var(--ink); } .a-rule.thin{ height:1px; margin-top:8px; }
+  .a-fonte{ font-family:var(--sans); font-weight:800; letter-spacing:.34em; font-size:.62rem; color:var(--ink-soft); margin-top:10px; text-transform:uppercase; }
+  .a-fonte i{ font-style:normal; color:var(--terracota); margin:0 .35em; }
+  .a-mast h1{ font-family:var(--serif); font-weight:800; font-size:2.35rem; line-height:1; letter-spacing:-.02em; margin:6px 0 10px; font-variation-settings:"opsz" 144; color:var(--ink); }
+  .a-date{ display:flex; justify-content:space-between; align-items:center; padding:7px 0 0; font-family:var(--sans); font-size:.7rem; color:var(--ink-soft); }
+  .a-date b{ color:var(--ink); font-weight:800; letter-spacing:.02em; }
+  .a-date span{ font-weight:700; border:1px solid var(--line-strong); border-radius:999px; padding:2px 9px; font-size:.64rem; }
+  .a-strip{ display:flex; margin:11px 18px 0; border:1px solid var(--line); background:var(--surface); border-radius:11px; font-family:var(--sans); overflow:hidden; }
+  .a-strip button{ border:0; background:none; text-align:left; font:inherit; color:inherit; cursor:pointer; }
+  .a-strip .l{ font-size:.5rem; font-weight:800; letter-spacing:.09em; text-transform:uppercase; color:var(--ink-faint); }
+  .a-strip .v{ font-size:.76rem; font-weight:700; color:var(--ink); margin-top:2px; line-height:1.2; }
+  .a-strip small{ font-weight:600; color:var(--ink-faint); font-size:.64rem; }
+  .a-s1{ flex:1.35; display:flex; align-items:center; gap:8px; padding:9px 12px; border-right:1px solid var(--line)!important; min-width:0; }
+  .a-s1 .e{ font-size:1.05rem; } .a-s2{ flex:1; padding:9px 12px; min-width:0; }
+  .ult{ display:flex; align-items:center; gap:11px; margin:14px 18px 0; padding:10px 12px; border-radius:12px; background:color-mix(in srgb,var(--urgente) 9%,var(--paper)); border:1px solid color-mix(in srgb,var(--urgente) 28%,var(--line)); border-left:4px solid var(--urgente); font-family:var(--sans); cursor:pointer; text-decoration:none; color:inherit; }
+  .ult .dot{ flex:0 0 9px; width:9px; height:9px; border-radius:50%; background:var(--urgente); box-shadow:0 0 0 4px color-mix(in srgb,var(--urgente) 18%,transparent); }
+  .ult .tx{ flex:1; min-width:0; }
+  .ult .k{ font-size:.62rem; font-weight:800; letter-spacing:.02em; color:var(--urgente); }
+  .ult .k i{ font-style:normal; margin:0 2px; }
+  .ult .h{ font-family:var(--serif); font-weight:700; font-size:.92rem; line-height:1.18; color:var(--ink); margin-top:3px; }
+  .ult .ch{ color:var(--urgente); font-size:1.3rem; }
+  .a-tapa{ display:block; margin:16px 0 0; padding:0 18px; cursor:pointer; color:inherit; text-decoration:none; }
+  .a-tl{ display:flex; align-items:center; gap:9px; margin-bottom:8px; }
+  .a-pill{ background:var(--terracota); color:#fff; font-family:var(--sans); font-weight:800; font-size:.56rem; letter-spacing:.16em; text-transform:uppercase; padding:3px 9px; border-radius:4px; }
+  .a-k{ display:flex; align-items:center; gap:6px; font-family:var(--sans); font-size:.58rem; font-weight:800; letter-spacing:.09em; text-transform:uppercase; color:var(--ink-faint); }
+  .a-k i{ width:3px; height:3px; border-radius:50%; background:var(--ink-20); }
+  [data-tema="oscuro"] .a-k span[style]{ filter:brightness(1.6); }
+  .a-timg{ aspect-ratio:16/9.4; border-radius:3px; background-size:cover; background-position:center; background-color:var(--paper-2); }
+  .a-tapa h2{ font-family:var(--serif); font-weight:800; font-size:1.62rem; line-height:1.08; letter-spacing:-.018em; margin:11px 0 7px; color:var(--ink); }
+  .a-tapa p{ font-size:.92rem; line-height:1.38; color:var(--ink-soft); margin:0; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .a-by{ font-family:var(--sans); font-size:.62rem; color:var(--ink-faint); margin-top:7px; }
+  .a-by b{ color:var(--ink-soft); font-weight:800; letter-spacing:.02em; }
+  .a-idx{ display:flex; align-items:center; gap:7px; margin:16px 18px 0; padding:10px 0; border-top:1px solid var(--ink); border-bottom:1px solid var(--line); font-family:var(--sans); }
+  .a-idx .t{ font-size:.52rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint); margin-right:auto; }
+  .a-idx a{ font-size:.7rem; font-weight:700; color:var(--ink); display:flex; align-items:center; gap:5px; cursor:pointer; text-decoration:none; }
+  .a-idx b{ width:17px; height:17px; border-radius:50%; background:var(--ink); color:var(--paper); font-size:.6rem; display:flex; align-items:center; justify-content:center; }
+  .a-sec{ display:flex; align-items:baseline; gap:9px; margin:26px 18px 0; padding-top:10px; border-top:3px solid var(--w); scroll-margin-top:12px; }
+  .a-sec .num{ font-family:var(--serif); font-weight:800; font-size:1.05rem; color:var(--w); }
+  .a-sec h2{ font-family:var(--serif); font-weight:800; font-size:1.45rem; letter-spacing:-.015em; margin:0; color:var(--ink); }
+  .a-sec .vm{ margin-left:auto; font-family:var(--sans); font-size:.72rem; font-weight:800; color:var(--ink); background:none; border:0; padding:4px 0 4px 10px; cursor:pointer; white-space:nowrap; }
+  .a-body{ padding:0 18px; }
+  .a-it{ display:flex; gap:12px; padding:14px 0; border-bottom:1px solid var(--line); cursor:pointer; color:inherit; text-decoration:none; }
+  .a-tx{ flex:1; min-width:0; } .a-th{ flex:0 0 82px; width:82px; height:82px; border-radius:6px; background-size:cover; background-position:center; background-color:var(--paper-2); display:block; }
+  .a-it h3{ font-family:var(--serif); font-weight:700; font-size:1.06rem; line-height:1.16; letter-spacing:-.01em; margin:5px 0 4px; color:var(--ink); }
+  .a-it p{ font-size:.78rem; line-height:1.35; color:var(--ink-soft); margin:0; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+  .a-nota{ font-family:var(--sans); font-size:.66rem; color:var(--ink-faint); padding:9px 0 0; line-height:1.35; }
+  .a-nota::before{ content:"ⓘ "; }
+  .a-vec{ margin-top:12px; background:var(--paper-2); border-radius:11px; padding:11px 12px; }
+  .a-vec .vh{ display:flex; align-items:center; justify-content:space-between; font-family:var(--sans); }
+  .a-vec .dt{ font-size:.6rem; color:var(--ink-faint); font-weight:700; }
+  .a-vec .vb{ display:flex; gap:11px; margin-top:7px; align-items:flex-start; cursor:pointer; }
+  .a-vec .vb > div{ flex:1; min-width:0; }
+  .a-vec h4{ font-family:var(--serif); font-size:.94rem; font-weight:700; margin:0 0 3px; line-height:1.18; color:var(--ink); }
+  .a-vec p{ font-family:var(--sans); font-size:.7rem; line-height:1.35; color:var(--ink-soft); margin:0; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .a-vec .a-th{ flex:0 0 64px; width:64px; height:64px; }
+  .a-vec .rv{ color:#2E7D4F; font-weight:700; }
+  [data-tema="oscuro"] .a-vec .rv{ color:#5FBF82; }
+  .a-mandar{ display:flex; align-items:center; justify-content:space-between; width:100%; margin-top:9px; padding:9px 12px; border:1px dashed var(--line-strong); border-radius:11px; font-family:var(--sans); font-size:.72rem; color:var(--ink-soft); background:none; text-align:left; cursor:pointer; }
+  .a-mandar b{ font-weight:800; color:var(--ink); white-space:nowrap; }
+  .a-sub{ font-family:var(--sans); font-size:.56rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--pais); padding:12px 0 2px; }
+  .a-sub.m{ color:var(--mundo); border-top:1px solid var(--line-strong); margin-top:4px; padding-top:12px; }
+  .a-li{ display:flex; gap:11px; padding:10px 0; border-bottom:1px solid var(--line); cursor:pointer; color:inherit; text-decoration:none; }
+  .a-li h4{ font-family:var(--serif); font-weight:700; font-size:.98rem; line-height:1.18; margin:3px 0 0; letter-spacing:-.008em; color:var(--ink); }
+  .a-vacio{ font-family:var(--sans); font-size:.72rem; color:var(--ink-faint); padding:12px 0; }
+  .a-cierre{ margin:30px 18px 0; text-align:center; padding-top:2px; }
+  .a-cierre .a-rule{ margin-bottom:22px; }
+  .a-cierre .ck{ width:46px; height:46px; margin:0 auto 10px; border-radius:50%; background:#2E7D4F; color:#fff; display:flex; align-items:center; justify-content:center; font-size:1.4rem; font-weight:800; font-family:var(--sans); }
+  .a-cierre h2{ font-family:var(--serif); font-weight:800; font-size:2rem; letter-spacing:-.02em; margin:0; line-height:1.05; color:var(--ink); }
+  .a-cierre p{ font-family:var(--serif); font-style:italic; font-size:.98rem; color:var(--ink-soft); margin:6px 0 0; }
+  .a-cierre .meta{ font-family:var(--sans); font-size:.62rem; color:var(--ink-faint); margin:10px 0 18px; padding:8px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .a-cierre .wa{ display:flex; align-items:center; justify-content:center; gap:9px; width:100%; border:0; background:#1E9E55; color:#fff; font-family:var(--sans); font-weight:800; font-size:.86rem; padding:14px 16px; border-radius:13px; text-decoration:none; }
+  .a-cierre .todas{ display:flex; align-items:center; justify-content:center; width:100%; margin-top:12px; border:0; background:#18130E; color:#FBF8F1; font-family:var(--sans); font-weight:800; font-size:.88rem; padding:15px 16px; border-radius:13px; cursor:pointer; }
+  [data-tema="oscuro"] .a-cierre .todas{ background:var(--ink); color:var(--paper); }
+  .a-cierre .sig{ font-family:var(--sans); font-size:.62rem; color:var(--ink-faint); margin-top:14px; line-height:1.4; padding:0 10px 6px; }
+  #edicionHoy .state{ padding:40px 18px; }
 </style>
 </head>
 <body class="en-inicio">
@@ -1705,6 +1792,11 @@
     <svg id="temaIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
   </button>
 </header>
+
+<div class="ed-tabs" id="edTabs"><div class="ed-tabs-in" role="tablist" aria-label="Noticias">
+  <button type="button" class="ed-tab on" id="edTabHoy" role="tab" aria-selected="true">Edición de hoy</button>
+  <button type="button" class="ed-tab" id="edTabTodas" role="tab" aria-selected="false">Todas</button>
+</div></div>
 
 <nav class="tabs-main">
   <div class="tabs-in" id="tabsIn">
@@ -1721,6 +1813,7 @@
 
 <div class="riel-marco" id="rielMarco">
 <div id="panelCiudad">
+  <div id="edicionHoy" aria-live="polite"><div class="state"><div class="spinner"></div><div class="big">Armando la edición de hoy…</div></div></div>
   <div class="f1b" id="inicioF1b">
     <button type="button" class="f1b-farm" id="f1bFarm"><span class="e" aria-hidden="true">💊</span><span class="tx"><span class="l" style="display:block">Farmacia de turno</span><span class="v" id="f1bFarmV" style="display:block">Cargando…</span><span class="s" id="f1bFarmS" style="display:block">Ver cronograma ›</span></span></button>
     <div class="f1b-sec"><span class="t">Noticias</span><span class="s">de otros medios</span><button type="button" class="more" id="f1bVerTodas2">Ver todas<span id="f1bN1"></span> ›</button></div>
@@ -2432,6 +2525,7 @@
     });
 
   function pintarHoyClima(){
+    pedirEdicion();
     const box = document.getElementById("hoyClima");
     const c = (CLIMA && CLIMA.current) || null;
     if(!c || typeof c.temperature_2m !== "number"){
@@ -7710,8 +7804,10 @@
     if(sp) sp.textContent = semana ? " (" + semana + ")" : "";
     const sp1 = document.getElementById("f1bN1");
     if(sp1) sp1.textContent = semana ? " (" + semana + ")" : "";
+    pedirEdicion();
   }
   function pintarInicioFarm(){
+    pedirEdicion();
     const v = document.getElementById("f1bFarmV"), s2 = document.getElementById("f1bFarmS");
     if(!v) return;
     if(FARM.ahora && FARM.ahora.length){
@@ -7725,6 +7821,7 @@
     }
   }
   function pintarInicioReportes(){
+    pedirEdicion();
     const box = document.getElementById("f1bReportes");
     if(!box) return;
     const lista = (APORTES || []).slice().sort((a,b)=> new Date(b.created_at||0) - new Date(a.created_at||0)).slice(0, 3);
@@ -7756,6 +7853,237 @@
       if(e.target.closest("#f1bManda")){ document.getElementById("fabAportar").click(); return; }
     });
   })();
+
+  // ================= EDICIÓN DEL DÍA (Inicio = "Diario de bolsillo") =================
+  // Se arma sola con lo que ya bajó la app (NOTICIAS, NOTICIAS_LOCALES, APORTES, FARM, CLIMA).
+  // Reglas: Tapa = Quitilipi de las últimas 24 h con foto; si no hay, lo más nuevo y con foto
+  // de Chaco / Argentina / Mundo. Nunca Policiales ni notas sensibles con foto. Titulares casi
+  // iguales (la misma noticia de dos medios) aparecen una sola vez.
+  var _edTimer = null, ED_TAPA = null;
+  function pedirEdicion(){ clearTimeout(_edTimer); _edTimer = setTimeout(()=>{ try{ pintarEdicion(); }catch(e){ console.warn("Edición del día", e); } }, 40); }
+  var ED_TZ = "America/Argentina/Buenos_Aires";
+  var ED_DIAS = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+  var ED_MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+  var ED_MES3 = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+  var ED_ZONA = { barrio:"Quitilipi", ciudad:"Quitilipi", region:"Chaco", pais:"Argentina", mundo:"Mundo" };
+  function edPartes(ms){
+    const p = {};
+    try{ new Intl.DateTimeFormat("en-CA", { timeZone:ED_TZ, year:"numeric", month:"numeric", day:"numeric", hour:"numeric", minute:"2-digit", weekday:"short", hourCycle:"h23" })
+      .formatToParts(new Date(ms)).forEach(x=>{ p[x.type] = x.value; }); }catch(e){}
+    const d = new Date(ms - 3*3600000);   // respaldo: Argentina es UTC-3 todo el año
+    return { y:+p.year || d.getUTCFullYear(), m:(p.month ? +p.month : d.getUTCMonth()+1), d:+p.day || d.getUTCDate(),
+             h:(p.hour != null ? +p.hour % 24 : d.getUTCHours()), mi:(p.minute != null ? +p.minute : d.getUTCMinutes()),
+             wd:new Date(Date.UTC(+p.year || d.getUTCFullYear(), (p.month ? +p.month : d.getUTCMonth()+1) - 1, +p.day || d.getUTCDate())).getUTCDay() };
+  }
+  function edClaveDia(ms){ const p = edPartes(ms); return p.y*10000 + p.m*100 + p.d; }
+  function edFechaLarga(ms){ const p = edPartes(ms); return ED_DIAS[p.wd] + " " + p.d + " de " + ED_MESES[p.m-1]; }
+  function edHora(ms){ const p = edPartes(ms); return String(p.h).padStart(2,"0") + ":" + String(p.mi).padStart(2,"0"); }
+  function edCuando(ms){
+    if(!ms) return "";
+    const ahora = ahoraServidor(), min = Math.round((ahora - ms)/60000);
+    if(min < 1) return "recién";
+    if(min < 60) return "hace " + min + " min";
+    const hoy = edClaveDia(ahora);
+    if(edClaveDia(ms) === hoy) return "hoy " + edHora(ms);
+    if(edClaveDia(ms) === edClaveDia(ahora - 86400000)) return "ayer";
+    const p = edPartes(ms);
+    return p.d + " " + ED_MES3[p.m-1];
+  }
+  var ED_SENSIBLE = /(detenid|detuv|captura|esposad|aprehendid|arrest|homicid|asesin|femicid|crimen|cad[aá]ver|abus[oa]|violaci|mat[oó] a|baleado|apu[ñn]al|a tiros|disparo|secuestr|muert[oa]s?\b)/i;
+  function edSensible(n){ return n.categoria === "policiales" || ED_SENSIBLE.test(n.titulo || ""); }
+  function edConFoto(n){ return !edSensible(n) && !!urlSegura(n.imagen_url); }
+  var ED_VACIAS = new Set("para por con sin los las del una uno unos unas que como tras ante sobre desde hasta entre este esta estos estas fue son ser hay más mas pero sus otra otro años año hoy ayer chaco".split(" "));
+  function edTokens(t){
+    return new Set(normalizar(t).replace(/[^a-z0-9ñ ]+/g," ").split(/\s+/).filter(w => w.length > 2 && !ED_VACIAS.has(w)));
+  }
+  function edParecidas(a, b){
+    if(!a.size || !b.size) return false;
+    let c = 0; a.forEach(w=>{ if(b.has(w)) c++; });
+    return c >= 3 && c / Math.min(a.size, b.size) >= 0.6;
+  }
+  // mismo tema que la Tapa o el Último momento: comparten un nombre propio (p. ej. "River")
+  function edPropios(t){
+    const out = new Set();
+    String(t||"").split(/\s+/).forEach(w=>{
+      const c = w.replace(/[^\wÁÉÍÓÚÑáéíóúñü]/g,"");
+      if(c.length < 4 || !/^[A-ZÁÉÍÓÚÑ]/.test(c)) return;
+      const k = normalizar(c);
+      if(ED_VACIAS.has(k) || /(o|ó|ron|an|en|ado|ada|aron)$/.test(c.toLowerCase())) return;
+      out.add(k);
+    });
+    return out;
+  }
+  var ED_FOTO_MALA = new Set();
+  function edFuente(n){ return String(n.fuente_etiqueta || "").replace(/^v[ií]a\s+/i, "").trim(); }
+  function edCat(n){
+    if(!n.categoria) return "";
+    const c = CAT_COLOR[n.categoria] || "#8B8271";
+    return '<span style="color:'+c+'">'+esc(CAT_NOMBRE[n.categoria] || n.categoria)+'</span>';
+  }
+  function edK(n, lugar){ const c = edCat(n); return '<div class="a-k">'+c+(c ? '<i></i>' : '')+esc(lugar)+'</div>'; }
+  function edBy(n){ const f = edFuente(n); return '<div class="a-by">'+(f ? '<b>'+esc(f)+'</b> · ' : '')+esc(edCuando(msNota(n)))+'</div>'; }
+  function edItem(n, lugar){
+    const foto = edConFoto(n) ? '<span class="a-th" style="'+bgDe(n)+'"></span>' : '';
+    return '<a class="a-it" data-ed-id="'+esc(n.id)+'"><div class="a-tx">'+edK(n, lugar)+'<h3>'+esc(n.titulo)+'</h3>'
+      + (n.resumen_corto ? '<p>'+esc(n.resumen_corto)+'</p>' : '') + edBy(n) + '</div>' + foto + '</a>';
+  }
+  function edMini(n, lugar){
+    return '<a class="a-li" data-ed-id="'+esc(n.id)+'"><div>'+edK(n, lugar)+'<h4>'+esc(n.titulo)+'</h4>'+edBy(n)+'</div></a>';
+  }
+  function edLugar(n){ return n.lugar ? String(n.lugar) : (ED_ZONA[n.onda] || ""); }
+  function edSemana(){
+    const corte = ahoraServidor() - 7*86400000;
+    return (NOTICIAS || []).filter(n => n && n.titulo && msNota(n) >= corte).length;
+  }
+  function pintarEdicion(){
+    const box = document.getElementById("edicionHoy");
+    if(!box) return;
+    const ahora = ahoraServidor();
+    const todas = [];
+    const vistos = new Set();
+    (NOTICIAS || []).concat(NOTICIAS_LOCALES || []).forEach(n=>{
+      if(!n || !n.titulo || !String(n.titulo).trim() || /\(prueba\)/i.test(n.titulo) || vistos.has(String(n.id))) return;
+      vistos.add(String(n.id)); todas.push(n);
+    });
+    if(!todas.length) return;   // todavía cargando: queda el "Armando la edición…"
+    todas.sort((a,b)=> msNota(b) - msNota(a));
+    todas.forEach(n=>{ n.__tk = edTokens(n.titulo); });
+    const usadas = [];
+    const repetida = (n)=> usadas.some(u => String(u.id) === String(n.id) || edParecidas(u.__tk, n.__tk))
+      || clave.some(c => { const a = edPropios(c.titulo), b = edPropios(n.titulo); for(const w of a) if(b.has(w)) return true; return false; });
+    const usar = (n)=>{ usadas.push(n); return n; };
+    const esLocal = (n)=> ONDAS_LOCALES.has(n.onda);
+    // ---- Tapa ----
+    const fotoOk = (n)=> edConFoto(n) && !ED_FOTO_MALA.has(String(n.id));
+    let tapa = todas.find(n => esLocal(n) && ahora - msNota(n) <= 24*3600000 && fotoOk(n))
+      || todas.find(n => !esLocal(n) && ahora - msNota(n) <= 24*3600000 && fotoOk(n) && n.resumen_corto)
+      || todas.find(n => fotoOk(n) && n.resumen_corto)
+      || todas.find(n => !edSensible(n))
+      || todas[0];
+    usar(tapa); ED_TAPA = tapa;
+    const clave = [tapa];
+    // ---- Último momento: algo de las últimas 4 h que no sea la Tapa ----
+    const ult = todas.find(n => ahora - msNota(n) <= 4*3600000 && msNota(n) <= ahora + 600000 && !repetida(n));
+    if(ult){ usar(ult); clave.push(ult); }
+    const tomar = (lista, k)=>{ const out = []; for(const n of lista){ if(out.length >= k) break; if(!repetida(n)) out.push(usar(n)); } return out; };
+    const locales = todas.filter(esLocal);
+    let q = tomar(locales, 2);
+    if(locales.length){ const sig = locales.find(n => !repetida(n)); if(sig && ahora - msNota(sig) <= 48*3600000) q = q.concat(tomar([sig], 1)); }
+    const ch = tomar(todas.filter(n => n.onda === "region"), 3);
+    const ar = tomar(todas.filter(n => n.onda === "pais"), 2);
+    const mu = tomar(todas.filter(n => n.onda === "mundo"), 2);
+    // ---- encabezado ----
+    const fecha = edFechaLarga(ahora), Fecha = fecha.charAt(0).toUpperCase() + fecha.slice(1);
+    const notasN = 1 + q.length + ch.length + ar.length + mu.length;
+    const lectura = Math.max(2, Math.round(notasN * 0.3));
+    let farmV = "Farmacia de turno";
+    if(FARM && FARM.ahora && FARM.ahora.length) farmV = FARM.ahora.map(f=> f.farmacia).filter(Boolean).slice(0,2).join(" + ");
+    else if(FARM && FARM.ok) farmV = "Sin turno cargado ahora";
+    let climaV = "—";
+    const dd = (CLIMA && CLIMA.daily) || null;
+    if(dd && typeof (dd.temperature_2m_max||[])[0] === "number"){
+      const par = CLIMA_COD[(dd.weather_code||[])[0]] || null;
+      climaV = Math.round(dd.temperature_2m_max[0]) + "° / " + Math.round(dd.temperature_2m_min[0]) + "°" + (par ? ' <small>'+esc(par[0].toLowerCase())+'</small>' : '');
+    } else if(CLIMA === null){ climaV = '<small>cargando…</small>'; }
+    let h = '<div class="a-mast"><div class="a-rule"></div><div class="a-fonte">Fonte <i>·</i> Quitilipi</div><h1>Edición del día</h1><div class="a-rule thin"></div>'
+      + '<div class="a-date"><b>'+esc(Fecha)+'</b><span>Lectura: '+lectura+' min</span></div></div>'
+      + '<div class="a-strip"><button type="button" class="a-s1" data-ed-farm="1"><span class="e" aria-hidden="true">💊</span><div><div class="l">Farmacia de turno</div><div class="v">'+esc(farmV)+'</div></div></button>'
+      + '<button type="button" class="a-s2" data-ed-clima="1"><div class="l">Clima hoy</div><div class="v">'+climaV+'</div></button></div>';
+    if(ult){
+      const min = Math.max(1, Math.round((ahora - msNota(ult))/60000));
+      const cu = min < 60 ? "hace " + min + " min" : "hace " + Math.floor(min/60) + " h" + (min % 60 ? " " + (min % 60) + " min" : "");
+      h += '<a class="ult" data-ed-id="'+esc(ult.id)+'"><span class="dot"></span><div class="tx"><div class="k">ÚLTIMO MOMENTO <i>·</i> '+esc(cu)+'</div><div class="h">'+esc(ult.titulo)+'</div></div><span class="ch" aria-hidden="true">›</span></a>';
+    }
+    h += '<a class="a-tapa" data-ed-id="'+esc(tapa.id)+'"><div class="a-tl"><span class="a-pill">Tapa</span>'+edK(tapa, ED_ZONA[tapa.onda] || edLugar(tapa))+'</div>'
+      + (edConFoto(tapa) ? '<div class="a-timg" style="'+bgDe(tapa, true)+'"></div>' : '')
+      + '<h2>'+esc(tapa.titulo)+'</h2>' + (tapa.resumen_corto ? '<p>'+esc(tapa.resumen_corto)+'</p>' : '') + edBy(tapa) + '</a>';
+    h += '<nav class="a-idx"><span class="t">En esta edición</span><a data-ed-ir="edSecQ"><b>1</b>Quitilipi</a><a data-ed-ir="edSecCh"><b>2</b>Chaco</a><a data-ed-ir="edSecPM"><b>3</b>País y Mundo</a></nav>';
+    const sec = (id, n, t, col, ver)=> '<div class="a-sec" id="'+id+'" style="--w:'+col+'"><span class="num">'+n+'</span><h2>'+t+'</h2><button type="button" class="vm" data-ed-vermas="'+ver+'">Ver más ›</button></div>';
+    // 1. Quitilipi
+    h += sec("edSecQ", 1, "Quitilipi", "var(--ciudad)", "local") + '<div class="a-body">';
+    if(q.length) h += q.map(n => edItem(n, edLugar(n) || "Quitilipi")).join("");
+    else h += '<div class="a-vacio">Todavía no hay noticias de Quitilipi.</div>';
+    if(q.length && ahora - msNota(q[0]) > 48*3600000){
+      const p = edPartes(msNota(q[0]));
+      h += '<div class="a-nota">Lo más reciente publicado en Quitilipi: no hay notas nuevas desde el '+ED_DIAS[p.wd]+' '+p.d+' de '+ED_MESES[p.m-1]+'.</div>';
+    }
+    const ap = (APORTES || []).slice().sort((a,b)=> new Date(b.created_at||0) - new Date(a.created_at||0))[0];
+    h += '<div class="a-vec"><div class="vh"><span class="f1b-tag">Reportes de vecinos</span>'+(ap ? '<span class="dt">'+esc(edCuando(new Date(ap.created_at).getTime()))+'</span>' : '')+'</div>';
+    if(ap){
+      const cat = CAT_APORTE.find(c=>c.id===ap.categoria) || {label:"Aviso"};
+      const foto = urlSegura(fotosDe(ap)[0] || "");
+      h += '<div class="vb" data-ed-aporte="'+esc(ap.id)+'"><div><h4>'+esc(ap.titulo || cat.label)+'</h4>'+(ap.descripcion ? '<p>'+esc(ap.descripcion)+'</p>' : '')
+        + '<div class="a-by">Enviado por un vecino · <span class="rv">revisado por Fonte ✓</span></div></div>'
+        + (foto ? '<span class="a-th" style="--lzbg:url(\''+esc(miniDe(foto))+'\')"></span>' : '') + '</div>';
+    } else h += '<div class="a-vacio" style="padding:8px 0 0">Todavía no hay reportes de los vecinos.</div>';
+    h += '<button type="button" class="a-mandar" data-ed-mandar="1"><span>¿Viste algo en tu barrio?</span><b>+ Mandar reporte</b></button></div></div>';
+    // 2. Chaco
+    h += sec("edSecCh", 2, "Chaco", "var(--region)", "region") + '<div class="a-body">'
+      + (ch.length ? ch.map(n => edItem(n, edLugar(n) || "Chaco")).join("") : '<div class="a-vacio">Hoy no hay noticias nuevas del Chaco.</div>') + '</div>';
+    // 3. País y Mundo
+    h += sec("edSecPM", 3, "País y Mundo", "var(--pais)", "pais") + '<div class="a-body">';
+    if(ar.length) h += '<div class="a-sub">Argentina</div>' + ar.map(n => edMini(n, n.lugar || "Argentina")).join("");
+    if(mu.length) h += '<div class="a-sub m"'+(ar.length ? '' : ' style="border-top:0;margin-top:0"')+'>Mundo</div>' + mu.map(n => edMini(n, n.lugar || "Mundo")).join("");
+    if(!ar.length && !mu.length) h += '<div class="a-vacio">Sin noticias del país y el mundo por ahora.</div>';
+    h += '</div>';
+    // Cierre
+    const sem = edSemana();
+    const waTxt = "Edición del día de Fonte (" + fecha + "): " + tapa.titulo + "\nhttps://www.fonte.city";
+    h += '<section class="a-cierre"><div class="a-rule"></div><div class="ck">✓</div><h2>Ya estás al día</h2><p>Edición del '+esc(fecha)+'</p>'
+      + '<div class="meta">'+notasN+' notas · '+q.length+' de Quitilipi'+(ap ? ' · 1 reporte de vecinos' : '')+' · actualizada '+edHora(ahora)+'</div>'
+      + '<a class="wa" href="https://wa.me/?text='+encodeURIComponent(waTxt)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.4z"/></svg>Compartir por WhatsApp</a>'
+      + '<button type="button" class="todas" data-ed-todas="1">Ver todas las noticias'+(sem ? ' ('+sem+')' : '')+' ›</button>'
+      + '<div class="sig">Se abre «Todas», con todas las noticias y todos sus formatos.</div></section>';
+    box.innerHTML = h;
+    // si la foto de la Tapa no carga (medio que bloquea el enlace), se elige otra Tapa
+    if(edConFoto(tapa) && !ED_FOTO_MALA.has(String(tapa.id))){
+      const im = new Image(), id = String(tapa.id);
+      im.onerror = ()=>{ ED_FOTO_MALA.add(id); pedirEdicion(); };
+      im.src = miniDe(fotoGrande(urlSegura(tapa.imagen_url), 480));
+    }
+    const lt = document.getElementById("edTabTodasN"); if(lt) lt.textContent = "";
+  }
+  function pintarEdTabs(esMas){
+    const a = document.getElementById("edTabHoy"), b = document.getElementById("edTabTodas");
+    if(!a || !b) return;
+    a.classList.toggle("on", !esMas); b.classList.toggle("on", !!esMas);
+    a.setAttribute("aria-selected", String(!esMas)); b.setAttribute("aria-selected", String(!!esMas));
+  }
+  // "Ver más ›": pasa a "Todas" y baja hasta la zona
+  function edVerMas(cual){
+    irAPestanaPrincipal("mas");
+    setTimeout(()=>{
+      let el = null;
+      if(cual === "local") el = document.getElementById("seccionLocal");
+      else if(cual === "region") el = document.getElementById("z-region") || document.getElementById("seccionMas");
+      else el = document.getElementById("z-pais") || document.getElementById("z-mundo") || document.getElementById("seccionMas");
+      if(!el) return;
+      const tope = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--saltoTop"), 10) || 56;
+      const y = cual === "local" ? 0 : Math.max(0, window.scrollY + el.getBoundingClientRect().top - tope - 6);
+      window.scrollTo({ top:y, behavior:"instant" });
+    }, 80);
+  }
+  (function(){
+    const box = document.getElementById("edicionHoy");
+    if(box) box.addEventListener("click", (e)=>{
+      const t = e.target;
+      const vm = t.closest("[data-ed-vermas]"); if(vm){ edVerMas(vm.getAttribute("data-ed-vermas")); return; }
+      if(t.closest("[data-ed-todas]")){ irAPestanaPrincipal("mas"); return; }
+      if(t.closest("[data-ed-farm]")){ abrirHoy("farmacia"); return; }
+      if(t.closest("[data-ed-clima]")){ abrirHoy("clima"); return; }
+      if(t.closest("[data-ed-mandar]")){ document.getElementById("fabAportar").click(); return; }
+      const ap = t.closest("[data-ed-aporte]"); if(ap){ abrirAporte(ap.getAttribute("data-ed-aporte")); return; }
+      const ir = t.closest("[data-ed-ir]");
+      if(ir){ e.preventDefault(); const s = document.getElementById(ir.getAttribute("data-ed-ir")); if(s) window.scrollTo({ top: window.scrollY + s.getBoundingClientRect().top - 10, behavior:"smooth" }); return; }
+      const a = t.closest("[data-ed-id]"); if(a){ e.preventDefault(); abrir(a.getAttribute("data-ed-id")); return; }
+    });
+    const th = document.getElementById("edTabHoy"), tt = document.getElementById("edTabTodas");
+    if(th) th.addEventListener("click", ()=>{ if(pestanaActual() === "mas") irAPestanaPrincipal("ciudad"); else window.scrollTo({ top:0, behavior:"smooth" }); });
+    if(tt) tt.addEventListener("click", ()=>{ if(pestanaActual() !== "mas") irAPestanaPrincipal("mas"); });
+    pedirEdicion();
+    setInterval(()=>{ if(document.visibilityState === "visible" && pestanaActual() === "ciudad" && !document.body.classList.contains("pg-on")) pedirEdicion(); }, 60000);
+  })();
+
   function abrirEnVivo(){
     navAlFrente("sheetEnVivo");
     document.getElementById("backdropEnVivo").classList.add("show");
@@ -7873,6 +8201,7 @@
     document.getElementById("tabCiudad").classList.toggle("on", !esMas);
     document.getElementById("tabMas").classList.toggle("on", esMas);
     actualizarDotsPestana(esMas);
+    try{ pintarEdTabs(esMas); }catch(e){}
     const _sl = document.getElementById("tabsSlider"); if(_sl) _sl.style.left = esMas ? "50%" : "4px";
     document.getElementById("panelCiudad").style.display = esMas ? "none" : "block";
     document.getElementById("panelMas").style.display = esMas ? "block" : "none";
