@@ -1836,6 +1836,52 @@
   .ed-pg.sin-mas .ed-mas{ opacity:0; }
   @keyframes edBaja{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(2px); } }
   @media (prefers-reduced-motion:reduce){ .ed-mas span{ animation:none; } }
+
+  /* ===== DE FONTE · versión A «La foto que habla» (vista previa de la rama edicion-carrusel, 14/12) =====
+     Solo vista previa: no hay campo «foto del día» en la base, así que se muestra el último reporte de vecino con foto. No escribe nada en la base. */
+  .df.ed-pg{ gap:7px; border-top:4px solid var(--terracota); }
+  .df-mast{ position:relative; display:flex; align-items:center; justify-content:space-between; background:#14120D; color:#FBF8F1; border-radius:6px; padding:9px 12px 8px; overflow:hidden; }
+  .df-mast::after{ content:""; position:absolute; left:0; right:0; bottom:0; height:3px; background:var(--terracota); }
+  .df-nm{ font-family:var(--serif); font-weight:900; font-size:2.05rem; line-height:.95; letter-spacing:-.035em; text-transform:uppercase; }
+  .df-nm small{ display:block; font-family:var(--sans); font-size:.56rem; font-weight:800; letter-spacing:.34em; color:#FF8E82; margin-bottom:1px; }
+  .df-seal{ width:60px; height:60px; border-radius:50%; background:var(--terracota); color:#fff; border:2px solid #FBF8F1; outline:2px solid var(--terracota); outline-offset:-5px; transform:rotate(-9deg); display:flex; flex-direction:column; align-items:center; justify-content:center; font-family:var(--sans); font-weight:800; font-size:.5rem; letter-spacing:.1em; line-height:1.15; text-transform:uppercase; text-align:center; box-shadow:0 2px 6px rgba(0,0,0,.35); }
+  .df-seal b{ font-family:var(--serif); font-style:italic; font-weight:600; font-size:.62rem; text-transform:none; letter-spacing:0; }
+  .df-bar{ display:flex; align-items:center; gap:8px; font-family:var(--sans); }
+  .df-bar .pg{ font-family:var(--mono, ui-monospace, monospace); font-size:.58rem; color:var(--ink-faint); }
+  .df-bar .tg{ margin-left:auto; font-family:var(--serif); font-style:italic; font-weight:700; font-size:.82rem; color:var(--terracota); }
+  .df-ej{ display:inline-block; vertical-align:middle; font-family:var(--sans); font-size:.48rem; font-weight:900; letter-spacing:.16em; text-transform:uppercase; background:#FFE08A; color:#4F3A00; border:1px dashed #A67C00; border-radius:4px; padding:1px 5px; margin-left:4px; line-height:1.4; }
+  .df-real{ display:inline-block; font-family:var(--sans); font-size:.48rem; font-weight:900; letter-spacing:.14em; text-transform:uppercase; background:#DDF0E3; color:#1D5A37; border:1px solid #2E7D4F; border-radius:4px; padding:1px 5px; line-height:1.4; }
+  .df-exb{ border:1.5px dashed #A67C00; border-radius:9px; padding:7px 9px; background:repeating-linear-gradient(135deg,#FFFBEF,#FFFBEF 9px,#FFF3CF 9px,#FFF3CF 18px); position:relative; }
+  .df-exb > .df-ej{ position:absolute; top:-8px; right:8px; margin:0; background:#FFE08A; }
+  .df-k{ font-family:var(--sans); font-size:.52rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--terracota); }
+  .df-cred{ position:absolute; left:0; right:0; bottom:0; font-family:var(--sans); font-size:.56rem; font-weight:700; color:#fff; padding:14px 8px 5px; background:linear-gradient(transparent,rgba(0,0,0,.72)); border-radius:0 0 5px 5px; line-height:1.3; }
+  .df-h{ font-family:var(--serif); font-weight:900; font-size:1.55rem; line-height:1.03; letter-spacing:-.025em; margin:2px 0 0; color:var(--ink); }
+  .df-h em{ color:var(--terracota); font-style:italic; }
+  .df-p{ font-family:var(--serif); font-size:.8rem; line-height:1.4; color:var(--ink-soft); margin:0; }
+  .df-q{ border-left:3px solid var(--terracota); padding:2px 0 2px 9px; font-family:var(--serif); font-style:italic; font-size:.88rem; line-height:1.32; color:var(--ink); }
+  .df-q small{ display:block; font-family:var(--sans); font-style:normal; font-size:.56rem; color:var(--ink-faint); margin-top:3px; }
+  .df-why{ font-family:var(--sans); font-size:.7rem; line-height:1.35; color:var(--ink); }
+  .df-why b{ color:var(--terracota); }
+  .df-dark{ background:#14120D; color:#FBF8F1; border-radius:9px; padding:10px 12px; }
+  .df-dark .df-k{ color:#FF8E82; } .df-dark q{ display:block; font-family:var(--serif); font-weight:900; font-size:1.2rem; line-height:1.1; margin:3px 0 4px; quotes:none; }
+  .df-dark .sg{ font-family:var(--sans); font-size:.6rem; color:rgba(251,248,241,.7); }
+  .df-sec{ font-family:var(--sans); font-size:.54rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-soft); border-top:1px solid var(--ink); padding-top:4px; display:flex; justify-content:space-between; align-items:center; }
+  .df-cap{ font-family:var(--sans); font-size:.56rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#6b5300; }
+  .dfa-k{ display:flex; justify-content:space-between; align-items:baseline; border-top:1px solid var(--ink); padding-top:4px; }
+  .dfa-d{ font-family:var(--mono, ui-monospace, monospace); font-size:.58rem; color:var(--ink-faint); }
+  .dfa-foto{ position:relative; border-radius:4px; overflow:hidden; background:var(--paper-3); line-height:0; } .dfa-foto img{ display:block; width:100%; height:auto; }
+  .dfa-lbl{ position:absolute; top:8px; left:8px; font-family:var(--sans); font-size:.55rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#fff; background:var(--terracota); border-radius:4px; padding:3px 7px; line-height:1.3; }
+  .dfa-h{ font-size:1.7rem; margin-top:4px; }
+  .dfa-ejl{ display:flex; align-items:center; gap:4px; font-family:var(--sans); font-size:.56rem; color:#6b5300; margin-top:-3px; } .dfa-ejl .df-ej{ margin-left:0; }
+  .dfa-ficha{ position:relative; display:grid; gap:4px; border:1px solid var(--line-strong); border-radius:9px; padding:8px 10px; background:var(--surface); font-family:var(--sans); font-size:.66rem; line-height:1.3; }
+  .dfa-ficha div{ display:grid; grid-template-columns:52px 1fr; gap:6px; } .dfa-ficha b{ font-size:.52rem; letter-spacing:.14em; text-transform:uppercase; color:var(--terracota); padding-top:2px; } .dfa-ficha i{ color:var(--ink-faint); }
+  .dfa-rt{ position:absolute; top:-8px; right:8px; }
+  .dfa-otra{ position:relative; border-radius:5px; overflow:hidden; background:var(--paper-3); line-height:0; } .dfa-otra img{ display:block; width:100%; height:auto; }
+  .dfa-pie{ font-family:var(--sans); font-size:.58rem; color:var(--ink-faint); margin-top:4px; line-height:1.3; }
+  .dfa-cta{ display:flex; align-items:center; justify-content:center; text-align:center; width:100%; border:0; background:var(--terracota); color:#fff; border-radius:11px; padding:13px 12px; font-family:var(--sans); cursor:pointer; }
+  .dfa-cta b{ font-size:.86rem; }
+  .dfa-top .ed-mas{ opacity:0 !important; }
+  .dfv{ border:1px dashed var(--line-strong); border-radius:10px; padding:9px 11px; font-family:var(--sans); font-size:.68rem; color:var(--ink-soft); text-align:left; } .dfv b{ color:var(--ink); display:block; font-size:.74rem; margin-bottom:2px; }
 </style>
 </head>
 <body class="en-inicio">
@@ -8067,12 +8113,52 @@
     return { ahora, tapa, breves, tpTrio, tpBreves, qA, qPar, qFil, chA, chD, chC, chPar, chFil, paA, paD, paC, paPar, paB, deA, deC, deD, dePar, deFil, muA, muC, muPar, muB, contra, aps, usadas, loc };
   }
 
+  // ---- De Fonte (vista previa): página 3 «La foto que habla» ----
+  const DF_EJ = '<span class="df-ej">Ejemplo</span>';
+  function dfDia(iso){ try{ return new Date(iso).toLocaleDateString("es-AR", { day:"numeric", month:"long", timeZone:"America/Argentina/Cordoba" }); }catch(e){ return ""; } }
+  function dfFotos(ap){ return (fotosDe(ap) || []).map(u => urlSegura(u)).filter(Boolean); }
+  // Sin campo «foto del día»: se usa el último reporte de vecino que tenga foto (solo lectura).
+  function dfElegir(aps){
+    for(const ap of (aps || [])){ const f = dfFotos(ap); if(f.length) return { ap, f }; }
+    return null;
+  }
+  function dfPagina(D, T){
+    const ap = D.ap, f = D.f, dia = dfDia(ap.created_at);
+    const esSanMartin = /pozos en calle san mart/i.test(String(ap.titulo || ""));
+    const ex = (inner)=> '<div class="df-exb"><span class="df-ej">Ejemplo</span>'+inner+'</div>';
+    let h = '<section class="ed-pg sc df dfa dfa-top" data-sec="De Fonte">'
+      + '<div class="df-mast"><div class="df-nm"><small>Una página de</small>De Fonte</div><div class="df-seal"><span>Hecho</span><b>por</b><span>Fonte</span></div></div>'
+      + '<div class="df-bar"><span class="pg">pág. 3 de '+T+'</span><span class="tg">La foto que habla</span></div>'
+      + '<div class="dfa-k"><span class="df-k">La foto del día</span><span class="dfa-d">'+esc(dia)+'</span></div>'
+      + '<div class="dfa-foto"><img src="'+esc(f[0])+'" alt="" decoding="async"><span class="dfa-lbl">📷 Foto de un vecino</span><span class="df-cred">Enviada por un vecino · revisada por Fonte ✓ · '+esc(dia)+'</span></div>';
+    if(esSanMartin) h += '<h2 class="df-h dfa-h">El último tramo de San Martín, <em>a los saltos</em></h2><div class="dfa-ejl">'+DF_EJ+' <span>titular de muestra: lo escribe Fonte</span></div>';
+    else h += '<h2 class="df-h dfa-h">'+esc(ap.titulo || "Foto de un vecino")+'</h2>';
+    if(ap.descripcion) h += '<div class="df-q">«'+esc(ap.descripcion)+'»<small>Lo que escribió el vecino al mandar la foto · <span class="df-real">Texto real</span></small></div>';
+    h += '<div class="dfa-ficha">'
+      + (esSanMartin ? '<div><b>Dónde</b><span>Calle San Martín, último tramo hacia el acceso de la ruta 4 <i>(según el vecino)</i></span></div>' : (ap.lugar_texto ? '<div><b>Dónde</b><span>'+esc(ap.lugar_texto)+'</span></div>' : ''))
+      + '<div><b>Cuándo</b><span>Mandada el '+esc(dia)+'</span></div><div><b>Estado</b><span>Revisada por Fonte ✓</span></div><span class="df-real dfa-rt">Datos reales</span></div>'
+      + ex('<div class="df-cap">La historia de la foto</div><p class="df-p">[Epígrafe largo, 80 a 120 palabras: qué se ve, en qué cuadra, desde cuándo pasa y qué contó quien sacó la foto. Fonte lo escribe después de hablar con el vecino y chequear en el lugar. No se nombra a nadie que no quiera aparecer.]</p>')
+      + ex('<div class="df-why"><b>Por qué importa:</b> [una línea: a quién le afecta y qué se puede hacer].</div>');
+    if(f[1]) h += '<div class="df-sec"><span>Otra foto del mismo vecino</span><span class="df-real">Real</span></div>'
+      + '<div class="dfa-otra"><img src="'+esc(f[1])+'" alt="" loading="lazy" decoding="async"></div><div class="dfa-pie">'+esc(ap.titulo || "Foto de un vecino")+' · segunda foto del reporte · '+esc(dia)+'</div>';
+    h += '<div class="df-dark"><div class="df-k">De Fonte</div><q>¿Viste algo en tu barrio? Mandá tu foto y Fonte cuenta la historia.</q><div class="sg">Frase de cierre de muestra '+DF_EJ+'</div></div>'
+      + '<button type="button" class="dfa-cta dfa-simple" data-df-foto="1"><b>＋ Mandá tu foto</b></button>'
+      + '<div class="ed-mas"><span>⌄ Hay más abajo</span></div></section>';
+    return h;
+  }
+  function dfAbrirFoto(){
+    abrirForm();
+    categoriaSeleccionada = "foto_video";
+    document.querySelectorAll("#catGridForm .cat-opt").forEach(x=>x.classList.toggle("sel", x.getAttribute("data-id")==="foto_video"));
+  }
+
   function pintarEdicion(){
     const box = document.getElementById("edicionHoy");
     if(!box) return;
     const E = edArmar();
     if(!E) return;
-    const T = 8, ahora = E.ahora;
+    const DF = dfElegir(E.aps);
+    const T = DF ? 9 : 8, ahora = E.ahora;
     const fecha = edFechaLarga(ahora), p0 = edPartes(ahora);
     const SL = (n)=> n ? '<a class="m-sl" data-ed-id="'+esc(n.id)+'">Seguir leyendo ›</a>' : '';
     const hd = (t, col, n, ver)=> '<div class="m-hd" style="--w:'+col+'"><span class="nm">'+t+'</span><i>pág. '+n+' de '+T+'</i><button type="button" data-ed-vermas="'+ver+'">Ver más ›</button></div>';
@@ -8114,7 +8200,7 @@
       + '<div class="m-cols"><div class="m-col1">'+foto(x)+(edConFoto(x) ? '<div class="c-epi">'+esc(edFuente(x))+' · '+esc(edCuando(msNota(x)))+'</div>' : edBy(x))
       + edFit("m-baj", x.resumen_corto, 1, 14) + edFit("m-p1 cap", edParrafo(x), 2, 8) + '</div>'
       + '<aside class="m-col2"><div class="c-col2-k">En pocas líneas</div>' + (E.breves.length ? E.breves.map(b=>'<a class="c-breve" data-ed-id="'+esc(b.id)+'"><b>'+esc(b.titulo)+'</b><span>'+esc(edCorta(b.resumen_corto, 60))+'</span></a>').join("") : '<div class="c-breve"><span>Sin más notas de hoy.</span></div>') + '</aside></div>'
-      + '<div class="m-sum"><span class="k">Adentro</span>'+SECS.map((s,i)=>'<a data-ed-pag="'+(i+1)+'" style="--w:'+s[1]+'"><b>'+s[0]+'</b><i>'+(i+2)+'</i></a>').join("")+'</div>' + SL(x) + '</div>'
+      + '<div class="m-sum"><span class="k">Adentro</span>'+(DF ? [["Quitilipi","var(--ciudad)",1],["De Fonte","var(--terracota)",2]].concat(SECS.slice(1).map((s,i)=>[s[0],s[1],i+3])) : SECS.map((s,i)=>[s[0],s[1],i+1])).map(s=>'<a data-ed-pag="'+s[2]+'" style="--w:'+s[1]+'"><b>'+s[0]+'</b><i>'+(s[2]+1)+'</i></a>').join("")+'</div>' + SL(x) + '</div>'
       + '<div class="tp2">' + trio + brs("Más en pocas líneas", E.tpBreves) + '</div>' + mas + '</section>' });
     // ---- 2 Quitilipi + cartas ----
     let h = '<section class="ed-pg sc">' + hd("Quitilipi", "var(--ciudad)", 2, "local");
@@ -8136,6 +8222,8 @@
     } else h += '<div class="m-aut">Todavía no hay reportes de los vecinos.</div>';
     h += '<button type="button" class="m-mandar" data-ed-mandar="1"><span>¿Viste algo en tu barrio?</span><b>+ Mandar reporte</b></button></div>' + mas + '</section>';
     pages.push({ sec:"Quitilipi", h });
+    // ---- 3 De Fonte (solo si hay un reporte de vecino con foto; si no, el carrusel queda en 8) ----
+    if(DF) pages.push({ sec:"De Fonte", h:dfPagina(DF, T) });
     // ---- 3..6 secciones ----
     const secc = (nom, col, n, ver, a, extraH)=>{
       let s = '<section class="ed-pg sc">' + hd(nom, col, n, ver);
@@ -8159,8 +8247,12 @@
     pages.push({ sec:"Ya estás al día", h:'<section class="ed-pg fin"><div class="m-rule"></div><div class="ck">✓</div><h2>Ya estás al día</h2><p class="ed">Edición del '+esc(fecha)+'</p>'
       + '<div class="meta">'+notasN+' notas · '+T+' páginas'+(ap ? ' · '+Math.min(3, E.aps.length)+' reporte'+(Math.min(3, E.aps.length) > 1 ? 's' : '')+' de vecinos' : '')+' · actualizada '+edHora(ahora)+'</div>'
       + '<a class="wa" href="https://wa.me/?text='+encodeURIComponent(waTxt)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.4z"/></svg>Compartir por WhatsApp</a>'
-      + '<button type="button" class="todas" data-ed-todas="1">Ver todas las noticias'+(sem ? ' ('+sem+')' : '')+' ›</button>'
+      + (DF ? '' : '<div class="dfv"><b>Hoy no hubo «De Fonte».</b>No llegó una foto de vecino, así que la página no sale. ¿Tenés una? Publicar › Foto o video.</div>') + '<button type="button" class="todas" data-ed-todas="1">Ver todas las noticias'+(sem ? ' ('+sem+')' : '')+' ›</button>'
       + '<button type="button" class="again" data-ed-pag="0">↺ Volver a la tapa</button><div class="sig">Se abre «Todas», con todas las noticias y sus formatos.</div></section>' });
+    if(DF){
+      // las páginas que siguen a De Fonte corren un número (Chaco 3→4 … Contratapa 7→8)
+      pages.forEach(p=>{ if(p.sec === "De Fonte" || p.sec === "Tapa" || p.sec === "Quitilipi") return; p.h = p.h.replace(/pág\. (\d+) de \d+/, (m, n)=> 'pág. '+(+n + 1)+' de '+T); });
+    }
     const html = '<div class="ed-bar"><span class="pgn"></span><span class="dots">'+pages.map((p,i)=>'<i data-ed-pag="'+i+'"></i>').join("")+'</span></div>'
       + '<div class="ed-car" id="edCar">'+pages.map(p=>p.h.replace('<section class="ed-pg', '<section data-sec="'+esc(p.sec)+'" class="ed-pg')).join("")+'</div>';
     const falta = E.usadas.filter(n => n && !ED_EXT[String(n.id)] && !n.resumen_extendido && !ED_EXT_PEDIDO.has(String(n.id))).map(n=>String(n.id));
@@ -8179,6 +8271,7 @@
       let _t = null;
       car.addEventListener("scroll", ()=>{ ED_PG = edIdx(car); edMarcar(); clearTimeout(_t); _t = setTimeout(edReponer, 220); }, { passive:true });
       car.querySelectorAll(".ed-pg.sc").forEach(pg=> pg.addEventListener("scroll", ()=> edHintMas(pg), { passive:true }));
+      car.querySelectorAll(".ed-pg.dfa").forEach(pg=> pg.addEventListener("scroll", ()=> pg.classList.toggle("dfa-top", pg.scrollTop < 8), { passive:true }));
       edIr(ED_PG, false);
       if(sc0){ const pg1 = car.querySelectorAll(".ed-pg")[ED_PG]; if(pg1) pg1.scrollTop = sc0; }
       car.querySelectorAll(".ed-pg.sc").forEach(edHintMas);
@@ -8290,6 +8383,7 @@
       if(t.closest("[data-ed-farm]")){ abrirHoy("farmacia"); return; }
       if(t.closest("[data-ed-clima]")){ abrirHoy("clima"); return; }
       if(t.closest("[data-ed-mandar]")){ document.getElementById("fabAportar").click(); return; }
+      if(t.closest("[data-df-foto]")){ dfAbrirFoto(); return; }
       const ap = t.closest("[data-ed-aporte]"); if(ap){ abrirAporte(ap.getAttribute("data-ed-aporte")); return; }
       const pg = t.closest("[data-ed-pag]"); if(pg){ e.preventDefault(); edIr(+pg.getAttribute("data-ed-pag"), true); return; }
       const a = t.closest("[data-ed-id]"); if(a){ e.preventDefault(); abrir(a.getAttribute("data-ed-id")); return; }
