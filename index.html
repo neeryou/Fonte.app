@@ -8157,7 +8157,10 @@
     if(!box) return;
     const E = edArmar();
     if(!E) return;
-    const DF = dfElegir(E.aps);
+    // Interruptor de «De Fonte»: apagado mientras no exista una «foto del día» real en la base.
+    // Con false el carrusel queda en 8 páginas, sin De Fonte, sin EJEMPLO y sin el aviso de «Ya estás al día».
+    const DF_ACTIVA = false;
+    const DF = DF_ACTIVA ? dfElegir(E.aps) : null;
     const T = DF ? 9 : 8, ahora = E.ahora;
     const fecha = edFechaLarga(ahora), p0 = edPartes(ahora);
     const SL = (n)=> n ? '<a class="m-sl" data-ed-id="'+esc(n.id)+'">Seguir leyendo ›</a>' : '';
@@ -8247,7 +8250,7 @@
     pages.push({ sec:"Ya estás al día", h:'<section class="ed-pg fin"><div class="m-rule"></div><div class="ck">✓</div><h2>Ya estás al día</h2><p class="ed">Edición del '+esc(fecha)+'</p>'
       + '<div class="meta">'+notasN+' notas · '+T+' páginas'+(ap ? ' · '+Math.min(3, E.aps.length)+' reporte'+(Math.min(3, E.aps.length) > 1 ? 's' : '')+' de vecinos' : '')+' · actualizada '+edHora(ahora)+'</div>'
       + '<a class="wa" href="https://wa.me/?text='+encodeURIComponent(waTxt)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.4z"/></svg>Compartir por WhatsApp</a>'
-      + (DF ? '' : '<div class="dfv"><b>Hoy no hubo «De Fonte».</b>No llegó una foto de vecino, así que la página no sale. ¿Tenés una? Publicar › Foto o video.</div>') + '<button type="button" class="todas" data-ed-todas="1">Ver todas las noticias'+(sem ? ' ('+sem+')' : '')+' ›</button>'
+      + (DF_ACTIVA && !DF ? '<div class="dfv"><b>Hoy no hubo «De Fonte».</b>No llegó una foto de vecino, así que la página no sale. ¿Tenés una? Publicar › Foto o video.</div>' : '') + '<button type="button" class="todas" data-ed-todas="1">Ver todas las noticias'+(sem ? ' ('+sem+')' : '')+' ›</button>'
       + '<button type="button" class="again" data-ed-pag="0">↺ Volver a la tapa</button><div class="sig">Se abre «Todas», con todas las noticias y sus formatos.</div></section>' });
     if(DF){
       // las páginas que siguen a De Fonte corren un número (Chaco 3→4 … Contratapa 7→8)
