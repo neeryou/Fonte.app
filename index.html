@@ -1903,9 +1903,162 @@
   .dfa-cta b{ font-size:.86rem; }
   .dfa-top .ed-mas{ opacity:0 !important; }
   .dfv{ border:1px dashed var(--line-strong); border-radius:10px; padding:9px 11px; font-family:var(--sans); font-size:.68rem; color:var(--ink-soft); text-align:left; } .dfv b{ color:var(--ink); display:block; font-size:.74rem; margin-bottom:2px; }
+
+/* ===== ESCRITORIO (>=1024px): portada de diario con barra superior. En el celular nada de esto se ve. ===== */
+.dk-top, #edicionHoy .ed-dk .dk-arrow{ display:none; }
+@media (min-width:1024px){
+  #ticker, #edTabs, .bottom-nav{ display:none!important; }
+  body{ padding-bottom:30px; }
+  /* el sitio sigue al 120%: la barra y la edición se compensan para verse a tamaño real */
+  .dk-top{ display:block; position:relative; z-index:160; background:var(--paper); border-bottom:1px solid var(--ink); zoom:.83333; font-family:var(--sans); color:var(--ink); }
+  body.ed-on:not(.pg-on) .dk-top{ position:sticky; top:0; }
+  .dk-top *{ box-sizing:border-box; }
+  .dk-top button{ font-family:inherit; cursor:pointer; }
+  .dk-r1{ display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:28px; max-width:1240px; margin:0 auto; padding:10px 24px 8px; }
+  .dk-izq{ display:flex; align-items:center; gap:16px; }
+  .dk-brand{ font-family:var(--slab, var(--serif)); font-weight:900; font-size:1.9rem; letter-spacing:.01em; line-height:1; display:flex; align-items:center; gap:6px; color:var(--ink); }
+  .dk-brand i{ width:8px; height:8px; border-radius:50%; background:var(--terracota); display:inline-block; margin-top:-8px; }
+  .dk-loc{ display:flex; flex-direction:column; line-height:1.2; } .dk-loc b{ font-size:.82rem; } .dk-loc span{ font:500 .7rem var(--mono, ui-monospace, monospace); color:var(--ink-faint); }
+  .dk-nav{ display:flex; gap:4px; align-items:center; justify-content:center; }
+  .dk-nav button{ display:flex; align-items:center; gap:7px; padding:8px 13px; border:0; border-radius:999px; background:none; font:700 .84rem var(--sans); color:var(--ink-soft); position:relative; }
+  .dk-nav button:hover{ background:var(--paper-2); }
+  .dk-nav button.on{ background:var(--ink); color:var(--paper); }
+  .dk-nav button.pub{ background:var(--terracota); color:#fff; padding:9px 17px; margin:0 4px; box-shadow:0 2px 6px rgba(168,56,44,.35); }
+  .dk-nav .bd{ background:var(--terracota); color:#fff; font-size:.62rem; font-weight:800; min-width:17px; height:17px; border-radius:9px; display:flex; align-items:center; justify-content:center; padding:0 4px; }
+  .dk-nav .bd[hidden]{ display:none; }
+  .dk-ico{ width:20px; height:20px; flex:none; }
+  .dk-tools{ display:flex; align-items:center; gap:10px; }
+  .dk-clima{ text-align:right; line-height:1.15; border:0; background:none; color:var(--ink); padding:0; } .dk-clima b{ font-size:1.05rem; display:block; } .dk-clima small{ display:block; font:500 .66rem var(--mono, ui-monospace, monospace); color:var(--ink-faint); }
+  .dk-ib{ width:36px; height:36px; border-radius:50%; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink); display:flex; align-items:center; justify-content:center; font-size:.95rem; padding:0; position:relative; }
+  .dk-ib .pip{ position:absolute; top:3px; right:3px; width:8px; height:8px; border-radius:50%; background:var(--terracota); }
+  .dk-r2{ max-width:1240px; margin:0 auto; padding:0 24px 8px; display:flex; align-items:center; gap:18px; }
+  body.pg-on .dk-r2{ display:none; }
+  .dk-seg{ display:flex; gap:4px; padding:4px; border-radius:999px; background:var(--paper-2); border:1px solid var(--line); flex:none; }
+  .dk-seg button{ border:0; background:none; font:700 .8rem var(--sans); color:var(--ink-soft); padding:7px 16px; border-radius:999px; }
+  .dk-seg button.on{ background:var(--ink); color:var(--paper); }
+  .dk-sum{ display:flex; flex:1; border-top:1px solid var(--line-strong); border-bottom:1px solid var(--line-strong); }
+  .dk-sum a{ flex:1; text-align:center; padding:9px 4px 7px; font:700 .84rem var(--sans); color:var(--ink); border-bottom:3px solid transparent; position:relative; text-decoration:none; white-space:nowrap; cursor:pointer; }
+  .dk-sum a:hover{ background:var(--paper-2); }
+  .dk-sum a + a::before{ content:""; position:absolute; left:0; top:11px; bottom:11px; border-left:1px dotted var(--line-strong); }
+  .dk-sum a i{ font-style:normal; color:var(--terracota); font-weight:800; margin-left:3px; }
+  .dk-sum a.on{ border-bottom-color:var(--w); background:var(--paper-2); }
+  .dk-kbd{ display:inline-flex; align-items:center; justify-content:center; min-width:22px; height:22px; padding:0 6px; border:1px solid var(--line-strong); border-bottom-width:2px; border-radius:5px; background:var(--surface); font:700 .68rem var(--mono, ui-monospace, monospace); color:var(--ink-soft); }
+  .dk-hint{ font:500 .7rem var(--sans); color:var(--ink-faint); display:flex; align-items:center; gap:5px; white-space:nowrap; }
+  body:not(.ed-on) .dk-sum, body:not(.ed-on) .dk-hint{ display:none; }
+
+  /* ---- edición: una página por pantalla, a lo ancho ---- */
+  #edicionHoy{ zoom:.83333; }
+  #edicionHoy .ed-dk .ed-car.dk{ display:block; overflow:visible; height:auto!important; padding:0; scroll-snap-type:none; touch-action:auto; gap:0; }
+  #edicionHoy .ed-dk .ed-car.dk::after{ display:none; }
+  #edicionHoy .ed-dk .ed-car.dk > .ed-pg{ display:none; flex:none; height:auto; overflow:visible; max-width:1240px; margin:0 auto; padding:14px 24px 0; background:var(--paper); border:0; border-radius:0; box-shadow:none; gap:0; }
+  #edicionHoy .ed-dk .ed-car.dk > .ed-pg.on{ display:block; }
+  #edicionHoy .ed-dk .ed-car.dk > .ed-pg:first-child{ margin-left:auto; }
+  #edicionHoy .ed-dk .dk-arrow{ display:flex; position:fixed; top:50%; transform:translateY(-50%); width:34px; height:34px; border-radius:50%; background:var(--surface); border:1px solid var(--line-strong); box-shadow:0 4px 16px rgba(30,28,22,.18); align-items:center; justify-content:center; font:400 1.3rem/1 var(--sans); color:var(--ink); z-index:40; padding:0 0 3px; cursor:pointer; }
+  #edicionHoy .ed-dk .dk-arrow.l{ left:5px; } #edicionHoy .ed-dk .dk-arrow.r{ right:5px; } #edicionHoy .ed-dk .dk-arrow.off{ opacity:.35; pointer-events:none; }
+  #edicionHoy .ed-dk .dk-arrow small{ display:none; position:absolute; top:56px; font:700 .6rem var(--sans); color:var(--ink-soft); white-space:nowrap; letter-spacing:.04em; }
+  #edicionHoy .ed-dk .dk-ph{ display:block; background-size:cover; background-position:center; background-color:var(--paper-2); border-radius:3px; }
+  #edicionHoy .ed-dk .dk-hero{ aspect-ratio:16/10; }
+  #edicionHoy .ed-dk .dk-hd{ display:flex; align-items:baseline; gap:14px; padding:9px 0 8px; border-top:4px double var(--w); border-bottom:1px solid var(--ink); font-family:var(--sans); }
+  #edicionHoy .ed-dk .dk-hd .nm{ font-family:var(--serif); font-weight:900; font-size:2.3rem; line-height:1; letter-spacing:-.02em; color:var(--w); }
+  #edicionHoy .ed-dk .dk-hd i{ font:500 .72rem var(--mono, ui-monospace, monospace); font-style:normal; color:var(--ink-faint); }
+  #edicionHoy .ed-dk .dk-hd .vm{ margin-left:auto; border:0; background:none; font:800 .78rem var(--sans); color:var(--ink); cursor:pointer; }
+  #edicionHoy .ed-dk .dk-h{ font-family:var(--serif); font-weight:900; font-size:2.15rem; line-height:1.05; letter-spacing:-.025em; margin:6px 0 0; color:var(--ink); }
+  #edicionHoy .ed-dk .dk-baj{ font-family:var(--serif); font-weight:600; font-size:1.12rem; line-height:1.38; margin:10px 0 0; color:var(--ink); }
+  #edicionHoy .ed-dk .dk-txt{ font-family:var(--serif); font-size:.98rem; line-height:1.5; color:var(--ink-soft); margin:10px 0 0; column-count:2; column-gap:22px; column-rule:1px solid var(--line); hyphens:auto; }
+  #edicionHoy .ed-dk .dk-txt.one{ column-count:1; }
+  #edicionHoy .ed-dk .dk-sl{ display:block; text-align:right; margin-top:8px; font-size:.82rem; }
+  #edicionHoy .ed-dk .a-k{ font-size:.66rem; margin-top:10px; } #edicionHoy .ed-dk .a-by{ font-size:.72rem; }
+  #edicionHoy .ed-dk .dk-k{ font-family:var(--sans); font-size:.66rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--ink); border-bottom:2px solid var(--ink); padding-bottom:5px; margin-bottom:2px; }
+  #edicionHoy .ed-dk .dk-card{ display:block; padding:12px 0; border-bottom:1px dotted var(--line-strong); cursor:pointer; }
+  #edicionHoy .ed-dk .dk-card .dk-ph{ aspect-ratio:3/2; margin-bottom:7px; }
+  #edicionHoy .ed-dk .dk-card h4{ font-family:var(--serif); font-weight:800; font-size:1.18rem; line-height:1.14; margin:4px 0 0; color:var(--ink); }
+  #edicionHoy .ed-dk .dk-pl{ display:flex; gap:12px; padding:11px 0; border-bottom:1px dotted var(--line-strong); color:var(--ink); }
+  #edicionHoy .ed-dk .dk-pl.sf{ border-left:3px solid var(--c); padding-left:10px; }
+  #edicionHoy .ed-dk .dk-plth{ flex:0 0 84px; height:84px; border-radius:4px; background-size:cover; background-position:center; background-color:var(--line); }
+  #edicionHoy .ed-dk .dk-pltx{ flex:1; min-width:0; }
+  #edicionHoy .ed-dk .dk-pltx b{ display:block; font:800 1.02rem/1.2 var(--serif); color:var(--ink); }
+  #edicionHoy .ed-dk .dk-pltx p{ margin:4px 0 0; font:400 .88rem/1.35 var(--serif); color:var(--ink-soft); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  #edicionHoy .ed-dk .dk-pltx small{ display:block; margin-top:4px; font:700 .68rem var(--sans); color:var(--ink-faint); }
+  #edicionHoy .ed-dk .fi{ margin:12px 0; }
+  #edicionHoy .ed-dk .fi-num{ font-size:3.3rem; } #edicionHoy .ed-dk .fi-lbl{ font-size:1.12rem; } #edicionHoy .ed-dk .fi-q{ font-size:1.22rem; }
+  #edicionHoy .ed-dk .dk-fich{ display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:6px; } #edicionHoy .ed-dk .dk-fich .fi{ margin:6px 0; }
+  #edicionHoy .ed-dk .dk-fich.uno{ grid-template-columns:1fr; }
+  #edicionHoy .ed-dk .dk-side .fi{ margin:12px 0; }
+  #edicionHoy .ed-dk .dk-cartas{ background:var(--paper-2); border-radius:12px; padding:12px 14px; margin-top:14px; }
+  #edicionHoy .ed-dk .dk-cartas .ck{ display:flex; gap:8px; align-items:center; font:700 .68rem var(--sans); color:var(--ink-faint); margin-bottom:8px; }
+  #edicionHoy .ed-dk .dk-carta{ display:flex; gap:11px; margin-bottom:9px; cursor:pointer; } #edicionHoy .ed-dk .dk-carta .tx{ flex:1; min-width:0; }
+  #edicionHoy .ed-dk .dk-carta h4{ font:800 1rem/1.15 var(--serif); margin:0 0 3px; } #edicionHoy .ed-dk .dk-carta p{ font:400 .78rem/1.35 var(--sans); color:var(--ink-soft); margin:0; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  #edicionHoy .ed-dk .dk-carta .th{ flex:0 0 66px; height:66px; border-radius:6px; background-size:cover; background-position:center; }
+  #edicionHoy .ed-dk .dk-carta .au{ font:500 .64rem var(--sans); color:var(--ink-faint); margin-top:3px; } #edicionHoy .ed-dk .dk-carta .au b{ color:var(--ink-soft); }
+  #edicionHoy .ed-dk .dk-mandar{ display:flex; justify-content:space-between; align-items:center; width:100%; padding:9px 12px; border:1px dashed var(--line-strong); border-radius:10px; font:500 .76rem var(--sans); color:var(--ink-soft); background:none; cursor:pointer; }
+  #edicionHoy .ed-dk .dk-mandar b{ color:var(--ink); }
+  #edicionHoy .ed-dk .dk-mast{ display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:16px; padding:6px 0 9px; border-bottom:4px double var(--ink); }
+  #edicionHoy .ed-dk .dk-ear{ font-family:var(--sans); font-size:.72rem; line-height:1.35; color:var(--ink-soft); border:1px solid var(--line-strong); padding:7px 10px; border-radius:8px; max-width:260px; background:none; text-align:left; cursor:pointer; justify-self:start; } #edicionHoy .ed-dk .dk-ear b{ display:block; color:var(--ink); font-size:.8rem; } #edicionHoy .ed-dk .dk-ear.r{ justify-self:end; text-align:right; }
+  #edicionHoy .ed-dk .dk-title{ text-align:center; } #edicionHoy .ed-dk .dk-fonte{ font-family:var(--slab, var(--serif)); font-weight:900; font-size:3.4rem; line-height:1; letter-spacing:.03em; } #edicionHoy .ed-dk .dk-ed{ font:italic 1rem var(--serif); color:var(--ink-soft); }
+  #edicionHoy .ed-dk .dk-fecha{ display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--ink); font:700 .72rem var(--sans); color:var(--ink-soft); }
+  #edicionHoy .ed-dk .dk-vol{ display:flex; align-items:center; gap:9px; font:800 .72rem var(--sans); letter-spacing:.08em; text-transform:uppercase; } #edicionHoy .ed-dk .dk-vol .a-k{ margin:0; }
+  #edicionHoy .ed-dk .a-pill{ font-size:.66rem; padding:4px 11px; }
+  #edicionHoy .ed-dk .dk-tit{ font-family:var(--serif); font-weight:900; font-size:3.05rem; line-height:1.02; letter-spacing:-.03em; margin:8px 0 0; color:var(--ink); }
+  #edicionHoy .ed-dk .dk-epi{ font:italic .72rem var(--sans); color:var(--ink-faint); margin-top:5px; }
+  #edicionHoy .ed-dk .dk-tapa{ display:grid; grid-template-columns:1.75fr 1fr; grid-template-areas:"main side" "trio side"; margin-top:12px; border-top:1px solid var(--line-strong); }
+  #edicionHoy .ed-dk .dk-tapa .dk-main{ grid-area:main; padding:14px 22px 14px 0; border-right:1px solid var(--line-strong); min-width:0; }
+  #edicionHoy .ed-dk .dk-tapa .dk-tr{ grid-area:trio; padding:6px 22px 8px 0; border-right:1px solid var(--line-strong); min-width:0; }
+  #edicionHoy .ed-dk .dk-tapa .dk-side{ grid-area:side; padding:14px 0 14px 22px; min-width:0; }
+  #edicionHoy .ed-dk .dk-tapa .dk-two{ display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:4px; }
+  #edicionHoy .ed-dk .dk-tapa .dk-baj{ margin-top:6px; }
+  #edicionHoy .ed-dk .dk-trio{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:8px; } #edicionHoy .ed-dk .dk-trio > div{ cursor:pointer; min-width:0; } #edicionHoy .ed-dk .dk-trio .dk-ph{ aspect-ratio:3/2; margin-bottom:7px; } #edicionHoy .ed-dk .dk-trio h4{ font:800 1.05rem/1.15 var(--serif); margin:4px 0 0; color:var(--ink); }
+  #edicionHoy .ed-dk .dk-grid3{ display:grid; grid-template-columns:1.6fr 1fr 1fr; margin-top:14px; }
+  #edicionHoy .ed-dk .dk-grid3.n2{ grid-template-columns:1.6fr 1fr; } #edicionHoy .ed-dk .dk-grid3.n1{ grid-template-columns:minmax(0,760px); }
+  #edicionHoy .ed-dk .dk-grid3 > div{ padding:0 20px; border-left:1px solid var(--line-strong); min-width:0; } #edicionHoy .ed-dk .dk-grid3 > div:first-child{ padding-left:0; border-left:0; } #edicionHoy .ed-dk .dk-grid3 > div:last-child{ padding-right:0; }
+  #edicionHoy .ed-dk .m-nota{ margin:12px 0; }
+  #edicionHoy .ed-dk .dk-pager{ display:flex; justify-content:space-between; align-items:center; padding:16px 0 26px; font:700 .84rem var(--sans); color:var(--ink-soft); border-top:1px solid var(--line-strong); margin-top:22px; }
+  #edicionHoy .ed-dk .dk-pager a{ cursor:pointer; } #edicionHoy .ed-dk .dk-pager b{ color:var(--ink); } #edicionHoy .ed-dk .dk-pager .mid{ display:flex; align-items:center; gap:14px; color:var(--ink-faint); font-weight:500; font-size:.74rem; }
+  #edicionHoy .ed-dk .ed-car.dk > .ed-pg.dk-dark{ max-width:none; padding:0; background:#18130E; color:#FBF8F1; min-height:calc(100vh - 104px); }
+  #edicionHoy .ed-dk .dk-dark .dk-in{ max-width:1240px; margin:0 auto; padding:18px 24px 30px; }
+  #edicionHoy .ed-dk .dk-dark .dk-hd{ border-top-color:#FF8E82; border-bottom-color:rgba(255,255,255,.3); } #edicionHoy .ed-dk .dk-dark .dk-hd .nm{ color:#FBF8F1; }
+  #edicionHoy .ed-dk .dk-dark .dk-ct{ display:grid; grid-template-columns:1.15fr 1fr; gap:34px; margin-top:18px; }
+  #edicionHoy .ed-dk .dk-dark .dk-h, #edicionHoy .ed-dk .dk-dark .dk-baj{ color:#FBF8F1; } #edicionHoy .ed-dk .dk-dark .dk-txt{ color:rgba(251,248,241,.78); column-rule-color:rgba(251,248,241,.2); }
+  #edicionHoy .ed-dk .dk-dark .a-k, #edicionHoy .ed-dk .dk-dark .a-by, #edicionHoy .ed-dk .dk-dark .a-by b{ color:rgba(251,248,241,.66); } #edicionHoy .ed-dk .dk-dark .dk-sl{ color:#FF8E82; } #edicionHoy .ed-dk .dk-dark .m-nota{ color:#FBF8F1; }
+  #edicionHoy .ed-dk .dk-fin{ text-align:center; padding:60px 0 40px; display:flex; flex-direction:column; align-items:center; gap:14px; min-height:calc(100vh - 120px); box-sizing:border-box; }
+  #edicionHoy .ed-dk .dk-fin .ck{ width:76px; height:76px; border-radius:50%; background:#2E7D4F; color:#fff; font:800 2.4rem var(--sans); display:flex; align-items:center; justify-content:center; }
+  #edicionHoy .ed-dk .dk-fin h2{ font:900 3.2rem/1 var(--serif); margin:0; letter-spacing:-.02em; color:var(--ink); } #edicionHoy .ed-dk .dk-fin .ed{ font:italic 1.2rem var(--serif); color:var(--ink-soft); margin:0; }
+  #edicionHoy .ed-dk .dk-fin .meta{ font:500 .76rem var(--sans); color:var(--ink-faint); padding:9px 30px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  #edicionHoy .ed-dk .dk-fin .btns{ display:flex; gap:12px; margin-top:6px; } #edicionHoy .ed-dk .dk-fin .wa, #edicionHoy .ed-dk .dk-fin .td{ display:inline-flex; align-items:center; gap:8px; border:0; border-radius:12px; padding:14px 26px; font:800 .9rem var(--sans); color:#fff; cursor:pointer; }
+  #edicionHoy .ed-dk .dk-fin .wa{ background:#1E9E55; } #edicionHoy .ed-dk .dk-fin .td{ background:#18130E; }
+  #edicionHoy .ed-dk .dk-fin .again{ border:0; background:none; font:500 .7rem var(--sans); color:var(--ink-faint); display:flex; align-items:center; gap:5px; cursor:pointer; }
+}
+@media (min-width:1500px){
+  #edicionHoy .ed-dk .dk-arrow{ width:48px; height:48px; font-size:1.9rem; } #edicionHoy .ed-dk .dk-arrow.l{ left:18px; } #edicionHoy .ed-dk .dk-arrow.r{ right:18px; }
+  #edicionHoy .ed-dk .dk-arrow small{ display:block; }
+}
 </style>
 </head>
 <body class="en-inicio">
+
+<!-- Barra superior de escritorio (>=1024px): reemplaza la barra de abajo; cada botón usa el mismo de la versión celular -->
+<div class="dk-top" id="dkTop">
+  <div class="dk-r1">
+    <div class="dk-izq"><div class="dk-brand">Fonte<i></i></div><div class="dk-loc"><b>Quitilipi</b><span id="dkFecha"></span></div></div>
+    <nav class="dk-nav" aria-label="Fonte">
+      <button type="button" data-dk-sel="#navInicio" class="on"><svg class="dk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Inicio</button>
+      <button type="button" data-dk-sel="#navVecinos"><svg class="dk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5"/><circle cx="10.5" cy="14" r="2.3"/><path d="M12.3 15.8l2 2"/></svg>Reportes<span class="bd" id="dkVecN" hidden></span></button>
+      <button type="button" data-dk-sel="#navPublicar" class="pub"><svg class="dk-ico" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Publicar</button>
+      <button type="button" data-dk-sel="#navEnVivo"><svg class="dk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 010 8.4M7.8 16.2a6 6 0 010-8.4M19.1 4.9a10 10 0 010 14.2M4.9 19.1a10 10 0 010-14.2"/></svg>En vivo</button>
+      <button type="button" data-dk-sel="#navMas"><svg class="dk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Más</button>
+    </nav>
+    <div class="dk-tools">
+      <button type="button" class="dk-clima" data-dk-sel="#ticker .hd-clima" aria-label="Ver el clima de hoy"><b id="dkClima">—</b><small id="dkMaxMin"></small></button>
+      <button type="button" class="dk-ib" data-dk-sel="#notifActivar" aria-label="Activar avisos">🔔<span class="pip" id="dkPip" hidden></span></button>
+      <button type="button" class="dk-ib" data-dk-sel="#hdBuscar" aria-label="Buscar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></button>
+      <button type="button" class="dk-ib" data-dk-sel="#temaBtn" aria-label="Cambiar entre modo día y noche"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    </div>
+  </div>
+  <div class="dk-r2">
+    <div class="dk-seg" role="tablist" aria-label="Noticias"><button type="button" class="on" id="dkHoy" data-dk-sel="#edTabHoy">Edición de hoy</button><button type="button" id="dkTodas" data-dk-sel="#edTabTodas">Todas</button></div>
+    <nav class="dk-sum" id="dkSum" aria-label="En esta edición"></nav>
+    <div class="dk-hint"><span class="dk-kbd">←</span><span class="dk-kbd">→</span> pasar página</div>
+  </div>
+</div>
 
 <header class="fhd" id="ticker">
   <div class="brand">Fonte</div>
@@ -8185,6 +8338,9 @@
     document.querySelectorAll("#catGridForm .cat-opt").forEach(x=>x.classList.toggle("sel", x.getAttribute("data-id")==="foto_video"));
   }
 
+  // Escritorio (>=1024px): la edición se arma como portada de diario, una página por pantalla.
+  const ED_DK_MQ = window.matchMedia ? window.matchMedia("(min-width:1024px)") : null;
+  function edDk(){ return !!(ED_DK_MQ && ED_DK_MQ.matches); }
   function pintarEdicion(){
     const box = document.getElementById("edicionHoy");
     if(!box) return;
@@ -8301,7 +8457,77 @@
       // las páginas que siguen a De Fonte corren un número (Chaco 3→4 … Contratapa 7→8)
       pages.forEach(p=>{ if(p.sec === "De Fonte" || p.sec === "Tapa" || p.sec === "Quitilipi") return; p.h = p.h.replace(/pág\. (\d+) de \d+/, (m, n)=> 'pág. '+(+n + 1)+' de '+T); });
     }
-    const html = '<div class="ed-bar"><span class="pgn"></span><span class="dots">'+pages.map((p,i)=>'<i data-ed-pag="'+i+'"></i>').join("")+'</span></div>'
+    // ---- Escritorio: mismas notas y mismo orden, armadas a lo ancho (sin De Fonte: DF_ACTIVA está en false) ----
+    const DK = edDk();
+    if(DK){
+      pages.length = 0;
+      const NOM = ["Tapa","Quitilipi","Chaco","País","Deportes","Mundo","Contratapa","Ya estás al día"];
+      const fg = (n)=> esc(fotoGrande(edUrlFoto(n), 976));
+      const ph = (n, cls)=> (n && edConFoto(n)) ? '<a class="dk-ph '+cls+'" data-ed-id="'+esc(n.id)+'" data-ed-foto="'+esc(n.id)+'" style="background-image:url(\''+fg(n)+'\')"></a>' : '';
+      const ti = (n, cls)=> '<a data-ed-id="'+esc(n.id)+'"><h3 class="'+cls+'">'+esc(n.titulo)+'</h3></a>';
+      const bj = (n)=> n.resumen_corto ? '<p class="dk-baj">'+esc(n.resumen_corto)+'</p>' : '';
+      const tx = (n, max, cls)=>{ const p = edCorta(edParrafo(n) || "", max); return p ? '<p class="dk-txt'+(cls ? ' '+cls : '')+'">'+esc(p)+'</p>' : ''; };
+      const sl = (n)=> '<a class="dk-sl m-sl" data-ed-id="'+esc(n.id)+'">Seguir leyendo ›</a>';
+      const pl = (n)=>{ const t = edConFotoPL(n); return '<a class="dk-pl'+(t ? '' : ' sf')+'" style="--c:'+(CAT_COLOR[n.categoria] || "#8B8271")+'" data-ed-id="'+esc(n.id)+'">'+(t ? '<span class="dk-plth" data-ed-foto="'+esc(n.id)+'" style="'+edBg(n)+'"></span>' : '')+'<span class="dk-pltx"><b>'+esc(n.titulo)+'</b><p>'+esc(edCorta(n.resumen_corto, 140))+'</p><small>'+esc([CAT_NOMBRE[n.categoria] || "", edFuente(n), edCuando(msNota(n))].filter(Boolean).join(" · "))+'</small></span></a>'; };
+      const card = (n)=> '<div class="dk-card" data-ed-id="'+esc(n.id)+'">'+ph(n, "")+edK(n)+'<h4>'+esc(n.titulo)+'</h4>'+edBy(n)+'</div>';
+      const kk = (t)=> '<div class="dk-k">'+t+'</div>';
+      const hdk = (t, col, n, ver)=> '<div class="dk-hd" style="--w:'+col+'"><span class="nm">'+t+'</span><i>pág. '+n+' de '+T+'</i>'+(ver ? '<button type="button" class="vm" data-ed-vermas="'+ver+'">Ver más ›</button>' : '')+'</div>';
+      const pager = (i)=> '<div class="dk-pager"><span>'+(i > 0 ? '<a data-ed-pag="'+(i-1)+'">‹ <b>'+NOM[i-1]+'</b></a>' : '')+'</span><span class="mid"><span class="dk-kbd">←</span><span class="dk-kbd">→</span> o tocá las flechas</span><span>'+(i < NOM.length-1 ? '<a data-ed-pag="'+(i+1)+'"><b>'+NOM[i+1]+'</b> ›</a>' : '')+'</span></div>';
+      const fich = (n, col)=>{ if(!n) return ""; const f = fichas(n, col); if(!f) return ""; return '<div class="dk-fich'+(edDatoOk(n) && edCitaOk(n) ? '' : ' uno')+'">'+f+'</div>'; };
+      // 1 Tapa
+      const side = kk("En pocas líneas") + (E.breves.length ? E.breves.map(pl).join("") : '<div class="m-nota">Sin más notas de hoy.</div>')
+        + fichas(x, "var(--terracota)") + (E.tpBreves.length ? '<div class="dk-k" style="margin-top:14px">Más en pocas líneas</div>' + E.tpBreves.map(pl).join("") : "");
+      const trioD = E.tpTrio.length ? '<div class="dk-k" style="margin-top:8px">Más en portada</div><div class="dk-trio">'+E.tpTrio.map(n=>'<div data-ed-id="'+esc(n.id)+'">'+ph(n, "")+edK(n)+'<h4>'+esc(n.titulo)+'</h4></div>').join("")+'</div>' : "";
+      pages.push({ sec:"Tapa", h:'<section class="ed-pg dk-pg tapa">'
+        + '<div class="dk-mast"><button type="button" class="dk-ear" data-ed-farm="1"><b>💊 Farmacia</b>'+esc(farmV)+'</button><div class="dk-title"><div class="dk-fonte">FONTE</div><div class="dk-ed">Edición del día</div></div><button type="button" class="dk-ear r" data-ed-clima="1"><b>'+esc(climaB)+'</b>'+esc(climaS || "Quitilipi")+'</button></div>'
+        + '<div class="dk-fecha"><span>Quitilipi, '+esc(fecha)+' de '+p0.y+'</span><span>Pág. 1 de '+T+'</span></div>'
+        + '<div class="dk-tapa"><div class="dk-main"><div class="dk-vol"><span class="a-pill">Tapa</span>'+edK(x)+'</div>'+ti(x, "dk-tit")
+        + (edConFoto(x) ? '<div style="margin-top:12px">'+ph(x, "dk-hero")+'<div class="dk-epi">'+esc(edFuente(x))+' · '+esc(edCuando(msNota(x)))+'</div></div>' : edBy(x))
+        + '<div class="dk-two"><div>'+bj(x)+'</div><div>'+tx(x, 520, "one")+sl(x)+'</div></div></div>'
+        + '<div class="dk-tr">'+trioD+'</div><div class="dk-side">'+side+'</div></div>' + pager(0) + '</section>' });
+      // 2..6 secciones a tres columnas
+      const cartasD = ()=>{
+        let c = '<div class="dk-cartas"><div class="ck"><span class="f1b-tag">Cartas de lectores</span><span>Reportes de vecinos</span></div>';
+        if(E.aps.length) E.aps.slice(0, 3).forEach(ap=>{
+          const cat = (typeof CAT_APORTE !== "undefined" && CAT_APORTE.find(k=>k.id===ap.categoria)) || { label:"Aviso" };
+          const fa = urlSegura((fotosDe(ap) || [])[0] || "");
+          c += '<div class="dk-carta" data-ed-aporte="'+esc(ap.id)+'"><div class="tx"><h4>'+esc(ap.titulo || cat.label)+'</h4>'+(ap.descripcion ? '<p>'+esc(ap.descripcion)+'</p>' : '')
+            + '<div class="au">Enviado por un vecino · <b>revisado por Fonte ✓</b> · '+esc(edCuando(new Date(ap.created_at).getTime()))+'</div></div>'
+            + (fa ? '<span class="th" style="background-image:url(\''+esc(miniDe(fa))+'\')"></span>' : '') + '</div>';
+        });
+        else c += '<div class="au">Todavía no hay reportes de los vecinos.</div>';
+        return c + '<button type="button" class="dk-mandar" data-ed-mandar="1"><span>¿Viste algo en tu barrio?</span><b>+ Mandar reporte</b></button></div>';
+      };
+      const seccD = (i, nom, col, ver, a, par, kPar, fil, kFil, conFichas, extra, aviso)=>{
+        let h = '<section class="ed-pg dk-pg">' + hdk(nom, col, i+1, ver) + (aviso || "");
+        if(!a){ h += vacio(nom === "Quitilipi" ? "Todavía no hay noticias de Quitilipi." : "Hoy no hay notas nuevas de esta sección.") + (extra ? '<div class="dk-grid3 n1"><div>'+extra+'</div></div>' : ""); return h + pager(i) + '</section>'; }
+        const cols = [ph(a, "dk-hero") + edK(a) + ti(a, "dk-h") + edBy(a) + bj(a) + tx(a, 900, "one") + sl(a)];
+        if(par.length) cols.push(kk(kPar) + par.map(card).join(""));
+        if(fil.length || extra) cols.push((fil.length ? kk(kFil) + fil.map(pl).join("") : "") + (extra || ""));
+        h += '<div class="dk-grid3 n'+cols.length+'">'+cols.map(c=>'<div>'+c+'</div>').join("")+'</div>' + (conFichas ? fich(a, col) : "");
+        return h + pager(i) + '</section>';
+      };
+      let avisoQ = "";
+      if(E.qA && E.loc.length && ahora - msNota(E.loc[0]) > 36*3600000){ const p = edPartes(msNota(E.loc[0])); avisoQ = vacio("ⓘ No hay notas nuevas de Quitilipi desde el "+ED_DIAS[p.wd]+" "+p.d+" de "+ED_MESES[p.m-1]+"; esto es lo más reciente."); }
+      pages.push({ sec:"Quitilipi", h:seccD(1, "Quitilipi", "var(--ciudad)", "local", E.qA, E.qPar, "Más de Quitilipi", E.qFil, "También en Quitilipi", false, cartasD(), avisoQ) });
+      pages.push({ sec:"Chaco", h:seccD(2, "Chaco", "var(--region)", "region", E.chA, E.chPar, "Más de Chaco", E.chFil, "También en Chaco", true) });
+      pages.push({ sec:"País", h:seccD(3, "País", "var(--pais)", "pais", E.paA, E.paPar, "Más de Argentina", E.paB, "En pocas líneas", true) });
+      pages.push({ sec:"Deportes", h:seccD(4, "Deportes", "#2F6B4A", "pais", E.deA, E.dePar, "Más deportes", E.deFil, "También en deportes", true) });
+      pages.push({ sec:"Mundo", h:seccD(5, "Mundo", "var(--mundo)", "mundo", E.muA, E.muPar, "Más del mundo", E.muB, "En pocas líneas", true) });
+      // 7 Contratapa
+      pages.push({ sec:"Contratapa", h:'<section class="ed-pg dk-pg dk-dark"><div class="dk-in">' + hdk("Contratapa", "#FF8E82", 7, "")
+        + (c ? '<div class="dk-ct"><div>'+ph(c, "dk-hero")+'</div><div>'+edK(c)+ti(c, "dk-h")+edBy(c)+bj(c)+tx(c, 700, "one")+sl(c)+'</div></div>' : vacio("Hoy no hay una nota liviana para la contratapa."))
+        + '</div></section>' });
+      // 8 Ya estás al día
+      pages.push({ sec:"Ya estás al día", h:'<section class="ed-pg dk-pg"><div class="dk-fin"><div class="ck">✓</div><h2>Ya estás al día</h2><p class="ed">Edición del '+esc(fecha)+'</p>'
+        + '<div class="meta">'+notasN+' notas · '+T+' páginas'+(ap ? ' · '+Math.min(3, E.aps.length)+' reporte'+(Math.min(3, E.aps.length) > 1 ? 's' : '')+' de vecinos' : '')+' · actualizada '+edHora(ahora)+'</div>'
+        + '<div class="btns"><a class="wa" href="https://wa.me/?text='+encodeURIComponent(waTxt)+'" target="_blank" rel="noopener">Compartir por WhatsApp</a><button type="button" class="td" data-ed-todas="1">Ver todas las noticias'+(sem ? ' ('+sem+')' : '')+' ›</button></div>'
+        + '<button type="button" class="again" data-ed-pag="0">↺ Volver a la tapa · <span class="dk-kbd">←</span></button></div></section>' });
+      const sm = document.getElementById("dkSum");
+      const COLS = ["var(--terracota)","var(--ciudad)","var(--region)","var(--pais)","#2F6B4A","var(--mundo)","var(--ink)"];
+      if(sm) sm.innerHTML = NOM.slice(0, 7).map((t,i)=>'<a data-ed-pag="'+i+'" style="--w:'+COLS[i]+'">'+t+(i ? ' <i>'+(i+1)+'</i>' : '')+'</a>').join("");
+    }
+    const html = DK ? '<div class="ed-dk"><button type="button" class="dk-arrow l" data-ed-paso="-1" aria-label="Página anterior">‹<small></small></button><button type="button" class="dk-arrow r" data-ed-paso="1" aria-label="Página siguiente">›<small></small></button><div class="ed-car dk" id="edCar">'+pages.map(p=>p.h.replace('<section class="ed-pg', '<section data-sec="'+esc(p.sec)+'" class="ed-pg')).join("")+'</div></div>' : '<div class="ed-bar"><span class="pgn"></span><span class="dots">'+pages.map((p,i)=>'<i data-ed-pag="'+i+'"></i>').join("")+'</span></div>'
       + '<div class="ed-car" id="edCar">'+pages.map(p=>p.h.replace('<section class="ed-pg', '<section data-sec="'+esc(p.sec)+'" class="ed-pg')).join("")+'</div>';
     const falta = E.usadas.filter(n => n && !ED_EXT[String(n.id)] && !n.resumen_extendido && !ED_EXT_PEDIDO.has(String(n.id))).map(n=>String(n.id));
     if(falta.length){
@@ -8333,7 +8559,7 @@
       im.src = m[1].replace(/&#39;/g,"'").replace(/&amp;/g,"&");
     });
   }
-  function edIdx(car){ const ps = car.querySelectorAll(".ed-pg"); if(ps.length < 2) return 0; const w = ps[1].offsetLeft - ps[0].offsetLeft; return Math.max(0, Math.min(ps.length-1, Math.round(car.scrollLeft / w))); }
+  function edIdx(car){ if(car.classList.contains("dk")) return ED_PG; const ps = car.querySelectorAll(".ed-pg"); if(ps.length < 2) return 0; const w = ps[1].offsetLeft - ps[0].offsetLeft; return Math.max(0, Math.min(ps.length-1, Math.round(car.scrollLeft / w))); }
   // cada página vuelve arriba cuando te vas a otra
   function edReponer(){ document.querySelectorAll("#edCar .ed-pg").forEach((pg, k)=>{ if(k !== ED_PG && pg.scrollTop > 0) pg.scrollTop = 0; }); }
   function edHintMas(pg){
@@ -8345,6 +8571,13 @@
     const car = document.getElementById("edCar"); if(!car) return;
     const ps = car.querySelectorAll(".ed-pg"); if(!ps.length) return;
     i = Math.max(0, Math.min(ps.length-1, i|0)); ED_PG = i;
+    if(car.classList.contains("dk")){
+      // escritorio: se muestra solo la página elegida y se vuelve arriba
+      ps.forEach((p, k)=> p.classList.toggle("on", k === i));
+      edMarcar();
+      if(suave) window.scrollTo({ top:0, behavior:"instant" });
+      return;
+    }
     if(ps[i] && ps[i].scrollTop && !suave) ps[i].scrollTop = ps[i].scrollTop; 
     const w = ps.length > 1 ? ps[1].offsetLeft - ps[0].offsetLeft : 0;
     car.scrollTo({ left:i*w, behavior: suave ? "smooth" : "instant" });
@@ -8357,10 +8590,18 @@
     const pg = document.querySelector("#edicionHoy .ed-bar .pgn");
     if(pg && ps[i]) pg.innerHTML = 'Pág. <b>'+(i+1)+'</b> de '+ps.length+' · '+esc(ps[i].getAttribute("data-sec") || "");
     document.querySelectorAll("#edicionHoy .ed-bar .dots i").forEach((d,k)=> d.classList.toggle("on", k === i));
+    if(car.classList.contains("dk")){
+      document.querySelectorAll("#dkSum a").forEach((a,k)=> a.classList.toggle("on", k === i));
+      const nom = (k)=> ps[k] ? (ps[k].getAttribute("data-sec") || "") : "";
+      const l = document.querySelector("#edicionHoy .dk-arrow.l"), r = document.querySelector("#edicionHoy .dk-arrow.r");
+      if(l){ l.classList.toggle("off", i <= 0); l.querySelector("small").textContent = nom(i-1); }
+      if(r){ r.classList.toggle("off", i >= ps.length-1); r.querySelector("small").textContent = nom(i+1); }
+    }
   }
   function edMedir(){
     document.body.classList.toggle("ed-on", pestanaActual() === "ciudad");
     const car = document.getElementById("edCar"); if(!car || !car.offsetParent) return;
+    if(car.classList.contains("dk")){ car.style.height = ""; return; }
     const nav = document.querySelector(".bottom-nav");
     const top = car.getBoundingClientRect().top + window.scrollY;
     const fondo = nav ? nav.getBoundingClientRect().top + window.scrollY : window.innerHeight;
@@ -8434,11 +8675,49 @@
       if(t.closest("[data-df-foto]")){ dfAbrirFoto(); return; }
       const ap = t.closest("[data-ed-aporte]"); if(ap){ abrirAporte(ap.getAttribute("data-ed-aporte")); return; }
       const pg = t.closest("[data-ed-pag]"); if(pg){ e.preventDefault(); edIr(+pg.getAttribute("data-ed-pag"), true); return; }
+      const pso = t.closest("[data-ed-paso]"); if(pso){ e.preventDefault(); edIr(ED_PG + (+pso.getAttribute("data-ed-paso")), true); return; }
       const a = t.closest("[data-ed-id]"); if(a){ e.preventDefault(); abrir(a.getAttribute("data-ed-id")); return; }
     });
     const th = document.getElementById("edTabHoy"), tt = document.getElementById("edTabTodas");
     if(th) th.addEventListener("click", ()=>{ if(pestanaActual() === "mas") irAPestanaPrincipal("ciudad"); else edIr(0, true); });
     if(tt) tt.addEventListener("click", ()=>{ if(pestanaActual() !== "mas") irAPestanaPrincipal("mas"); });
+    // escritorio: ← y → pasan las páginas (si no hay nada abierto encima ni se está escribiendo)
+    document.addEventListener("keydown", (e)=>{
+      if(e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      if(e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || !edDk()) return;
+      const car = document.getElementById("edCar"); if(!car || !car.classList.contains("dk")) return;
+      if(pestanaActual() !== "ciudad" || document.body.classList.contains("pg-on")) return;
+      if(typeof NAV !== "undefined" && NAV && NAV.pila && NAV.pila.some(c=> c.id !== "panelMas")) return;
+      const el = document.activeElement; if(el && (/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.isContentEditable)) return;
+      e.preventDefault(); edIr(ED_PG + (e.key === "ArrowRight" ? 1 : -1), true);
+    });
+    // al cruzar los 1024 px se vuelve a armar la edición con el formato que corresponde
+    if(ED_DK_MQ){ const cambio = ()=>{ ED_HTML = ""; try{ pintarEdicion(); }catch(err){} }; if(ED_DK_MQ.addEventListener) ED_DK_MQ.addEventListener("change", cambio); else if(ED_DK_MQ.addListener) ED_DK_MQ.addListener(cambio); }
+    // barra superior de escritorio: cada botón toca el de la versión celular; se copian fecha, clima, avisos y la pestaña activa
+    const dkTop = document.getElementById("dkTop");
+    if(dkTop){
+      dkTop.addEventListener("click", (e)=>{
+        const pag = e.target.closest("[data-ed-pag]");
+        if(pag){ e.preventDefault(); const n = +pag.getAttribute("data-ed-pag"); ED_PG = n; if(pestanaActual() === "mas") irAPestanaPrincipal("ciudad"); edIr(n, true); return; }
+        const b = e.target.closest("[data-dk-sel]"); if(!b) return;
+        const o = document.querySelector(b.getAttribute("data-dk-sel")); if(o) o.click();
+      });
+      const txt = (id)=>{ const o = document.getElementById(id); return o ? o.textContent : ""; };
+      const dkSync = ()=>{
+        const f = document.getElementById("dkFecha"); if(f) f.textContent = txt("fechaIzq");
+        const cl = document.getElementById("dkClima"); if(cl) cl.textContent = txt("tickClima") || "—";
+        const mm = document.getElementById("dkMaxMin"); if(mm) mm.textContent = txt("tickMaxMin");
+        const vn = document.getElementById("navVecinosN"), dv = document.getElementById("dkVecN");
+        if(vn && dv){ dv.textContent = vn.textContent; dv.hidden = vn.style.display === "none" || !vn.textContent || vn.textContent === "0"; }
+        const pp = document.getElementById("notifPip"), dp = document.getElementById("dkPip"); if(pp && dp) dp.hidden = pp.style.display === "none";
+        dkTop.querySelectorAll(".dk-nav [data-dk-sel]").forEach(b=>{ const o = document.querySelector(b.getAttribute("data-dk-sel")); b.classList.toggle("on", !!(o && o.classList.contains("active")) && !b.classList.contains("pub")); });
+        const th = document.getElementById("edTabHoy"), tt = document.getElementById("edTabTodas");
+        const dh = document.getElementById("dkHoy"), dt = document.getElementById("dkTodas");
+        if(th && dh) dh.classList.toggle("on", th.classList.contains("on")); if(tt && dt) dt.classList.toggle("on", tt.classList.contains("on"));
+      };
+      dkSync();
+      if(window.MutationObserver){ const mo = new MutationObserver(dkSync); ["ticker","edTabs"].forEach(id=>{ const o = document.getElementById(id); if(o) mo.observe(o, { subtree:true, childList:true, characterData:true, attributes:true, attributeFilter:["class","style"] }); }); const bn = document.querySelector(".bottom-nav"); if(bn) mo.observe(bn, { subtree:true, childList:true, characterData:true, attributes:true, attributeFilter:["class","style"] }); }
+    }
     let _rz = null; window.addEventListener("resize", ()=>{ clearTimeout(_rz); _rz = setTimeout(()=>{ edMedir(); edIr(ED_PG, false); }, 120); });
     if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=> edMedir());
     pedirEdicion();
