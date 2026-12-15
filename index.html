@@ -8012,11 +8012,10 @@
     return p.d + " " + ED_MES3[p.m-1];
   }
   var ED_SENSIBLE = /(detenid|detuv|captura|esposad|aprehendid|arrest|homicid|asesin|femicid|crimen|cad[aá]ver|abus[oa]|violaci|mat[oó] a|baleado|apu[ñn]al|a tiros|disparo|secuestr|muert[oa]s?\b|herid[oa]s|accidente|choque|v[ií]ctima|protest|manifestaci|represi|disturbio|incidentes)/i;
-  function edSensible(n){ return n.categoria === "policiales" || ED_SENSIBLE.test(n.titulo || ""); }
-  // «En pocas líneas»: una policial lleva foto si tiene una usable; solo quedan sin foto las notas con detenidos, víctimas u otros temas gráficos
+  // una policial sin contenido gráfico ya no es «sensible»: lleva foto si tiene una usable. Siguen sin foto las de detenidos, víctimas o violencia (títulos sensibles de ED_SENSIBLE o ED_GRAVE).
+  // notas de detenidos, víctimas o violencia: nunca llevan foto
   var ED_GRAVE = /(deten|detien|detuv|esposad|aprehendid|arrest|demor[ao]|homicid|asesin|femicid|cad[aá]ver|abus[oa]|violaci|golpe|mat[oó] a|bale[oó]|apu[ñn]al|a tiros|dispar|secuestr|v[ií]ctima)/i;
-  function edConFotoPL(n){ const u = edUrlFoto(n); return !!u && !ED_GRAVE.test(n.titulo || "") && !ED_FOTO_MALA.has(String(n.id)) && (ED_FOTO_REP[u] || 0) < 2; }
-  // El dato y La frase: solo de la nota principal de la página, en español, completa y de hasta 150 caracteres; nada de salud ni de menores
+  function edSensible(n){ return ED_SENSIBLE.test(n.titulo || "") || ED_GRAVE.test(n.titulo || ""); }
   var ED_EN = new Set("the and of is are was were you your we our they their that this with have has had not for be to it in on at by from but or she his her my will would can could there what which who when how if i does did".split(" "));
   var ED_ES = new Set("el la los las de del que y en un una es se no por con para lo al su más pero como ya hay fue son está muy le nos mi me te yo vamos tenemos ahora una unos unas sus".split(" "));
   var ED_COLG = new Set("de del la el los las y e o u que en con por para un una a se al lo su sus como si pero".split(" "));
@@ -8037,6 +8036,7 @@
   var ED_FOTO_REP = {};   // la misma foto en varias notas = logo o placeholder del medio
   function edUrlFoto(n){ return urlSegura(n.imagen_url) || ""; }
   function edConFoto(n){ const u = edUrlFoto(n); return !!u && !edSensible(n) && !ED_FOTO_MALA.has(String(n.id)) && (ED_FOTO_REP[u] || 0) < 2; }
+  function edConFotoPL(n){ return edConFoto(n); }
   function edBg(n){ return "background-image:url('" + esc(miniDe(fotoGrande(edUrlFoto(n), 480))) + "')"; }
   var ED_VACIAS = new Set("para por con sin los las del una uno unos unas que como tras ante sobre desde hasta entre este esta estos estas fue son ser hay más mas pero sus otra otro años año hoy ayer chaco argentina quitilipi gobierno provincia país mundo".split(" "));
   function edTokens(t){ return new Set(normalizar(t).replace(/[^a-z0-9ñ ]+/g," ").split(/\s+/).filter(w => w.length > 2 && !ED_VACIAS.has(w))); }
@@ -8102,7 +8102,7 @@
     const usar = (n)=>{ if(n) usadas.push(n); return n; };
     const esLocal = (n)=> ONDAS_LOCALES.has(n.onda);
     const dentro = (n, h)=> ahora - msNota(n) <= h*3600000;
-    const qOk = (n)=> edConFoto(n) && !edSensible(n);
+    const qOk = (n)=> edConFoto(n);
     // ---- Tapa ----
     let tapa = todas.find(n => esLocal(n) && dentro(n, 24) && qOk(n));
     if(!tapa){
@@ -8119,9 +8119,9 @@
     const tomar = (lista, k, cond)=>{ const out = []; for(const n of lista){ if(out.length >= k) break; if(libre(n) && (!cond || cond(n))) out.push(usar(n)); } return out; };
     // ---- Contratapa ----
     const LIV = new Set(["otros","espectaculos","tecnologia","cultura","ciencia","sociedad","salud","turismo"]);
-    const contraOk = (n)=> !esLocal(n) && dentro(n, 48) && LIV.has(n.categoria) && edConFoto(n) && !edSensible(n);
+    const contraOk = (n)=> !esLocal(n) && dentro(n, 48) && LIV.has(n.categoria) && edConFoto(n);
     const contra = usar(primera(todas, n => n.onda === "mundo" && contraOk(n)) || primera(todas, contraOk) || null);
-    const breves = tomar(todas.filter(n => !esLocal(n)), 3, n => dentro(n, 24) && !edSensible(n));
+    const breves = tomar(todas.filter(n => !esLocal(n)), 3, n => dentro(n, 24));
     // ---- secciones ----
     const zona = (o)=> todas.filter(n => n.onda === o && n.categoria !== "deportes");
     const dep = todas.filter(n => n.categoria === "deportes" && !esLocal(n));
@@ -8141,7 +8141,7 @@
     const muPar = par(mu), muB = tomar(mu, 4, n => dentro(n, 48));
     // Tapa: las más nuevas que quedaron libres
     const tpTrio = tomar(todas, 3, n => qOk(n) && dentro(n, 48));
-    const tpBreves = tomar(todas, 4, n => dentro(n, 48) && !edSensible(n));
+    const tpBreves = tomar(todas, 4, n => dentro(n, 48));
     const aps = (APORTES || []).slice().sort((a,b)=> new Date(b.created_at||0) - new Date(a.created_at||0));
     return { ahora, tapa, breves, tpTrio, tpBreves, qA, qPar, qFil, chA, chPar, chFil, paA, paPar, paB, deA, dePar, deFil, muA, muPar, muB, contra, aps, usadas, loc };
   }
