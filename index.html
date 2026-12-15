@@ -1745,14 +1745,6 @@
   .m-brs-k{ font-family:var(--sans); font-size:.54rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--ink); }
   .m-breve{ display:block; padding:5px 0; border-bottom:1px dotted var(--line-strong); font-size:.72rem; line-height:1.32; color:var(--ink-soft); }
   .m-breve b{ color:var(--ink); } .m-breve span{ font-family:var(--sans); font-size:.54rem; font-weight:700; color:var(--ink-faint); white-space:nowrap; }
-  .m-duo{ display:grid; grid-template-columns:1fr 1.25fr; gap:8px; } .m-duo.one{ grid-template-columns:1fr; }
-  .m-box{ display:block; border:1px solid var(--line-strong); border-radius:10px; padding:7px 9px; background:var(--surface); min-width:0; }
-  .m-box-k{ font-family:var(--sans); font-size:.5rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--terracota); margin-bottom:2px; }
-  .m-dato .num{ font-family:var(--serif); font-weight:900; font-size:1.5rem; line-height:1; letter-spacing:-.02em; color:var(--ink); overflow-wrap:anywhere; }
-  .m-dato-l{ font-family:var(--sans); font-size:.6rem; line-height:1.25; color:var(--ink-soft); margin-top:3px; }
-  .m-frase{ background:var(--paper-2); border-color:transparent; border-left:4px solid var(--terracota); border-radius:3px 10px 10px 3px; }
-  .m-frase blockquote{ margin:0; font-style:italic; font-weight:600; font-size:.8rem; line-height:1.25; color:var(--ink); }
-  .m-frase .q{ font-family:var(--sans); font-size:.58rem; font-weight:800; color:var(--ink-soft); margin-top:3px; }
   .m-mini{ display:flex; gap:9px; align-items:center; padding-top:6px; border-top:1px solid var(--line-strong); }
   .m-mini .th{ flex:0 0 52px; width:52px; height:52px; border-radius:4px; background-size:cover; background-position:center; background-color:var(--paper-2); }
   .m-mini h4{ font-family:var(--serif); font-weight:700; font-size:.82rem; line-height:1.15; margin:2px 0 0; color:var(--ink); }
@@ -1786,12 +1778,41 @@
   .c-breve{ display:block; padding:4px 0; border-bottom:1px dotted var(--line-strong); }
   .c-breve b{ display:block; font-family:var(--serif); font-size:.66rem; line-height:1.18; color:var(--ink); }
   .c-breve span{ font-family:var(--serif); font-size:.58rem; line-height:1.3; color:var(--ink-soft); margin-top:2px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-  .m-sum{ display:flex; align-items:center; flex-wrap:wrap; gap:4px 9px; background:#18130E; color:#FBF8F1; border-radius:9px; padding:7px 10px; font-family:var(--sans); }
-  .m-sum .k{ font-size:.5rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:rgba(251,248,241,.6); width:100%; }
-  .m-sum a{ display:flex; gap:5px; align-items:center; font-size:.62rem; color:#FBF8F1!important; }
-  .m-sum a b{ font-weight:700; position:relative; padding-left:9px; }
-  .m-sum a b::before{ content:""; position:absolute; left:0; top:50%; width:5px; height:5px; border-radius:50%; background:var(--w); filter:brightness(1.6); transform:translateY(-50%); }
-  .m-sum a i{ font-style:normal; font-family:var(--mono, ui-monospace, monospace); font-size:.52rem; color:rgba(251,248,241,.6); }
+  /* sumario en una línea (tapa) */
+  .ed-sm{ display:flex; justify-content:space-between; align-items:stretch; border-bottom:1px solid var(--line-strong); min-height:44px; overflow-x:auto; scrollbar-width:none; }
+  .ed-sm::-webkit-scrollbar{ display:none; }
+  .ed-sm a{ position:relative; flex:1 1 auto; min-width:44px; display:flex; align-items:center; justify-content:center; gap:2px; padding:0 1px; min-height:44px; letter-spacing:-.1px; font:700 11px/1 var(--sans); color:var(--ink); white-space:nowrap; }
+  .ed-sm a + a::before{ content:""; position:absolute; left:0; top:12px; bottom:12px; border-left:1px dotted var(--line-strong); }
+  .ed-sm a i{ font-style:normal; font-weight:800; color:var(--terracota); }
+  /* «En pocas líneas» con miniatura */
+  .c-breve.pf .pf-im{ display:block; aspect-ratio:3/2; border-radius:3px; background-size:cover; background-position:center; background-color:var(--line); margin-bottom:4px; }
+  .c-breve.sf{ border-left:3px solid var(--c); padding-left:6px; }
+  .pl-row{ display:flex; gap:11px; padding:9px 0; border-bottom:1px dotted var(--line-strong); min-height:44px; color:var(--ink); }
+  .pl-th{ flex:0 0 66px; height:66px; border-radius:4px; background-size:cover; background-position:center; background-color:var(--line); }
+  .pl-tx{ flex:1; min-width:0; }
+  .pl-tx b{ display:block; font:700 14px/1.22 var(--serif); color:var(--ink); }
+  .pl-tx p{ margin:3px 0 0; font:400 12.5px/1.32 var(--serif); color:var(--ink-soft); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .pl-tx small{ display:block; margin-top:3px; font:700 11px var(--sans); color:var(--ink-faint); }
+  .pl-row.sf{ border-left:3px solid var(--c); padding-left:10px; }
+  /* El dato y La frase: dos fichas de ancho completo, con la nota de origen */
+  .fi{ display:block; margin:10px 0; border:1px solid var(--line-strong); border-top:3px solid var(--w, var(--terracota)); border-radius:10px; background:var(--surface); overflow:hidden; }
+  .fi-top{ display:flex; justify-content:space-between; align-items:center; padding:8px 12px 0; font-family:var(--sans); font-size:.56rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--terracota); }
+  .fi-top span:last-child{ letter-spacing:.04em; text-transform:none; font-weight:700; color:var(--ink-faint); font-size:.6rem; }
+  .fi-body{ display:flex; align-items:center; gap:14px; padding:6px 12px 10px; }
+  .fi-num{ font-family:var(--serif); font-weight:900; font-size:2.9rem; line-height:1; letter-spacing:-.03em; color:var(--ink); flex:none; max-width:160px; overflow-wrap:anywhere; }
+  .fi-lbl{ font-family:var(--serif); font-weight:700; font-size:1rem; line-height:1.18; color:var(--ink); }
+  .fi-src{ display:flex; align-items:center; gap:10px; padding:8px 12px; border-top:1px solid var(--line); background:var(--paper-2); font-family:var(--sans); min-height:44px; box-sizing:border-box; }
+  .fi-src .th{ flex:0 0 38px; width:38px; height:38px; border-radius:5px; background-size:cover; background-position:center; background-color:var(--line); }
+  .fi-src div{ flex:1; min-width:0; }
+  .fi-src small{ display:block; font-size:.5rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-faint); }
+  .fi-src b{ display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-family:var(--serif); font-size:.74rem; line-height:1.18; font-weight:700; color:var(--ink); }
+  .fi-src i{ font-style:normal; font-weight:800; font-size:1.2rem; color:var(--terracota); }
+  .fi-frase{ background:var(--paper-2); border-top-color:var(--terracota); }
+  .fi-frase .fi-src{ background:var(--surface); }
+  .fi-q{ margin:0; padding:4px 14px 6px 14px; font-family:var(--serif); font-style:italic; font-weight:600; font-size:1.08rem; line-height:1.3; color:var(--ink); position:relative; text-indent:0; }
+  .fi-q .mk{ font-size:2.4rem; line-height:.5; color:var(--terracota); font-style:normal; font-weight:900; vertical-align:-.45em; margin-right:3px; }
+  .fi-who{ padding:0 14px 10px; font-family:var(--sans); font-size:.72rem; color:var(--ink-soft); line-height:1.3; }
+  .fi-who b{ color:var(--ink); font-weight:800; font-size:.78rem; }
   .ed-pg.fin{ align-items:center; text-align:center; justify-content:center; gap:10px; }
   .ed-pg.fin > *{ width:100%; }
   .ed-pg.fin .m-rule{ height:5px; border-top:3px solid var(--ink); border-bottom:1px solid var(--ink); box-sizing:border-box; }
@@ -7992,6 +8013,27 @@
   }
   var ED_SENSIBLE = /(detenid|detuv|captura|esposad|aprehendid|arrest|homicid|asesin|femicid|crimen|cad[aá]ver|abus[oa]|violaci|mat[oó] a|baleado|apu[ñn]al|a tiros|disparo|secuestr|muert[oa]s?\b|herid[oa]s|accidente|choque|v[ií]ctima|protest|manifestaci|represi|disturbio|incidentes)/i;
   function edSensible(n){ return n.categoria === "policiales" || ED_SENSIBLE.test(n.titulo || ""); }
+  // «En pocas líneas»: una policial lleva foto si tiene una usable; solo quedan sin foto las notas con detenidos, víctimas u otros temas gráficos
+  var ED_GRAVE = /(deten|detien|detuv|esposad|aprehendid|arrest|demor[ao]|homicid|asesin|femicid|cad[aá]ver|abus[oa]|violaci|golpe|mat[oó] a|bale[oó]|apu[ñn]al|a tiros|dispar|secuestr|v[ií]ctima)/i;
+  function edConFotoPL(n){ const u = edUrlFoto(n); return !!u && !ED_GRAVE.test(n.titulo || "") && !ED_FOTO_MALA.has(String(n.id)) && (ED_FOTO_REP[u] || 0) < 2; }
+  // El dato y La frase: solo de la nota principal de la página, en español, completa y de hasta 150 caracteres; nada de salud ni de menores
+  var ED_EN = new Set("the and of is are was were you your we our they their that this with have has had not for be to it in on at by from but or she his her my will would can could there what which who when how if i does did".split(" "));
+  var ED_ES = new Set("el la los las de del que y en un una es se no por con para lo al su más pero como ya hay fue son está muy le nos mi me te yo vamos tenemos ahora una unos unas sus".split(" "));
+  var ED_COLG = new Set("de del la el los las y e o u que en con por para un una a se al lo su sus como si pero".split(" "));
+  var ED_SALUD_MENORES = /(salud|hospital|sanitari|enferm|m[eé]dic|cl[ií]nic|dengue|c[aá]ncer|vacun|paciente|cirug|ni[ñn][oa]s?\b|menor(es)?\b|adolescent|beb[eé]s?\b|infan|alumn|estudiante|escolar|escuela|colegio|embaraz|mortalidad|suicid)/i;
+  function edSaludMenores(n){ const e = edEst(n); const c = e && e.cita; return n.categoria === "salud" || ED_SALUD_MENORES.test([n.titulo, n.resumen_corto, c && c.texto].filter(Boolean).join(" ")); }
+  function edCitaOk(n){
+    if(!n || edSaludMenores(n)) return null;
+    const c = edCita(n); if(!c) return null;
+    const t = String(c.texto).trim();
+    if(t.length < 20 || t.length > 150) return null;
+    if(!/^[A-ZÁÉÍÓÚÑ¿¡"“«]/.test(t)) return null;
+    if(/(…|\.\.\.|[,;:(\-–])$/.test(t)) return null;
+    const ws = t.toLowerCase().split(/[^a-záéíóúñü]+/).filter(Boolean);
+    if(ws.some(w => ED_EN.has(w)) || !ws.some(w => ED_ES.has(w)) || ED_COLG.has(ws[ws.length-1])) return null;
+    return { texto:t, quien:String(c.quien || "").trim() };
+  }
+  function edDatoOk(n){ return (!n || edSaludMenores(n)) ? null : edDato(n); }
   var ED_FOTO_REP = {};   // la misma foto en varias notas = logo o placeholder del medio
   function edUrlFoto(n){ return urlSegura(n.imagen_url) || ""; }
   function edConFoto(n){ const u = edUrlFoto(n); return !!u && !edSensible(n) && !ED_FOTO_MALA.has(String(n.id)) && (ED_FOTO_REP[u] || 0) < 2; }
@@ -8085,11 +8127,6 @@
     const dep = todas.filter(n => n.categoria === "deportes" && !esLocal(n));
     const distinta = (n)=> edComun(tapaPr, n.__pr) === 0;
     const abre = (lista)=> usar(primera(lista, n => dentro(n, 36) && qOk(n) && n.resumen_corto && distinta(n)) || primera(lista, n => dentro(n, 36) && qOk(n) && n.resumen_corto) || primera(lista, n => n.resumen_corto) || primera(lista));
-    const extra = (lista, a, tipo)=>{
-      if(a && (tipo === "c" ? edCita(a) : edDato(a))) return a;
-      const n = primera(lista, m => dentro(m, 48) && (tipo === "c" ? edCita(m) : edDato(m)));
-      return usar(n || null);
-    };
     // Quitilipi: abre la más nueva CON foto válida que no sea policial ni sensible; las policiales van abajo, en fila y sin foto
     const loc = todas.filter(esLocal);
     const qA = usar(primera(loc, n => qOk(n) && n.resumen_corto) || primera(loc, n => qOk(n)) || primera(loc));
@@ -8097,10 +8134,6 @@
     const qFil = tomar(loc, 3);
     const rg = zona("region"), pa = zona("pais"), mu = zona("mundo");
     const chA = abre(rg), paA = abre(pa), deA = abre(dep), muA = abre(mu);
-    const chD = extra(rg, chA, "d"), chC = extra(rg, chA, "c");
-    const paD = extra(pa, paA, "d"), paC = extra(pa.concat(mu), paA, "c");
-    const deC = extra(dep, deA, "c"), deD = extra(dep, deA, "d");
-    const muC = extra(mu, muA, "c");
     const par = (lista)=> tomar(lista, 2, n => qOk(n) && dentro(n, 96));
     const chPar = par(rg), chFil = tomar(rg, 3);
     const paPar = par(pa), paB = tomar(pa, 4, n => dentro(n, 48));
@@ -8110,7 +8143,7 @@
     const tpTrio = tomar(todas, 3, n => qOk(n) && dentro(n, 48));
     const tpBreves = tomar(todas, 4, n => dentro(n, 48) && !edSensible(n));
     const aps = (APORTES || []).slice().sort((a,b)=> new Date(b.created_at||0) - new Date(a.created_at||0));
-    return { ahora, tapa, breves, tpTrio, tpBreves, qA, qPar, qFil, chA, chD, chC, chPar, chFil, paA, paD, paC, paPar, paB, deA, deC, deD, dePar, deFil, muA, muC, muPar, muB, contra, aps, usadas, loc };
+    return { ahora, tapa, breves, tpTrio, tpBreves, qA, qPar, qFil, chA, chPar, chFil, paA, paPar, paB, deA, dePar, deFil, muA, muPar, muB, contra, aps, usadas, loc };
   }
 
   // ---- De Fonte (vista previa): página 3 «La foto que habla» ----
@@ -8168,11 +8201,20 @@
     const foto = (n)=> (n && edConFoto(n)) ? '<a class="m-foto" data-ed-id="'+esc(n.id)+'" data-ed-foto="'+esc(n.id)+'" style="'+edBg(n)+'"></a>' : '';
     const titu = (n, cls)=> '<a data-ed-id="'+esc(n.id)+'"><h3 class="'+cls+'">'+esc(n.titulo)+'</h3></a>';
     const cuerpoSc = (n)=> edFit("m-baj", n.resumen_corto, 1, 14) + edFit("m-p2", edCorta(edParrafo(n), 460), 2, 8) + SL(n);
-    const dato = (n)=>{ if(!n) return ""; const d = edDato(n); return d ? '<a class="m-box m-dato" data-ed-id="'+esc(n.id)+'"><div class="m-box-k">El dato</div><div class="num">'+esc(String(d.numero))+'</div><div class="m-dato-l">'+esc(edCorta(d.etiqueta, 70))+'</div></a>' : ""; };
-    const frase = (n, max)=>{ if(!n) return ""; const c = edCita(n); return c ? '<a class="m-box m-frase" data-ed-id="'+esc(n.id)+'"><div class="m-box-k">La frase</div><blockquote>“'+esc(edCorta(c.texto, max||95))+'”</blockquote>'+(c.quien ? '<div class="q">— '+esc(c.quien)+'</div>' : '')+'</a>' : ""; };
-    const duo = (a, b)=>{ const x = [a, b].filter(Boolean); return x.length ? '<div class="m-duo'+(x.length === 1 ? ' one' : '')+'">'+x.join("")+'</div>' : ""; };
-    const breve = (n)=> '<a class="m-breve" data-ed-id="'+esc(n.id)+'"><b>'+esc(n.titulo)+'.</b> '+esc(edCorta(n.resumen_corto, 70))+' <span>'+esc(edFuente(n))+' · '+esc(edCuando(msNota(n)))+'</span></a>';
-    const brs = (k, l)=> l.length ? '<div class="m-brs"><div class="m-brs-k">'+k+'</div>'+l.map(breve).join("")+'</div>' : "";
+    const fiSrc = (n, txt)=> '<div class="fi-src">'+(edConFoto(n) ? '<span class="th" data-ed-foto="'+esc(n.id)+'" style="'+edBg(n)+'"></span>' : '')+'<div><small>'+txt+'</small><b>'+esc(n.titulo)+'</b></div><i>›</i></div>';
+    const fiMeta = (n)=> esc([CAT_NOMBRE[n.categoria] || "", edLugar(n)].filter(Boolean).join(" · "));
+    const fiDato = (n, col)=>{ const d = edDatoOk(n); return d ? '<a class="fi fi-dato" style="--w:'+col+'" data-ed-id="'+esc(n.id)+'"><div class="fi-top"><span>El dato</span><span>'+fiMeta(n)+'</span></div><div class="fi-body"><div class="fi-num">'+esc(String(d.numero))+'</div><div class="fi-lbl">'+esc(edCorta(d.etiqueta, 90))+'</div></div>'+fiSrc(n, "De la nota")+'</a>' : ""; };
+    const fiFrase = (n)=>{ const c = edCitaOk(n); if(!c) return ""; const i = c.quien.indexOf(", "); const nom = i < 0 ? c.quien : c.quien.slice(0, i), rol = i < 0 ? "" : c.quien.slice(i + 2);
+      return '<a class="fi fi-frase" data-ed-id="'+esc(n.id)+'"><div class="fi-top"><span>La frase</span><span>'+fiMeta(n)+'</span></div><blockquote class="fi-q"><span class="mk">“</span>'+esc(c.texto)+'”</blockquote>'+(nom ? '<div class="fi-who"><b>'+esc(nom)+'</b>'+(rol ? '<br>'+esc(rol) : '')+'</div>' : '')+fiSrc(n, "Dicha en la nota")+'</a>'; };
+    const fichas = (n, col)=> n ? fiDato(n, col) + fiFrase(n) : "";
+    // «En pocas líneas»: miniatura en cada nota; sin foto usable, una barrita del color de la sección
+    const plRow = (n)=> edConFotoPL(n)
+      ? '<a class="pl-row" data-ed-id="'+esc(n.id)+'"><span class="pl-th" data-ed-foto="'+esc(n.id)+'" style="'+edBg(n)+'"></span><span class="pl-tx"><b>'+esc(n.titulo)+'</b><p>'+esc(edCorta(n.resumen_corto, 90))+'</p><small>'+esc(edFuente(n))+' · '+esc(edCuando(msNota(n)))+'</small></span></a>'
+      : '<a class="pl-row sf" style="--c:'+(CAT_COLOR[n.categoria] || "#8B8271")+'" data-ed-id="'+esc(n.id)+'"><span class="pl-tx"><b>'+esc(n.titulo)+'</b><p>'+esc(edCorta(n.resumen_corto, 110))+'</p><small>'+esc(CAT_NOMBRE[n.categoria] || "")+' · '+esc(edFuente(n))+' · '+esc(edCuando(msNota(n)))+'</small></span></a>';
+    const brs = (k, l)=> l.length ? '<div class="m-brs"><div class="m-brs-k">'+k+'</div>'+l.map(plRow).join("")+'</div>' : "";
+    const cBreve = (b)=> edConFotoPL(b)
+      ? '<a class="c-breve pf" data-ed-id="'+esc(b.id)+'"><span class="pf-im" data-ed-foto="'+esc(b.id)+'" style="'+edBg(b)+'"></span><b>'+esc(b.titulo)+'</b><span>'+esc(edCorta(b.resumen_corto, 60))+'</span></a>'
+      : '<a class="c-breve sf" style="--c:'+(CAT_COLOR[b.categoria] || "#8B8271")+'" data-ed-id="'+esc(b.id)+'"><b>'+esc(b.titulo)+'</b><span>'+esc(edCorta(b.resumen_corto, 60))+'</span></a>';
     // "de a dos" con foto
     const pc = (n)=> '<a class="m-pc" data-ed-id="'+esc(n.id)+'"><span class="im" data-ed-foto="'+esc(n.id)+'" style="'+edBg(n)+'"></span>'+edK(n)+'<h4>'+esc(n.titulo)+'</h4>'+edBy(n)+'</a>';
     const pares = (k, l)=> l.length ? '<div class="m-brs"><div class="m-brs-k">'+k+'</div><div class="m-par'+(l.length === 1 ? ' uno' : '')+'">'+l.map(pc).join("")+'</div></div>' : "";
@@ -8195,15 +8237,18 @@
       climaS = (par ? par[0].toLowerCase() : "") + (cc && typeof cc.temperature_2m === "number" ? " · ahora " + Math.round(cc.temperature_2m) + "°" : "");
     }
     const SECS = [["Quitilipi","var(--ciudad)"],["Chaco","var(--region)"],["País","var(--pais)"],["Deportes","#2F6B4A"],["Mundo","var(--mundo)"],["Contratapa","var(--ink)"]];
+    // sumario en una línea, bajo la fecha: cada sección se toca y salta a su página
+    const sumario = '<nav class="ed-sm" aria-label="En esta edición">'+(DF ? [["Quitilipi","var(--ciudad)",1],["De Fonte","var(--terracota)",2]].concat(SECS.slice(1).map((s,i)=>[s[0],s[1],i+3])) : SECS.map((s,i)=>[s[0],s[1],i+1])).map(s=>'<a data-ed-pag="'+s[2]+'" style="--w:'+s[1]+'">'+s[0]+' <i>'+(s[2]+1)+'</i></a>').join("")+'</nav>';
     const trio = E.tpTrio.length ? '<div class="m-brs"><div class="m-brs-k">Más en portada</div><div class="m-trio">'+E.tpTrio.map(n=>'<a data-ed-id="'+esc(n.id)+'"><span class="im" data-ed-foto="'+esc(n.id)+'" style="'+edBg(n)+'"></span>'+edK(n)+'<h4>'+esc(n.titulo)+'</h4></a>').join("")+'</div></div>' : "";
     pages.push({ sec:"Tapa", h:'<section class="ed-pg tapa sc"><div class="tp1">'
       + '<div class="c-mast"><button type="button" class="c-ear" data-ed-farm="1"><b>💊 Farmacia</b><span>'+esc(farmV)+'</span></button><div class="c-title"><div class="c-fonte">FONTE</div><div class="c-ed">Edición del día</div></div><button type="button" class="c-ear r" data-ed-clima="1"><b>'+esc(climaB)+'</b><span>'+esc(climaS)+'</span></button></div>'
       + '<div class="c-fecha"><span>Quitilipi, '+esc(fecha)+' de '+p0.y+'</span><span>Pág. 1 de '+T+'</span></div>'
+      + sumario
       + '<div class="c-volanta"><span class="a-pill">Tapa</span>'+edK(x)+'</div>' + titu(x, "m-tit")
       + '<div class="m-cols"><div class="m-col1">'+foto(x)+(edConFoto(x) ? '<div class="c-epi">'+esc(edFuente(x))+' · '+esc(edCuando(msNota(x)))+'</div>' : edBy(x))
       + edFit("m-baj", x.resumen_corto, 1, 14) + edFit("m-p1 cap", edParrafo(x), 2, 8) + '</div>'
-      + '<aside class="m-col2"><div class="c-col2-k">En pocas líneas</div>' + (E.breves.length ? E.breves.map(b=>'<a class="c-breve" data-ed-id="'+esc(b.id)+'"><b>'+esc(b.titulo)+'</b><span>'+esc(edCorta(b.resumen_corto, 60))+'</span></a>').join("") : '<div class="c-breve"><span>Sin más notas de hoy.</span></div>') + '</aside></div>'
-      + '<div class="m-sum"><span class="k">Adentro</span>'+(DF ? [["Quitilipi","var(--ciudad)",1],["De Fonte","var(--terracota)",2]].concat(SECS.slice(1).map((s,i)=>[s[0],s[1],i+3])) : SECS.map((s,i)=>[s[0],s[1],i+1])).map(s=>'<a data-ed-pag="'+s[2]+'" style="--w:'+s[1]+'"><b>'+s[0]+'</b><i>'+(s[2]+1)+'</i></a>').join("")+'</div>' + SL(x) + '</div>'
+      + '<aside class="m-col2"><div class="c-col2-k">En pocas líneas</div>' + (E.breves.length ? E.breves.map(cBreve).join("") : '<div class="c-breve"><span>Sin más notas de hoy.</span></div>') + '</aside></div>'
+      + SL(x) + '</div>'
       + '<div class="tp2">' + trio + brs("Más en pocas líneas", E.tpBreves) + '</div>' + mas + '</section>' });
     // ---- 2 Quitilipi + cartas ----
     let h = '<section class="ed-pg sc">' + hd("Quitilipi", "var(--ciudad)", 2, "local");
@@ -8234,10 +8279,10 @@
       else s += foto(a) + edK(a) + titu(a, "m-h3") + edBy(a) + cuerpoSc(a) + extraH;
       return s + mas + '</section>';
     };
-    pages.push({ sec:"Chaco", h:secc("Chaco", "var(--region)", 3, "region", E.chA, duo(dato(E.chD), frase(E.chC)) + pares("Más de Chaco", E.chPar) + filas("También en Chaco", E.chFil)) });
-    pages.push({ sec:"País", h:secc("País", "var(--pais)", 4, "pais", E.paA, duo(dato(E.paD), frase(E.paC)) + pares("Más de Argentina", E.paPar) + brs("En pocas líneas", E.paB)) });
-    pages.push({ sec:"Deportes", h:secc("Deportes", "#2F6B4A", 5, "pais", E.deA, duo(frase(E.deC), dato(E.deD)) + pares("Más deportes", E.dePar) + filas("También en deportes", E.deFil)) });
-    pages.push({ sec:"Mundo", h:secc("Mundo", "var(--mundo)", 6, "mundo", E.muA, duo(frase(E.muC, 110)) + pares("Más del mundo", E.muPar) + brs("En pocas líneas", E.muB)) });
+    pages.push({ sec:"Chaco", h:secc("Chaco", "var(--region)", 3, "region", E.chA, fichas(E.chA, "var(--region)") + pares("Más de Chaco", E.chPar) + filas("También en Chaco", E.chFil)) });
+    pages.push({ sec:"País", h:secc("País", "var(--pais)", 4, "pais", E.paA, fichas(E.paA, "var(--pais)") + pares("Más de Argentina", E.paPar) + brs("En pocas líneas", E.paB)) });
+    pages.push({ sec:"Deportes", h:secc("Deportes", "#2F6B4A", 5, "pais", E.deA, fichas(E.deA, "#2F6B4A") + pares("Más deportes", E.dePar) + filas("También en deportes", E.deFil)) });
+    pages.push({ sec:"Mundo", h:secc("Mundo", "var(--mundo)", 6, "mundo", E.muA, fichas(E.muA, "var(--mundo)") + pares("Más del mundo", E.muPar) + brs("En pocas líneas", E.muB)) });
     // ---- 7 Contratapa ----
     const c = E.contra;
     pages.push({ sec:"Contratapa", h:'<section class="ed-pg dark"><div class="m-ct-k"><span>Contratapa</span><i>pág. 7 de '+T+'</i></div>'
