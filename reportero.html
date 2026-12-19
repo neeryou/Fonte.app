@@ -632,7 +632,7 @@
       <div class="sec-lbl">Lo último que publicaste</div>
       <div id="hoyUltimo"></div>
 
-      <button class="est-entrar" id="btnEstadisticas" type="button">📊 Estadísticas <span>Lo más leído y resumen por institución →</span></button>
+      <button class="est-entrar" id="btnEstadisticas" type="button">📊 Estadísticas <span>Lo más leído →</span></button>
     </div>
 
     <div class="rep-view" id="viewEstadisticas">
@@ -654,15 +654,15 @@
     <div class="rep-view" id="viewArchivo">
       <h2 class="rep-h">Archivo</h2>
       <p class="rep-sub">Todo lo que publicaste. Tocá para ver cómo quedó o compartirlo.</p>
-      <input class="inp" id="archBuscar" placeholder="Buscar por título, comercio, institución…" style="margin-bottom:10px">
+      <input class="inp" id="archBuscar" placeholder="Buscar por título, comercio…" style="margin-bottom:10px">
       <div class="filtros" id="archFiltros">
         <button class="f on" data-f="todo">Todo</button>
         <button class="f" data-f="reportero">Notas reportero</button>
         <button class="f" data-f="mas">Más noticias</button>
         <button class="f" data-f="ilustrativa">Portada ilustrativa</button>
-        <button class="f" data-f="comunicado">Comunicados</button>
+        <!-- PANEL 19/12: filtro Comunicados oculto (no borrado) --><button class="f" data-f="comunicado" hidden style="display:none">Comunicados</button>
         <button class="f" data-f="oferta">Ofertas</button>
-        <button class="f" data-f="aporte">Avisos de vecinos</button>
+        <button class="f" data-f="aporte">Reportes</button>
         <button class="f" data-f="descartadas">Descartadas</button>
       </div>
       <div id="archLista" class="arch-lista"><p class="vacio-txt">Cargando notas…</p></div>
@@ -670,7 +670,7 @@
 
     <div class="rep-view" id="viewCargar">
     <h2 class="rep-h">Publicar</h2>
-    <p class="rep-sub">Lo que sale hoy en Fonte — sin mezclar con la carga institucional.</p>
+    <p class="rep-sub">Cargá una nota o una oferta para Fonte.</p>
 
     <div id="avisoCtx" class="aviso-ctx hide">
       <button type="button" class="aviso-ctx-back" id="avisoCtxBack">← Ciudad</button>
@@ -680,18 +680,7 @@
       <button class="tipo on" data-tipo="nota" data-sig="NO"><span class="e">📰</span><span class="t">Nota</span><span class="s">Una noticia de la ciudad o la zona</span></button>
       <button class="tipo" data-tipo="oferta" data-sig="OF"><span class="e">🏷️</span><span class="t">Oferta</span><span class="s">Promoción de un comercio</span></button>
     </div>
-    <div class="path-com" id="pathCom">
-      <div class="lbl">Camino institucional</div>
-      <div class="tt">¿Comunicado / aviso oficial?</div>
-      <div class="ss">No se elige acá. Se carga desde la institución para que salga con sello, foto y pack listo para redes.</div>
-      <button type="button" class="flow" id="pathComIr">
-        <span class="pill">Ciudad</span>
-        <span class="arr">→</span>
-        <span class="pill">Institución</span>
-        <span class="arr">→</span>
-        <span class="pill">Aviso</span>
-      </button>
-    </div>
+    <!-- PANEL 19/12: se sacó el recuadro #pathCom «¿Comunicado / aviso oficial?» (el JS que lo nombra ya tolera que no exista) -->
 
     <div id="panelNota">
 
@@ -876,11 +865,11 @@
     </div>
 
     <div class="rep-view" id="viewAportes">
-      <h2 class="rep-h">Avisos de vecinos pendientes</h2>
-      <p class="rep-sub">Categorías fijas, con foto y ubicación — revisalos antes de que aparezcan en Fonte.</p>
+      <h2 class="rep-h">Reportes pendientes</h2>
+      <p class="rep-sub">Lo que mandan los vecinos, con foto y ubicación. Revisalos antes de que aparezcan en Reportes.</p>
       <div id="aportesList"><p style="font-family:var(--sans);font-size:.78rem;color:var(--ink-faint)">Cargando…</p></div>
 
-      <h2 class="rep-h" style="font-size:1.05rem;margin-top:28px">Avisos de vecinos publicados</h2>
+      <h2 class="rep-h" style="font-size:1.05rem;margin-top:28px">Reportes publicados</h2>
       <p class="rep-sub">Lo que aprobaste y ya se ve en Fonte. Podés quitarlo cuando deje de ser relevante.</p>
       <div id="avisosPublicadosList"><p style="font-family:var(--sans);font-size:.78rem;color:var(--ink-faint)">Cargando…</p></div>
     </div>
@@ -1105,7 +1094,8 @@
   <button class="rnv" data-v="viewCargar">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
     <span>Publicar</span></button>
-  <button class="rnv" data-v="viewInstituciones">
+  <!-- PANEL 19/12: pestaña Ciudad oculta (no borrada): farmacias, bot_borradores, /aviso y /fecha siguen en uso -->
+  <button class="rnv" data-v="viewInstituciones" hidden style="display:none">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg>
     <span>Ciudad</span></button>
   <button class="rnv" data-v="viewArchivo">
@@ -2559,7 +2549,7 @@
       else { badge.classList.add("hide"); }
     }
     if(error || !data || !data.length){
-      cont.innerHTML = '<p style="font-family:var(--sans);font-size:.78rem;color:var(--ink-faint)">No hay avisos de vecinos pendientes de revisión.</p>';
+      cont.innerHTML = '<p style="font-family:var(--sans);font-size:.78rem;color:var(--ink-faint)">No hay reportes pendientes de revisión.</p>';
       return;
     }
     cont.innerHTML = data.map(a=>{
@@ -2611,7 +2601,7 @@
     (confRes.data||[]).forEach(c=>{ conteo[c.aporte_id] = (conteo[c.aporte_id]||0)+1; });
     const cont = document.getElementById("avisosPublicadosList");
     if(error || !data || !data.length){
-      cont.innerHTML = '<p style="font-family:var(--sans);font-size:.78rem;color:var(--ink-faint)">Todavía no publicaste ningún aviso de vecinos.</p>';
+      cont.innerHTML = '<p style="font-family:var(--sans);font-size:.78rem;color:var(--ink-faint)">Todavía no publicaste ningún reporte.</p>';
       return;
     }
     cont.innerHTML = data.map(a=>{
@@ -4465,7 +4455,7 @@
     const nPend = (pend.data||[]).length;
     if(nPend){
       const viejo = pend.data[0].created_at ? tiempoRel(pend.data[0].created_at) : "";
-      tareas.push({ urg:true, ic:"AP", t: nPend + (nPend===1?" aviso de vecinos esperando revisión":" avisos de vecinos esperando revisión"),
+      tareas.push({ urg:true, ic:"AP", t: nPend + (nPend===1?" reporte esperando revisión":" reportes esperando revisión"),
                     s: viejo ? "El más viejo, "+viejo : "", go:"Revisar ›", v:"viewAportes" });
     }
     const nVenc = (venc.data||[]).length;
