@@ -1778,6 +1778,56 @@
   .c-breve{ display:block; padding:4px 0; border-bottom:1px dotted var(--line-strong); }
   .c-breve b{ display:block; font-family:var(--serif); font-size:.66rem; line-height:1.18; color:var(--ink); }
   .c-breve span{ font-family:var(--serif); font-size:.58rem; line-height:1.3; color:var(--ink-soft); margin-top:2px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+
+  /* 19/12: tapa con secciones en botones que se deslizan (Opción 1) */
+  .ed-sm.o1{ display:block; border-bottom:0; min-height:0; padding:2px 0 6px; overflow:visible; }
+  .ed-sm.o1 .o1-k{ display:flex; justify-content:space-between; align-items:baseline; font:800 10.5px/1 var(--sans); letter-spacing:.12em; text-transform:uppercase; color:var(--ink-soft); margin:6px 0 7px; }
+  .ed-sm.o1 .o1-k span:last-child{ letter-spacing:0; text-transform:none; font-weight:700; color:var(--terracota); }
+  .ed-sm.o1 .o1-row{ display:flex; gap:6px; overflow-x:auto; overflow-y:hidden; scrollbar-width:none; -webkit-overflow-scrolling:touch; scroll-behavior:smooth; padding:1px 0 3px; }
+  .ed-sm.o1 .o1-row::-webkit-scrollbar{ display:none; }
+  .ed-sm.o1 a{ flex:0 0 auto; min-width:0; min-height:38px; padding:0 12px; border:1.5px solid var(--line-strong); border-radius:999px; background:var(--surface, #fff); font:700 13px/1 var(--sans); gap:5px; cursor:pointer; }
+  .ed-sm.o1 a + a::before{ display:none; }
+  .ed-sm.o1 a i{ font-size:11px; }
+  .ed-sm.o1 a.on{ background:var(--ink); color:var(--paper) !important; border-color:var(--ink); }
+  .ed-sm.o1 a.on i{ color:var(--paper); }
+  /* 19/12: cierre al final de la página Deportes */
+  .ed-pg[data-sec="Deportes"] > .ed-mas{ display:none; }
+  .ed-fin{ margin:16px 2px 8px; padding:14px; border:1.5px solid #2F6B4A; border-radius:12px; background:color-mix(in srgb, #2F6B4A 7%, var(--paper)); text-align:center; }
+  .ed-fin .t{ font:700 16px/1.2 var(--serif); color:var(--ink); margin-bottom:9px; }
+  .ed-fin .b{ display:flex; gap:8px; justify-content:center; }
+  .ed-fin button{ display:inline-flex; align-items:center; min-height:40px; padding:0 14px; border-radius:999px; font:700 13.5px/1 var(--sans); white-space:nowrap; cursor:pointer; }
+  .ed-fin .p{ background:#2F6B4A; color:#fff; border:1.5px solid #2F6B4A; }
+  .ed-fin .s{ border:1.5px solid var(--ink); color:var(--ink); background:none; }
+  .dk-pg .ed-fin{ max-width:520px; margin:18px auto 0; }
+  /* 19/12: «Todas» por sección */
+  .ts-bar{ padding:10px 0 2px; }
+  .ts-back{ display:inline-flex; align-items:center; gap:6px; margin:0 16px 8px; min-height:36px; padding:0 14px; border:0; border-radius:999px; background:var(--ink); color:var(--paper); font:700 13px/1 var(--sans); cursor:pointer; }
+  .ts-back[hidden]{ display:none; }
+  .ts-chips{ display:flex; flex-wrap:nowrap; gap:6px; overflow-x:auto; overflow-y:hidden; scrollbar-width:none; -webkit-overflow-scrolling:touch; padding:2px 16px 8px; scroll-padding:0 16px; }
+  .ts-chips::-webkit-scrollbar{ display:none; }
+  .ts-chips button{ flex:0 0 auto; display:inline-flex; align-items:center; min-height:38px; padding:0 13px; border:1.5px solid var(--line-strong); border-radius:999px; font:700 13.5px/1 var(--sans); color:var(--ink); background:var(--surface, #fff); white-space:nowrap; cursor:pointer; }
+  .ts-chips button.on{ background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  .ts-chips button.on.dep{ background:#2F6B4A; border-color:#2F6B4A; color:#fff; }
+  #panelMas.ts-sec > :not(.ts-bar):not(.ts-lista){ display:none !important; }
+  .ts-lista[hidden]{ display:none; }
+  .ts-head{ padding:10px 16px 2px; }
+  .ts-head .k{ font:800 11px/1 var(--sans); letter-spacing:.14em; text-transform:uppercase; color:var(--w, var(--ink)); }
+  .ts-head h2{ margin:5px 0 2px; font:700 26px/1.1 var(--serif); color:var(--ink); }
+  .ts-head p{ margin:0; font:500 13px/1.3 var(--sans); color:var(--ink-soft); }
+  .ts-row{ display:flex; gap:12px; padding:11px 16px; border-bottom:1px solid var(--line); align-items:flex-start; cursor:pointer; color:var(--ink); }
+  .ts-row .th{ flex:0 0 84px; height:84px; border-radius:8px; background-size:cover; background-position:center; background-color:var(--line); }
+  .ts-row.sf{ border-left:4px solid var(--w, #2F6B4A); padding-left:12px; }
+  .ts-row .tx{ flex:1; min-width:0; }
+  .ts-row small{ display:block; font:800 10.5px/1 var(--sans); letter-spacing:.08em; color:var(--w, #2F6B4A); text-transform:uppercase; margin-bottom:4px; }
+  .ts-row b{ display:block; font:700 16.5px/1.22 var(--serif); color:var(--ink); }
+  .ts-row em{ display:block; margin-top:5px; font:500 12px/1 var(--sans); font-style:normal; color:var(--ink-faint); }
+  .ts-vacio{ padding:22px 16px; font:500 14px/1.4 var(--sans); color:var(--ink-soft); }
+  @media (min-width:1024px){
+    .ts-bar{ max-width:1180px; margin:0 auto; }
+    .ts-lista{ max-width:1180px; margin:0 auto; }
+    .ts-chips{ padding-left:18px; padding-right:18px; }
+    .ts-lista.ts-grid .ts-rows{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); column-gap:24px; }
+  }
   /* sumario en una línea (tapa) */
   .ed-sm{ display:flex; justify-content:space-between; align-items:stretch; border-bottom:1px solid var(--line-strong); min-height:44px; overflow-x:auto; scrollbar-width:none; }
   .ed-sm::-webkit-scrollbar{ display:none; }
@@ -8394,7 +8444,8 @@
     }
     const SECS = [["Quitilipi","var(--ciudad)"],["Chaco","var(--region)"],["País","var(--pais)"],["Deportes","#2F6B4A"],["Mundo","var(--mundo)"],["Contratapa","var(--ink)"]];
     // sumario en una línea, bajo la fecha: cada sección se toca y salta a su página
-    const sumario = '<nav class="ed-sm" aria-label="En esta edición">'+(DF ? [["Quitilipi","var(--ciudad)",1],["De Fonte","var(--terracota)",2]].concat(SECS.slice(1).map((s,i)=>[s[0],s[1],i+3])) : SECS.map((s,i)=>[s[0],s[1],i+1])).map(s=>'<a data-ed-pag="'+s[2]+'" style="--w:'+s[1]+'">'+s[0]+' <i>'+(s[2]+1)+'</i></a>').join("")+'</nav>';
+    const sumSecs = DF ? [["Quitilipi","var(--ciudad)",1],["De Fonte","var(--terracota)",2]].concat(SECS.slice(1).map((s,i)=>[s[0],s[1],i+3])) : SECS.map((s,i)=>[s[0],s[1],i+1]);
+    const sumario = '<nav class="ed-sm o1" aria-label="En esta edición"><div class="o1-k"><span>Secciones de hoy</span><span>deslizá ›</span></div><div class="o1-row"><a data-ed-pag="0" class="on" aria-current="page">Tapa</a>'+sumSecs.map(s=>'<a data-ed-pag="'+s[2]+'" style="--w:'+s[1]+'">'+s[0]+' <i>'+(s[2]+1)+'</i></a>').join("")+'</div></nav>';
     const trio = E.tpTrio.length ? '<div class="m-brs"><div class="m-brs-k">Más en portada</div><div class="m-trio">'+E.tpTrio.map(n=>'<a data-ed-id="'+esc(n.id)+'"><span class="im" data-ed-foto="'+esc(n.id)+'" style="'+edBg(n)+'"></span>'+edK(n)+'<h4>'+esc(n.titulo)+'</h4></a>').join("")+'</div></div>' : "";
     pages.push({ sec:"Tapa", h:'<section class="ed-pg tapa sc"><div class="tp1">'
       + '<div class="c-mast"><button type="button" class="c-ear" data-ed-farm="1"><b>💊 Farmacia</b><span>'+esc(farmV)+'</span></button><div class="c-title"><div class="c-fonte">FONTE</div><div class="c-ed">Edición del día</div></div><button type="button" class="c-ear r" data-ed-clima="1"><b>'+esc(climaB)+'</b><span>'+esc(climaS)+'</span></button></div>'
@@ -8437,7 +8488,9 @@
     };
     pages.push({ sec:"Chaco", h:secc("Chaco", "var(--region)", 3, "region", E.chA, fichas(E.chA, "var(--region)") + pares("Más de Chaco", E.chPar) + filas("También en Chaco", E.chFil)) });
     pages.push({ sec:"País", h:secc("País", "var(--pais)", 4, "pais", E.paA, fichas(E.paA, "var(--pais)") + pares("Más de Argentina", E.paPar) + brs("En pocas líneas", E.paB)) });
-    pages.push({ sec:"Deportes", h:secc("Deportes", "#2F6B4A", 5, "pais", E.deA, fichas(E.deA, "#2F6B4A") + pares("Más deportes", E.dePar) + filas("También en deportes", E.deFil)) });
+    const cierreDep = '<div class="ed-fin"><div class="t">¿Querés ver más deportes?</div><div class="b"><button type="button" class="p" data-ed-vermas="deportes">Ver todos los deportes ›</button><button type="button" class="s" data-ed-paso="1">Mundo ›</button></div></div>';
+    pages.push({ sec:"Deportes", h:secc("Deportes", "#2F6B4A", 5, "deportes", E.deA, fichas(E.deA, "#2F6B4A") + pares("Más deportes", E.dePar) + filas("También en deportes", E.deFil)) });
+    if(!DF){ const pd = pages[pages.length-1]; if(pd.sec === "Deportes") pd.h = pd.h.replace(/<\/section>$/, cierreDep + '</section>'); }
     pages.push({ sec:"Mundo", h:secc("Mundo", "var(--mundo)", 6, "mundo", E.muA, fichas(E.muA, "var(--mundo)") + pares("Más del mundo", E.muPar) + brs("En pocas líneas", E.muB)) });
     // ---- 7 Contratapa ----
     const c = E.contra;
@@ -8512,8 +8565,9 @@
       pages.push({ sec:"Quitilipi", h:seccD(1, "Quitilipi", "var(--ciudad)", "local", E.qA, E.qPar, "Más de Quitilipi", E.qFil, "También en Quitilipi", false, cartasD(), avisoQ) });
       pages.push({ sec:"Chaco", h:seccD(2, "Chaco", "var(--region)", "region", E.chA, E.chPar, "Más de Chaco", E.chFil, "También en Chaco", true) });
       pages.push({ sec:"País", h:seccD(3, "País", "var(--pais)", "pais", E.paA, E.paPar, "Más de Argentina", E.paB, "En pocas líneas", true) });
-      pages.push({ sec:"Deportes", h:seccD(4, "Deportes", "#2F6B4A", "pais", E.deA, E.dePar, "Más deportes", E.deFil, "También en deportes", true) });
+      pages.push({ sec:"Deportes", h:seccD(4, "Deportes", "#2F6B4A", "deportes", E.deA, E.dePar, "Más deportes", E.deFil, "También en deportes", true) });
       pages.push({ sec:"Mundo", h:seccD(5, "Mundo", "var(--mundo)", "mundo", E.muA, E.muPar, "Más del mundo", E.muB, "En pocas líneas", true) });
+      { const pd = pages.find(p=>p.sec === "Deportes"); if(pd) pd.h = pd.h.replace(/<\/section>$/, cierreDep + '</section>'); }
       // 7 Contratapa
       pages.push({ sec:"Contratapa", h:'<section class="ed-pg dk-pg dk-dark"><div class="dk-in">' + hdk("Contratapa", "#FF8E82", 7, "")
         + (c ? '<div class="dk-ct"><div>'+ph(c, "dk-hero")+'</div><div>'+edK(c)+ti(c, "dk-h")+edBy(c)+bj(c)+tx(c, 700, "one")+sl(c)+'</div></div>' : vacio("Hoy no hay una nota liviana para la contratapa."))
@@ -8652,16 +8706,10 @@
     if(!esMas) setTimeout(()=>{ edMedir(); edIr(ED_PG, false); }, 30);
   }
   function edVerMas(cual){
+    // 19/12: abre «Todas» ya filtrada en la sección de origen, con «‹ Volver a <sección>»
+    const mapa = { local:"quitilipi", region:"chaco", pais:"pais", deportes:"deportes", mundo:"mundo" };
     irAPestanaPrincipal("mas");
-    setTimeout(()=>{
-      let el = null;
-      if(cual === "local") el = document.getElementById("seccionLocal");
-      else el = document.getElementById("z-" + cual) || document.getElementById("seccionMas");
-      if(!el) return;
-      const tope = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--saltoTop"), 10) || 56;
-      const y = cual === "local" ? 0 : Math.max(0, window.scrollY + el.getBoundingClientRect().top - tope - 6);
-      window.scrollTo({ top:y, behavior:"instant" });
-    }, 80);
+    try{ tsAbrir(mapa[cual] || "todas", true); }catch(e){}
   }
   (function(){
     const box = document.getElementById("edicionHoy");
@@ -8722,6 +8770,120 @@
     if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=> edMedir());
     pedirEdicion();
     setInterval(()=>{ if(document.visibilityState === "visible" && pestanaActual() === "ciudad" && !document.body.classList.contains("pg-on")) pedirEdicion(); }, 60000);
+  })();
+
+
+  // ================= 19/12: «TODAS» POR SECCIÓN =================
+  // Botones de sección arriba de «Todas». Al llegar desde «Ver más ›» o desde el cierre de Deportes,
+  // se abre ya filtrada en esa sección y con «‹ Volver a <sección>».
+  var TS_SECS = [
+    ["todas", "Todas", "var(--ink)"],
+    ["quitilipi", "Quitilipi", "var(--ciudad)"],
+    ["chaco", "Chaco", "var(--region)"],
+    ["pais", "País", "var(--pais)"],
+    ["deportes", "Deportes", "#2F6B4A"],
+    ["mundo", "Mundo", "var(--mundo)"]
+  ];
+  var TS_FILTRO = "todas", TS_ORIGEN = null;
+  function tsNotas(){
+    const out = [], vistos = new Set(), ahora = ahoraServidor();
+    (NOTICIAS || []).concat(NOTICIAS_LOCALES || []).forEach(n=>{
+      if(!n || !n.titulo || !String(n.titulo).trim() || /\(prueba\)/i.test(n.titulo) || vistos.has(String(n.id))) return;
+      if(msNota(n) > ahora + 600000) return;
+      vistos.add(String(n.id)); out.push(n);
+    });
+    return out.sort((a,b)=> msNota(b) - msNota(a));
+  }
+  function tsDe(n, sec){
+    const local = ONDAS_LOCALES.has(n.onda);
+    if(sec === "deportes") return n.categoria === "deportes";
+    if(n.categoria === "deportes") return false;
+    if(sec === "quitilipi") return local;
+    if(local) return false;
+    if(sec === "chaco") return n.onda === "region";
+    if(sec === "pais") return n.onda === "pais";
+    if(sec === "mundo") return n.onda === "mundo";
+    return false;
+  }
+  function tsArmar(){
+    const panel = document.getElementById("panelMas");
+    if(!panel || document.getElementById("tsBar")) return;
+    const bar = document.createElement("div");
+    bar.className = "ts-bar"; bar.id = "tsBar";
+    bar.innerHTML = '<button type="button" class="ts-back" id="tsBack" hidden></button><nav class="ts-chips" id="tsChips" aria-label="Filtrar por sección">'
+      + TS_SECS.map(s=>'<button type="button" data-ts="'+s[0]+'" class="'+(s[0]==="todas"?"on":"")+(s[0]==="deportes"?" dep":"")+'" aria-pressed="'+(s[0]==="todas")+'">'+s[1]+'</button>').join("")
+      + '</nav>';
+    const lista = document.createElement("div");
+    lista.className = "ts-lista ts-grid"; lista.id = "tsLista"; lista.hidden = true;
+    panel.insertBefore(bar, panel.firstChild);
+    panel.insertBefore(lista, bar.nextSibling);
+    bar.addEventListener("click", (e)=>{
+      const b = e.target.closest("[data-ts]");
+      if(b){ tsMostrar(b.getAttribute("data-ts")); return; }
+      if(e.target.closest("#tsBack")) tsVolver();
+    });
+    lista.addEventListener("click", (e)=>{
+      const a = e.target.closest("[data-ts-id]");
+      if(a){ e.preventDefault(); abrir(a.getAttribute("data-ts-id")); }
+    });
+  }
+  function tsMostrar(sec){
+    tsArmar();
+    const panel = document.getElementById("panelMas");
+    TS_FILTRO = sec;
+    document.querySelectorAll("#tsChips [data-ts]").forEach(b=>{ const on = b.getAttribute("data-ts") === sec; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
+    const back = document.getElementById("tsBack");
+    if(TS_ORIGEN){ const o = TS_SECS.find(s=>s[0]===TS_ORIGEN); back.textContent = "‹ Volver a " + (o ? o[1] : "la edición"); back.hidden = false; }
+    else back.hidden = true;
+    const lista = document.getElementById("tsLista");
+    if(sec === "todas"){
+      panel.classList.remove("ts-sec"); lista.hidden = true; lista.innerHTML = "";
+    } else {
+      const info = TS_SECS.find(s=>s[0]===sec) || TS_SECS[0];
+      const notas = tsNotas().filter(n=> tsDe(n, sec));
+      const fila = (n)=>{
+        const conFoto = edConFoto(n);
+        const meta = [edFuente(n), edCuando(msNota(n))].filter(Boolean).join(" · ");
+        const lugar = sec === "deportes" ? (edLugar(n) || CAT_NOMBRE[n.categoria] || "") : (CAT_NOMBRE[n.categoria] || "");
+        return '<a class="ts-row'+(conFoto ? '' : ' sf')+'" data-ts-id="'+esc(n.id)+'">'+(conFoto ? '<span class="th" style="'+edBg(n)+'"></span>' : '')
+          + '<span class="tx">'+(lugar ? '<small>'+esc(lugar)+'</small>' : '')+'<b>'+esc(n.titulo)+'</b>'+(meta ? '<em>'+esc(meta)+'</em>' : '')+'</span></a>';
+      };
+      lista.style.setProperty("--w", info[2]);
+      lista.innerHTML = '<div class="ts-head"><div class="k">Todas · por sección</div><h2>'+esc(info[1])+'</h2><p>'+(notas.length === 1 ? '1 nota' : notas.length + ' notas')+', de la más nueva a la más vieja</p></div>'
+        + (notas.length ? '<div class="ts-rows">'+notas.map(fila).join("")+'</div>' : '<div class="ts-vacio">Por ahora no hay notas de esta sección.</div>');
+      lista.hidden = false;
+      panel.classList.add("ts-sec");
+      // si una foto no carga o es un logo chico, la fila pasa al estilo sin foto
+      lista.querySelectorAll(".ts-row .th").forEach(th=>{
+        const m = (th.getAttribute("style")||"").match(/url\('([^']+)'\)/); if(!m) return;
+        const im = new Image();
+        const mal = ()=>{ const row = th.closest(".ts-row"); if(row){ th.remove(); row.classList.add("sf"); } };
+        im.onerror = mal;
+        im.onload = ()=>{ if(im.naturalWidth && im.naturalWidth <= 320 && im.naturalHeight <= 180) mal(); };
+        im.src = m[1].replace(/&#39;/g,"'").replace(/&amp;/g,"&");
+      });
+    }
+    const chip = document.querySelector('#tsChips [data-ts="'+sec+'"]');
+    if(chip && chip.scrollIntoView) try{ chip.scrollIntoView({ inline:"nearest", block:"nearest" }); }catch(e){}
+    window.scrollTo({ top:0, behavior:"instant" });
+  }
+  function tsAbrir(sec, desdeEdicion){
+    if(desdeEdicion) TS_ORIGEN = (sec && sec !== "todas") ? sec : null;
+    tsMostrar(sec || "todas");
+  }
+  function tsVolver(){
+    const o = TS_ORIGEN; TS_ORIGEN = null;
+    tsMostrar("todas");
+    irAPestanaPrincipal("ciudad");
+    const pag = { quitilipi:1, chaco:2, pais:3, deportes:4, mundo:5 }[o];
+    if(pag != null) setTimeout(()=>{ try{ edIr(pag, false); }catch(e){} }, 40);
+  }
+  // al tocar la pestaña «Todas» directamente, se muestra sin botón de volver
+  (function(){
+    tsArmar();
+    ["edTabTodas","tabMas"].forEach(id=>{ const b = document.getElementById(id); if(b) b.addEventListener("click", ()=>{ TS_ORIGEN = null; tsMostrar("todas"); }); });
+    const bn = document.querySelector(".bottom-nav");
+    if(bn) bn.addEventListener("click", ()=>{ TS_ORIGEN = null; try{ tsMostrar("todas"); }catch(e){} }, true);
   })();
 
   function abrirEnVivo(){
