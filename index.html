@@ -1703,7 +1703,10 @@
   .rp-ok .btn-s{ display:flex; align-items:center; justify-content:center; width:100%; min-height:48px; border-radius:12px; background:transparent; color:var(--ink); font-family:var(--sans); font-weight:700; font-size:.92rem; border:1px solid var(--line-strong); margin-bottom:10px; cursor:pointer; }
   @media (max-height:860px){ .rp-ok{ padding-top:8px; } .rp-ok h1{ font-size:1.45rem; } .rp-ok .ok-ic{ width:56px; height:56px; font-size:28px; margin:4px auto 10px; } }
   @media (min-width:1024px){
-    #sheetForm.rp-pantalla{ top:104px!important; padding-bottom:40px; }
+    /* 20/12: body tiene zoom 1.2 en compu, así que 104px se veían como 125px y asomaba la franja negra de Reportes. 86.67px x 1.2 = 104px = alto de la barra superior en Inicio. */
+    #sheetForm.rp-pantalla{ top:86.67px!important; padding-bottom:40px; }
+    /* En Reportes y otras pantallas internas (body.pg-on) la segunda fila de la barra superior está oculta: la barra mide 56px. */
+    body.pg-on #sheetForm.rp-pantalla{ top:46.67px!important; }
     #sheetForm.rp-pantalla > .rp-top, #sheetForm.rp-pantalla > .rp-head, #sheetForm.rp-pantalla > .sheet2-body, #sheetForm.rp-pantalla > #rpGracias{ max-width:640px; margin-left:auto; margin-right:auto; }
     #sheetForm.rp-pantalla > #rpGracias{ display:block; }
   }

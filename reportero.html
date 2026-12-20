@@ -4529,7 +4529,7 @@
 
   // ---- Bandeja del bot (tabla bot_borradores): Publicar copia a la tabla real
   //      con la función confirmar_bot_borrador (todo junto o nada); Descartar lo archiva.
-  const NOMBRE_TIPO_BOT = { comunicado:"Aviso oficial", fecha:"Fecha", servicio:"Servicio", nota:"Nota", aporte:"Aviso de vecino" };
+  const NOMBRE_TIPO_BOT = { comunicado:"Aviso oficial", fecha:"Fecha", servicio:"Servicio", nota:"Nota", aporte:"Reporte de vecino" };
   function origenBot(b){
     const p = (b && b.payload) || {};
     if(typeof b.origen === "string" && b.origen.indexOf("wa:") === 0){
@@ -4833,7 +4833,7 @@
     return { region:"Región", pais:"Argentina", mundo:"Mundo" }[onda] || "";
   }
   function itemArchivo(o, tipo, conSeccion, conPie){
-    const NOM = { nota:"Nota", oferta:"Oferta", comunicado:"Oficial", aporte:"Aviso" };
+    const NOM = { nota:"Nota", oferta:"Oferta", comunicado:"Oficial", aporte:"Reporte" };
     let titulo = "", meta = "", mini = "", fondo = "", pubPor = "", pieTag = "";
     if(tipo === "nota"){
       titulo = o.titulo || "";
@@ -4883,7 +4883,7 @@
         e.stopPropagation();
         const el = btn.closest(".arch-item");
         const id = el.getAttribute("data-id"), tipo = el.getAttribute("data-tipo");
-        const nombre = { nota:"esta nota", oferta:"esta oferta", comunicado:"este comunicado", aporte:"este aviso" }[tipo] || "esto";
+        const nombre = { nota:"esta nota", oferta:"esta oferta", comunicado:"este comunicado", aporte:"este reporte" }[tipo] || "esto";
         if(!confirm("¿Borrar "+nombre+"?")) return;
         btn.disabled = true;
         const { error } = await borrarDeArchivo(tipo, id);
@@ -5122,7 +5122,7 @@
     // Aclaramos arriba de todo qué es, para que nadie lo confunda con una noticia.
     if(n.__tipo === "o") partes.push("🏷️ ESPACIO DE UN COMERCIO", "");
     else if(n.__tipo === "c") partes.push("📢 COMUNICADO OFICIAL", "Fonte solo corrige errores de ortografía.", "");
-    else if(n.__tipo === "a") partes.push("📍 AVISO DE UN VECINO", "");
+    else if(n.__tipo === "a") partes.push("📍 REPORTE DE UN VECINO", "");
     else if(n.__tipo === "f") partes.push("📅 FECHA · " + (n.fuente_etiqueta || "Institución"), "");
     partes.push(n.titulo || "");
     const resumen = n.resumen_corto || n.resumen_extendido || "";
@@ -5660,7 +5660,7 @@
       : "Redacción Fonte";
     const link = String(urlDe(n, tipo) || "").replace(/^https?:\/\//,"");
     const etiquetaPie = vecino ? "MIRÁ EL AVISO" : oferta ? "MIRÁ LA OFERTA" : "LEÉ LA NOTA COMPLETA";
-    const cinta = vecino ? { txt:"AVISO DE UN VECINO", color:AZUL } : oferta ? { txt:"ESPACIO DE UN COMERCIO", color:DORADO } : null;
+    const cinta = vecino ? { txt:"REPORTE DE UN VECINO", color:AZUL } : oferta ? { txt:"ESPACIO DE UN COMERCIO", color:DORADO } : null;
     let bajada = n.resumen_corto || "";
     if(oferta && n.dato_extra) bajada = n.dato_extra + (bajada ? ". " + bajada : "");
     if(urg && n.dato_extra) bajada = n.dato_extra + (bajada ? " · " + bajada : "");
