@@ -1699,16 +1699,9 @@
   .rp-ok .ok-card .k{ font-family:var(--sans); font-size:.6rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#8a6a1c; }
   .rp-ok .ok-card .t{ font-family:var(--serif); font-weight:700; font-size:1.02rem; margin-top:2px; color:var(--ink); }
   .rp-ok .ok-card .s{ font-family:var(--sans); font-size:.74rem; color:var(--ink-soft); margin-top:2px; }
-  .rp-ok .btn-p, .rp-fd .btn-p{ display:flex; align-items:center; justify-content:center; width:100%; min-height:50px; border-radius:12px; background:#14120D; color:#FBF8F1; font-family:var(--sans); font-weight:800; font-size:.95rem; border:0; margin-bottom:10px; cursor:pointer; }
-  .rp-ok .btn-s, .rp-fd .btn-s{ display:flex; align-items:center; justify-content:center; width:100%; min-height:48px; border-radius:12px; background:transparent; color:var(--ink); font-family:var(--sans); font-weight:700; font-size:.92rem; border:1px solid var(--line-strong); margin-bottom:10px; cursor:pointer; }
-  .rp-fd{ margin:18px 0 14px; border:1px solid var(--line); border-top:4px solid var(--terracota); border-radius:12px; background:var(--surface); padding:14px; text-align:left; }
-  .rp-fd .k{ font-family:var(--sans); font-size:.62rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--terracota); }
-  .rp-fd h2{ font-family:var(--serif); font-weight:900; font-size:1.3rem; margin:4px 0 10px; line-height:1.1; color:var(--ink); }
-  .rp-fd img{ width:100%; height:190px; object-fit:cover; border-radius:8px; display:block; margin-bottom:12px; }
-  .rp-fd p{ font-family:var(--sans); font-size:.84rem; line-height:1.4; margin:0 0 12px; color:var(--ink-soft); }
-  .rp-fd .dos{ display:flex; gap:10px; } .rp-fd .dos button{ flex:1; margin:0; }
-  @media (max-height:860px){ .rp-fd img{ height:120px; } .rp-ok{ padding-top:8px; } .rp-ok h1{ font-size:1.45rem; } .rp-fd{ margin-top:10px; } .rp-ok .ok-ic{ width:56px; height:56px; font-size:28px; margin:4px auto 10px; } }
-  .rp-fd-gracias{ font-family:var(--sans); font-size:.86rem; color:var(--ink-soft); margin:12px 0 14px; }
+  .rp-ok .btn-p{ display:flex; align-items:center; justify-content:center; width:100%; min-height:50px; border-radius:12px; background:#14120D; color:#FBF8F1; font-family:var(--sans); font-weight:800; font-size:.95rem; border:0; margin-bottom:10px; cursor:pointer; }
+  .rp-ok .btn-s{ display:flex; align-items:center; justify-content:center; width:100%; min-height:48px; border-radius:12px; background:transparent; color:var(--ink); font-family:var(--sans); font-weight:700; font-size:.92rem; border:1px solid var(--line-strong); margin-bottom:10px; cursor:pointer; }
+  @media (max-height:860px){ .rp-ok{ padding-top:8px; } .rp-ok h1{ font-size:1.45rem; } .rp-ok .ok-ic{ width:56px; height:56px; font-size:28px; margin:4px auto 10px; } }
   @media (min-width:1024px){
     #sheetForm.rp-pantalla{ top:104px!important; padding-bottom:40px; }
     #sheetForm.rp-pantalla > .rp-top, #sheetForm.rp-pantalla > .rp-head, #sheetForm.rp-pantalla > .sheet2-body, #sheetForm.rp-pantalla > #rpGracias{ max-width:640px; margin-left:auto; margin-right:auto; }
@@ -6425,8 +6418,8 @@
   });
   tipoPorDefecto();
 
-  // ===== REPORTES 16/12: pantalla de gracias (y propuesta opcional de foto del día) =====
-  // La propuesta de foto del día NO se guarda: todavía no hay un campo en la base (ver migración propuesta).
+  // ===== REPORTES 16/12: pantalla de gracias =====
+  // 20/12: se sacó la pregunta opcional de «foto del día»; la foto del día la elige Fonte internamente.
   function rpLimpiarForm(){
     document.getElementById("fTitulo").value = "";
     document.getElementById("fDesc").value = "";
@@ -6457,28 +6450,12 @@
     const card = '<div class="ok-card">' + (d.foto ? '<img src="' + esc(d.foto) + '" alt="">' : '')
       + '<div><div class="k">Tu reporte · en revisión</div><div class="t">' + esc(titulo) + '</div><div class="s">Enviado por un vecino</div></div></div>';
     let h = '<div class="ok-ic">✓</div><h1>¡Gracias! Tu reporte va a revisión antes de publicarse.</h1>';
-    if(d.foto){
-      h += '<div class="rp-fd" id="rpFotoDia"><div class="k">De Fonte · opcional</div><h2>¿Querés proponer esta foto como foto del día?</h2>'
-        + '<img src="' + esc(d.foto) + '" alt="">'
-        + '<p>Si Fonte la elige, puede salir en «De Fonte» con el crédito “un vecino”. Podés decir que no: tu reporte igual queda en revisión.</p>'
-        + '<div class="dos"><button type="button" class="btn-s" id="rpFdNo">No, gracias</button><button type="button" class="btn-p" id="rpFdSi">Sí, proponerla</button></div></div>';
-    } else {
-      h += '<p>¿Viste algo en tu barrio? Mandá tu foto y Fonte cuenta la historia.</p>' + card;
-    }
+    h += '<p>¿Viste algo en tu barrio? Mandá tu foto y Fonte cuenta la historia.</p>' + card;
     h += '<button type="button" class="btn-p" id="rpVolver">Volver a Reportes</button><button type="button" class="btn-s" id="rpOtro">Mandar otro reporte</button>';
     g.innerHTML = h;
     document.getElementById("rpHead").hidden = true;
     document.querySelector("#sheetForm > .sheet2-body").hidden = true;
     g.hidden = false;
-    const responder = (si)=>{
-      const fd = document.getElementById("rpFotoDia");
-      if(!fd) return;
-      // sin campo en la base: la respuesta no se envía a ningún lado
-      fd.outerHTML = '<p class="rp-fd-gracias">' + (si ? 'Gracias por proponer tu foto.' : '') + '</p>';
-    };
-    const no = document.getElementById("rpFdNo"), si = document.getElementById("rpFdSi");
-    if(no) no.addEventListener("click", ()=>responder(false));
-    if(si) si.addEventListener("click", ()=>responder(true));
     document.getElementById("rpVolver").addEventListener("click", ()=>{ cerrarForm(); abrirVecinos(); });
     document.getElementById("rpOtro").addEventListener("click", ()=>{ rpVistaForm(); window.scrollTo(0,0); });
     window.scrollTo(0,0);
