@@ -4853,6 +4853,15 @@
   document.getElementById("refreshBtn").addEventListener("click", ()=>{ cargar(false); cargarOfertas(); cargarComunicados().then(cargarInstituciones); });
 
   // ================= APORTES DEL PUEBLO =================
+  // Vencimiento: un reporte de vecino se muestra en la parte pública de Fonte como máximo
+  // 7 días desde que se creó (created_at; la base no guarda otra fecha de publicación).
+  // Después desaparece solo de la web; en la base y en el historial del panel sigue intacto.
+  const DIAS_VENCE_APORTE = 7;
+  function aporteVigente(a){
+    const t = a && a.created_at ? new Date(a.created_at).getTime() : NaN;
+    if(isNaN(t)) return true;   // sin fecha legible no se descarta
+    return (Date.now() - t) <= DIAS_VENCE_APORTE * 86400000;
+  }
   async function cargarAportes(){
     try{
       // Vista pública (sin datos del vecino, con el conteo de confirmaciones).
@@ -4863,7 +4872,8 @@
       if(!res.ok){
         res = await fetch(SUPABASE_URL + "/rest/v1/aportes?select=" + COLS_APORTE_PUBLICO + filtro, { headers: h });
       }
-      APORTES = res.ok ? await res.json() : [];
+      const filas = res.ok ? await res.json() : [];
+      APORTES = (Array.isArray(filas) ? filas : []).filter(aporteVigente);
       await cargarConfirmaciones();
     }catch(e){ APORTES = []; }
     // La lista completa vive en Vecinos (abrirVecinos). Acá solo el contador de la barra
@@ -7581,6 +7591,7 @@
       if(esta(APORTES, aid)){ abrirAporte(aid); return "ok"; }
       if(!final) return null;
       const a = await traerFilaPorId("aportes_publicos", aid); // la vista solo trae los publicados
+      if(a && !aporteVigente(a)) return "no";                  // vencido (más de 7 días): ya no se muestra
       if(a){ abrirAporte(aid, a); return "ok"; }
       return "no";
     }
