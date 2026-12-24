@@ -283,8 +283,8 @@
   .arch-item .mini{ border-radius:2px; }
   .arch-item .m{ font-family:var(--mono); font-size:.57rem; }
 
-  /* selector de tipo: Nota | Oferta (2 columnas, como maqueta) */
-  .tipos{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px; }
+  /* selector de tipo: Nota | Oferta | Foto del día (3 columnas desde 24/12) */
+  .tipos{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:12px; }
   .tipo{ display:flex; flex-direction:column; gap:4px;
     background:var(--paper); border:1.5px solid var(--line-strong); border-radius:14px;
     padding:16px 12px; text-align:left; }
@@ -589,6 +589,44 @@
   .rep-user .mb-btn, .rep-user .logout-btn{ flex-shrink:0; }
   .arch-item .m .pub-por.bot{ color:#7A5B00; }
 
+
+  /* ===== FOTO DEL DÍA (24/12) ===== */
+  #tiposPub .tipo{ padding:14px 9px; }
+  #tiposPub .tipo .t{ font-size:.86rem; }
+  .fd-foto{ position:relative; border-radius:10px; overflow:hidden; background:var(--paper-2, #F4EFE4); border:1px dashed var(--line-strong); min-height:120px; display:flex; align-items:center; justify-content:center; }
+  .fd-foto img{ display:block; width:100%; max-height:320px; object-fit:cover; }
+  .fd-foto img.hide{ display:none; }
+  .fd-vacia{ font-family:var(--sans); font-size:.74rem; color:var(--ink-faint); text-align:center; padding:22px 16px; line-height:1.4; }
+  .fd-mini{ display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
+  .fd-mini .srcchip{ flex:1; text-align:center; }
+  .fd-estado{ font-family:var(--sans); font-size:.68rem; color:var(--ink-faint); margin-top:6px; line-height:1.35; }
+  .fd-fila{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .fd-acc{ display:grid; grid-template-columns:1fr 1.3fr; gap:8px; margin-top:4px; }
+  .fd-acc button{ margin:0; }
+  .fd-nota{ font-family:var(--sans); font-size:.7rem; color:var(--ink-faint); line-height:1.45; margin:12px 2px 0; }
+  .fd-notas{ margin-top:10px; display:grid; gap:8px; max-height:420px; overflow:auto; }
+  .fd-nota-it{ display:grid; grid-template-columns:72px 1fr; gap:10px; align-items:center; border:1px solid var(--line); border-radius:10px; padding:6px; cursor:pointer; background:var(--paper); text-align:left; width:100%; }
+  .fd-nota-it img{ width:72px; height:56px; object-fit:cover; border-radius:6px; display:block; }
+  .fd-nota-it b{ font-family:var(--sans); font-size:.76rem; display:block; line-height:1.25; }
+  .fd-nota-it small{ font-family:var(--sans); font-size:.64rem; color:var(--ink-faint); }
+  .fd-fotos-nota{ display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; }
+  .fd-fotos-nota img{ width:84px; height:64px; object-fit:cover; border-radius:6px; cursor:pointer; border:2px solid transparent; }
+  .fd-est{ display:inline-block; font-family:var(--sans); font-size:.6rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; padding:3px 8px; border-radius:999px; }
+  .fd-est.b{ background:#FFF1C2; color:#6B4A00; }
+  .fd-est.p{ background:#DDF0E3; color:#1D5A37; }
+  .fd-est.d{ background:#EEE8DA; color:#6B6455; }
+  .fd-vista-top{ display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+  .fd-vista img{ display:block; width:100%; max-height:300px; object-fit:cover; border-radius:8px; }
+  .fd-vista h3{ font-family:var(--serif); font-size:1.3rem; margin:10px 0 4px; line-height:1.1; }
+  .fd-vista p{ font-family:var(--serif); font-size:.86rem; line-height:1.38; margin:0 0 6px; color:var(--ink-soft); }
+  .fd-item{ display:grid; grid-template-columns:84px 1fr; gap:10px; padding:10px 0; border-top:1px solid var(--line); }
+  .fd-item img{ width:84px; height:64px; object-fit:cover; border-radius:6px; display:block; }
+  .fd-item .t{ font-family:var(--sans); font-weight:700; font-size:.8rem; margin-top:4px; line-height:1.25; }
+  .fd-item .m{ font-family:var(--sans); font-size:.66rem; color:var(--ink-faint); margin-top:2px; }
+  .fd-item .fd-mini{ margin-top:6px; }
+  .fd-item .fd-mini .srcchip{ flex:0 0 auto; font-size:.66rem; padding:5px 9px; }
+  @media (max-width:480px){ .fd-acc{ grid-template-columns:1fr; } }
+  .fd-usar{ color:var(--region) !important; border-color:var(--region) !important; }
 </style>
 </head>
 <body>
@@ -670,7 +708,7 @@
 
     <div class="rep-view" id="viewCargar">
     <h2 class="rep-h">Publicar</h2>
-    <p class="rep-sub">Cargá una nota o una oferta para Fonte.</p>
+    <p class="rep-sub">Cargá una nota, una oferta o la foto del día.</p>
 
     <div id="avisoCtx" class="aviso-ctx hide">
       <button type="button" class="aviso-ctx-back" id="avisoCtxBack">← Ciudad</button>
@@ -679,6 +717,7 @@
     <div class="tipos" id="tiposPub">
       <button class="tipo on" data-tipo="nota" data-sig="NO"><span class="e">📰</span><span class="t">Nota</span><span class="s">Una noticia de la ciudad o la zona</span></button>
       <button class="tipo" data-tipo="oferta" data-sig="OF"><span class="e">🏷️</span><span class="t">Oferta</span><span class="s">Promoción de un comercio</span></button>
+      <button class="tipo" id="pathFotoDia" data-tipo="fotoDia" data-sig="FD"><span class="e">📷</span><span class="t">Foto del día</span><span class="s">La página «De Fonte»</span></button>
     </div>
     <!-- PANEL 19/12: se sacó el recuadro #pathCom «¿Comunicado / aviso oficial?» (el JS que lo nombra ya tolera que no exista) -->
 
@@ -861,6 +900,54 @@
 
     <div id="panelComunicado" class="hide"></div>
     <div id="panelOferta" class="hide"></div>
+    <!-- FOTO DEL DÍA (24/12): página «De Fonte · La foto que habla». IDs propios con prefijo fd; no toca el flujo de Nota. -->
+    <div id="panelFotoDia" class="hide">
+      <div id="fdForm">
+        <input type="hidden" id="fdId" value="">
+        <input type="hidden" id="fdFotoUrl" value="">
+        <input type="hidden" id="fdOrigenTipo" value="subida">
+        <input type="hidden" id="fdOrigenId" value="">
+        <div class="card">
+          <div class="field-label">Foto</div>
+          <div class="fd-foto" id="fdFotoBox"><img id="fdFoto" alt="" class="hide"><div class="fd-vacia" id="fdFotoVacia">Todavía no hay foto. Elegí una de una nota, subí una o usá la de un reporte de vecino.</div></div>
+          <div class="fd-mini">
+            <button type="button" class="srcchip" id="fdElegirNotaBtn">Elegir de una nota</button>
+            <button type="button" class="srcchip" id="fdSubirFotoBtn">Subir foto</button>
+          </div>
+          <input type="file" id="fdArchivo" accept="image/*" class="hide">
+          <div class="fd-estado" id="fdFotoEstado"></div>
+          <div id="fdNotas" class="fd-notas hide"></div>
+        </div>
+        <div class="card">
+          <div class="field-label">Título corto</div>
+          <input class="inp" id="fdTitulo" maxlength="90" placeholder="Ej: Feria navideña en la Plaza Evita">
+          <div class="field-label" style="margin-top:12px">Historia breve (2 o 3 líneas)</div>
+          <textarea id="fdHistoria" maxlength="400" style="min-height:84px" placeholder="Qué se ve y por qué vale la pena mirarla"></textarea>
+          <div class="fd-fila" style="margin-top:12px">
+            <div><div class="field-label">Lugar</div><input class="inp" id="fdLugar" placeholder="Ej: Plaza Evita, Quitilipi"></div>
+            <div><div class="field-label">Crédito</div><input class="inp" id="fdCredito" placeholder="Ej: vía Norberto Tito Villalba"></div>
+          </div>
+          <div class="field-label" style="margin-top:12px">Día en que sale</div>
+          <input class="inp" type="date" id="fdFecha">
+          <div class="fd-estado" id="fdOrigenTxt"></div>
+        </div>
+        <div class="fd-acc">
+          <button type="button" class="btn-sec" id="fdGuardarBtn">Guardar borrador</button>
+          <button type="button" class="btn-gen" id="fdPublicarBtn">Publicar como foto del día</button>
+        </div>
+        <div class="fd-mini"><button type="button" class="srcchip" id="fdLimpiarBtn">Empezar de nuevo</button></div>
+        <div class="err-msg hide" id="fdErr"></div>
+      </div>
+
+      <div class="card hide" id="fdVista" style="margin-top:14px"></div>
+
+      <div class="card" style="margin-top:14px">
+        <div class="field-label">Últimas fotos del día</div>
+        <div id="fdLista"><p class="fd-estado">Cargando…</p></div>
+      </div>
+      <p class="fd-nota">Si un día no hay foto publicada, «De Fonte» no aparece: nunca muestra una foto vieja ni un ejemplo. Solo fotos lindas, positivas o de barrio de Quitilipi; nunca policiales, detenidos, víctimas ni violencia.</p>
+    </div>
+
     <div id="panelInstitucion" class="hide"></div>
     </div>
 
@@ -2748,8 +2835,16 @@
             ? '<button class="btn-rechazar" data-reabrir="1">Reabrir</button>'
             : '<button class="btn-aprobar" data-resolver="1">✓ Marcar resuelto</button>')
         + '<button class="btn-rechazar del" style="color:#B23A2E;border-color:#B23A2E !important">Quitar</button>'
+        + (fdFotoDeAporte(a) ? '<button type="button" class="btn-rechazar fd-usar" data-fd-usar="1">📷 Usar como foto del día</button>' : '')
         + '</div></div></div>';
     }).join("");
+    cont.querySelectorAll("[data-fd-usar]").forEach(btn=>{
+      btn.addEventListener("click", ()=>{
+        const id = btn.closest(".aporte-review").getAttribute("data-id");
+        const a = data.find(x=>String(x.id)===String(id));
+        if(a) fdUsarAporte(a);
+      });
+    });
     async function cambiarEstado(btn, estado, msg){
       const id = btn.closest(".aporte-review").getAttribute("data-id");
       btn.disabled = true;
@@ -6397,6 +6492,8 @@
       const p = document.getElementById("panel" + x.charAt(0).toUpperCase() + x.slice(1));
       if(p) p.classList.toggle("hide", x !== t);
     });
+    const pFd = document.getElementById("panelFotoDia");
+    if(pFd){ const abrirFd = t === "fotoDia" && pFd.classList.contains("hide"); pFd.classList.toggle("hide", t !== "fotoDia"); if(abrirFd) fdAlAbrir(); }
     const pIn = document.getElementById("panelInstitucion");
     if(pIn) pIn.classList.add("hide");
     const tiposEl = document.getElementById("tiposPub");
@@ -6995,6 +7092,247 @@
       mostrarCiudadLista();
       cargarInstitucionesAdmin();
     });
+  })();
+
+  // ================= FOTO DEL DÍA (24/12) =================
+  // Página «De Fonte · La foto que habla». Todo pasa por este panel (tabla fotos_del_dia).
+  let FD_LISTA = [];
+  function fdHoy(){
+    try{ return new Intl.DateTimeFormat("en-CA", { timeZone:"America/Argentina/Cordoba", year:"numeric", month:"2-digit", day:"2-digit" }).format(new Date()); }
+    catch(e){ return new Date(Date.now() - 3*3600000).toISOString().slice(0, 10); }
+  }
+  function fdFechaCorta(f){ const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(f||"")); return m ? (m[3] + "/" + m[2]) : ""; }
+  function fdEl(id){ return document.getElementById(id); }
+  function fdFotoDeAporte(a){
+    try{ const f = (typeof fotosDelAporte === "function") ? fotosDelAporte(a) : []; const u = (f && f[0]) || a.foto_url || ""; return /^https?:\/\//.test(String(u)) ? String(u) : ""; }catch(e){ return ""; }
+  }
+  function fdFotosNota(n){
+    let arr = n.fotos; if(typeof arr === "string"){ try{ arr = JSON.parse(arr); }catch(e){ arr = null; } }
+    const l = [];
+    if(n.imagen_url) l.push(n.imagen_url);
+    if(Array.isArray(arr)) arr.forEach(f=>{ const u = (typeof f === "string") ? f : (f && (f.url || f.src)); if(u && !l.includes(u)) l.push(u); });
+    return l.filter(u => /^https?:\/\//.test(String(u)));
+  }
+  function fdPonerFoto(url, origenTipo, origenId){
+    fdEl("fdFotoUrl").value = url || "";
+    const img = fdEl("fdFoto");
+    if(url){ img.src = url; img.classList.remove("hide"); fdEl("fdFotoVacia").classList.add("hide"); }
+    else { img.removeAttribute("src"); img.classList.add("hide"); fdEl("fdFotoVacia").classList.remove("hide"); }
+    if(origenTipo) fdEl("fdOrigenTipo").value = origenTipo;
+    fdEl("fdOrigenId").value = origenId || "";
+    fdOrigenTexto();
+  }
+  function fdOrigenTexto(){
+    const t = fdEl("fdOrigenTipo").value, id = fdEl("fdId").value;
+    const o = t === "aporte" ? "Foto de un reporte de vecino" : (t === "noticia" ? "Foto de una nota de Fonte" : "Foto subida");
+    fdEl("fdOrigenTxt").textContent = o + (id ? " · editando una foto ya guardada" : "");
+  }
+  function fdLimpiar(mantenerFecha){
+    fdEl("fdId").value = "";
+    ["fdTitulo","fdHistoria","fdLugar","fdCredito"].forEach(id=> fdEl(id).value = "");
+    if(!mantenerFecha || !fdEl("fdFecha").value) fdEl("fdFecha").value = fdHoy();
+    fdEl("fdNotas").classList.add("hide");
+    fdEl("fdErr").classList.add("hide");
+    fdPonerFoto("", "subida", "");
+  }
+  function fdCargarEnForm(f){
+    fdEl("fdId").value = f.id;
+    fdEl("fdTitulo").value = f.titulo || "";
+    fdEl("fdHistoria").value = f.historia || "";
+    fdEl("fdLugar").value = f.lugar || "";
+    fdEl("fdCredito").value = f.credito || "";
+    fdEl("fdFecha").value = String(f.fecha || "").slice(0, 10) || fdHoy();
+    fdPonerFoto(f.foto_url || "", f.origen_tipo || "subida", f.origen_id || "");
+    fdEl("fdNotas").classList.add("hide");
+  }
+  function fdLeerForm(){
+    return {
+      foto_url: fdEl("fdFotoUrl").value.trim(),
+      titulo: fdEl("fdTitulo").value.trim(),
+      historia: fdEl("fdHistoria").value.trim(),
+      lugar: fdEl("fdLugar").value.trim() || null,
+      credito: fdEl("fdCredito").value.trim() || null,
+      fecha: fdEl("fdFecha").value || fdHoy(),
+      origen_tipo: fdEl("fdOrigenTipo").value || "subida",
+      origen_id: fdEl("fdOrigenId").value || null
+    };
+  }
+  function fdError(msg){ const e = fdEl("fdErr"); if(!msg){ e.classList.add("hide"); return; } e.textContent = msg; e.classList.remove("hide"); }
+  async function fdGuardar(publicar){
+    const d = fdLeerForm();
+    if(!d.foto_url) return fdError("Falta la foto.");
+    if(!d.titulo) return fdError("Falta el título corto.");
+    if(!d.historia) return fdError("Falta la historia breve.");
+    fdError("");
+    const id = fdEl("fdId").value;
+    const quien = (typeof modoBotOn === "function" && modoBotOn()) ? "bot" : "elias";
+    const bg = fdEl("fdGuardarBtn"), bp = fdEl("fdPublicarBtn");
+    bg.disabled = bp.disabled = true;
+    try{
+      if(publicar){
+        let q = sb.from("fotos_del_dia").update({ estado:"borrador", publicado_at:null }).eq("fecha", d.fecha).eq("estado", "publicada");
+        if(id) q = q.neq("id", id);
+        const { error: e0 } = await q;
+        if(e0) throw e0;
+      }
+      const fila = Object.assign({}, d, publicar ? { estado:"publicada", publicado_at:new Date().toISOString() } : { estado:"borrador", publicado_at:null });
+      let res;
+      if(id) res = await sb.from("fotos_del_dia").update(fila).eq("id", id).select().single();
+      else res = await sb.from("fotos_del_dia").insert(Object.assign({}, fila, { cargado_por: quien })).select().single();
+      if(res.error) throw res.error;
+      toast(publicar ? "Publicada como foto del día ✓" : "Borrador guardado ✓");
+      fdLimpiar(true);
+      await fdCargarLista(res.data && res.data.id);
+    }catch(err){
+      fdError("No se pudo guardar: " + ((err && err.message) || err));
+    }
+    bg.disabled = bp.disabled = false;
+  }
+  async function fdCambiarEstado(id, estado){
+    const f = FD_LISTA.find(x=>String(x.id)===String(id)); if(!f) return;
+    try{
+      if(estado === "publicada"){
+        const { error: e0 } = await sb.from("fotos_del_dia").update({ estado:"borrador", publicado_at:null }).eq("fecha", f.fecha).eq("estado", "publicada").neq("id", id);
+        if(e0) throw e0;
+      }
+      const { error } = await sb.from("fotos_del_dia").update({ estado, publicado_at: estado === "publicada" ? new Date().toISOString() : null }).eq("id", id);
+      if(error) throw error;
+      toast(estado === "publicada" ? "Publicada como foto del día ✓" : (estado === "descartada" ? "Foto descartada" : "Pasó a borrador"));
+      await fdCargarLista(id);
+    }catch(err){ toast("No se pudo actualizar: " + ((err && err.message) || err)); }
+  }
+  function fdNombreEstado(e){ return e === "publicada" ? "Publicada" : (e === "descartada" ? "Descartada" : "Borrador"); }
+  function fdClaseEstado(e){ return e === "publicada" ? "p" : (e === "descartada" ? "d" : "b"); }
+  function fdPintarVista(f){
+    const v = fdEl("fdVista");
+    if(!f){ v.classList.add("hide"); v.innerHTML = ""; return; }
+    const hoy = fdHoy();
+    const nota = f.estado === "publicada"
+      ? (f.fecha === hoy ? "se ve hoy en De Fonte" : (f.fecha < hoy ? "salió ese día" : "sale ese día"))
+      : (f.estado === "descartada" ? "descartada" : "todavía no se ve en Fonte");
+    v.classList.remove("hide");
+    v.innerHTML = '<div class="fd-vista"><div class="fd-vista-top"><span class="fd-est '+fdClaseEstado(f.estado)+'">'+fdNombreEstado(f.estado)+(f.estado === "borrador" && f.cargado_por === "bot" ? " · cargado por el bot" : "")+'</span><span class="fd-estado" style="margin:0">'+escA(fdFechaCorta(f.fecha))+'</span></div>'
+      + '<img src="'+escA(f.foto_url)+'" alt="">'
+      + '<h3>'+escA(f.titulo)+'</h3>'
+      + '<p>'+escA(f.historia)+'</p>'
+      + '<div class="fd-estado">'+[f.lugar ? "📍 "+escA(f.lugar) : "", f.credito ? "📷 "+escA(f.credito) : ""].filter(Boolean).join(" · ")+' · '+nota+'</div>'
+      + '<div class="fd-acc" style="margin-top:10px">'
+      + (f.estado !== "publicada" ? '<button type="button" class="btn-sec" data-fd-editar="'+escA(f.id)+'">Cambiar foto o texto</button><button type="button" class="btn-gen" data-fd-publicar="'+escA(f.id)+'">Publicar como foto del día</button>'
+                                  : '<button type="button" class="btn-sec" data-fd-editar="'+escA(f.id)+'">Cambiar foto o texto</button><button type="button" class="btn-sec" data-fd-despublicar="'+escA(f.id)+'">Sacar de Fonte (volver a borrador)</button>')
+      + '</div>'
+      + (f.estado !== "descartada" ? '<div class="fd-mini"><button type="button" class="srcchip" data-fd-descartar="'+escA(f.id)+'" id="fdDescartarBtn">Descartar</button></div>' : '')
+      + '</div>';
+    fdConectarAcciones(v);
+  }
+  function fdConectarAcciones(cont){
+    cont.querySelectorAll("[data-fd-publicar]").forEach(b=> b.addEventListener("click", ()=> fdCambiarEstado(b.getAttribute("data-fd-publicar"), "publicada")));
+    cont.querySelectorAll("[data-fd-despublicar]").forEach(b=> b.addEventListener("click", ()=> fdCambiarEstado(b.getAttribute("data-fd-despublicar"), "borrador")));
+    cont.querySelectorAll("[data-fd-descartar]").forEach(b=> b.addEventListener("click", ()=>{ if(confirm("¿Descartar esta foto del día?")) fdCambiarEstado(b.getAttribute("data-fd-descartar"), "descartada"); }));
+    cont.querySelectorAll("[data-fd-editar]").forEach(b=> b.addEventListener("click", ()=>{
+      const f = FD_LISTA.find(x=>String(x.id)===b.getAttribute("data-fd-editar"));
+      if(f){ fdCargarEnForm(f); fdEl("fdForm").scrollIntoView({ behavior:"smooth", block:"start" }); }
+    }));
+  }
+  async function fdCargarLista(verId){
+    const cont = fdEl("fdLista");
+    const { data, error } = await sb.from("fotos_del_dia").select("*").order("fecha", { ascending:false }).order("created_at", { ascending:false }).limit(14);
+    if(error){ cont.innerHTML = '<p class="fd-estado">No se pudo cargar la lista: '+escA(error.message || "")+'</p>'; fdPintarVista(null); return; }
+    FD_LISTA = data || [];
+    if(!FD_LISTA.length){ cont.innerHTML = '<p class="fd-estado">Todavía no hay fotos del día cargadas.</p>'; fdPintarVista(null); return; }
+    const hoy = fdHoy();
+    cont.innerHTML = FD_LISTA.map(f=>'<div class="fd-item" data-fd-id="'+escA(f.id)+'"><img src="'+escA(f.foto_url)+'" alt="" loading="lazy"><div>'
+      + '<span class="fd-est '+fdClaseEstado(f.estado)+'">'+fdNombreEstado(f.estado)+(f.estado === "borrador" && f.cargado_por === "bot" ? " · bot" : "")+'</span>'
+      + '<div class="t">'+escA(f.titulo)+'</div>'
+      + '<div class="m">'+escA(fdFechaCorta(f.fecha))+' · '+(f.estado === "publicada" ? (f.fecha === hoy ? "se ve hoy en De Fonte" : (f.fecha < hoy ? "salió ese día" : "sale ese día")) : (f.estado === "borrador" ? "todavía no se ve en Fonte" : "descartada"))+'</div>'
+      + '<div class="fd-mini">'
+      + (f.estado !== "publicada" ? '<button type="button" class="srcchip" data-fd-publicar="'+escA(f.id)+'">Publicar como foto del día</button>' : '<button type="button" class="srcchip" data-fd-despublicar="'+escA(f.id)+'">Sacar de Fonte</button>')
+      + '<button type="button" class="srcchip" data-fd-editar="'+escA(f.id)+'">Cambiar foto o texto</button>'
+      + (f.estado !== "descartada" ? '<button type="button" class="srcchip" data-fd-descartar="'+escA(f.id)+'">Descartar</button>' : '')
+      + '</div></div></div>').join("");
+    fdConectarAcciones(cont);
+    let ver = verId ? FD_LISTA.find(x=>String(x.id)===String(verId)) : null;
+    if(!ver) ver = FD_LISTA.find(f=>f.estado === "borrador" && f.fecha >= hoy) || FD_LISTA.find(f=>f.estado === "publicada" && f.fecha === hoy) || null;
+    fdPintarVista(ver);
+  }
+  function fdAlAbrir(){
+    if(!fdEl("fdFecha").value) fdEl("fdFecha").value = fdHoy();
+    fdCargarLista();
+  }
+  async function fdAbrirNotas(){
+    const box = fdEl("fdNotas");
+    if(!box.classList.contains("hide")){ box.classList.add("hide"); return; }
+    box.classList.remove("hide");
+    box.innerHTML = '<p class="fd-estado">Buscando notas de Quitilipi con foto…</p>';
+    const desde = new Date(Date.now() - 14*86400000).toISOString();
+    const { data, error } = await sb.from("noticias").select("id,titulo,resumen_corto,categoria,lugar,fuente_etiqueta,imagen_url,fotos,published_at,onda")
+      .eq("publicada", true).gte("published_at", desde).order("published_at", { ascending:false }).limit(80);
+    if(error){ box.innerHTML = '<p class="fd-estado">No se pudieron cargar las notas.</p>'; return; }
+    const grave = /(deten|detien|detuv|esposad|aprehendid|arrest|demor[ao]|homicid|asesin|femicid|cad[aá]ver|abus[oa]|violaci|golpe|mat[oó] a|bale[oó]|apu[ñn]al|a tiros|dispar|secuestr|v[ií]ctima)/i;
+    const lista = (data || []).filter(n => (n.onda === "ciudad" || /quitilipi/i.test(n.lugar || "")) && n.categoria !== "policiales" && !grave.test(n.titulo || "") && fdFotosNota(n).length);
+    if(!lista.length){ box.innerHTML = '<p class="fd-estado">No hay notas recientes de Quitilipi con foto.</p>'; return; }
+    box.innerHTML = lista.slice(0, 20).map(n=>{
+      const fotos = fdFotosNota(n);
+      const f = n.published_at ? new Date(n.published_at).toLocaleDateString("es-AR", { day:"2-digit", month:"2-digit", timeZone:"America/Argentina/Cordoba" }) : "";
+      return '<div class="fd-nota-it" data-fd-nota="'+escA(n.id)+'"><img src="'+escA(fotos[0])+'" alt="" loading="lazy"><div><b>'+escA(n.titulo)+'</b><small>'+escA([f, n.fuente_etiqueta || ""].filter(Boolean).join(" · "))+' · '+fotos.length+(fotos.length === 1 ? " foto" : " fotos")+'</small>'
+        + (fotos.length > 1 ? '<div class="fd-fotos-nota hide">'+fotos.map(u=>'<img src="'+escA(u)+'" alt="" loading="lazy" data-fd-nota-foto="'+escA(u)+'">').join("")+'</div>' : '')
+        + '</div></div>';
+    }).join("");
+    const elegir = (n, url)=>{
+      fdEl("fdId").value = "";
+      fdPonerFoto(url, "noticia", n.id);
+      if(!fdEl("fdTitulo").value) fdEl("fdTitulo").value = n.titulo || "";
+      if(!fdEl("fdHistoria").value) fdEl("fdHistoria").value = n.resumen_corto || "";
+      if(!fdEl("fdLugar").value) fdEl("fdLugar").value = n.lugar || "Quitilipi";
+      if(!fdEl("fdCredito").value) fdEl("fdCredito").value = n.fuente_etiqueta || "";
+      box.classList.add("hide");
+    };
+    box.querySelectorAll("[data-fd-nota]").forEach(it=>{
+      it.addEventListener("click", (e)=>{
+        const n = lista.find(x=>String(x.id)===it.getAttribute("data-fd-nota")); if(!n) return;
+        const fotos = fdFotosNota(n);
+        const ff = e.target.closest("[data-fd-nota-foto]");
+        if(ff){ elegir(n, ff.getAttribute("data-fd-nota-foto")); return; }
+        if(fotos.length > 1){ const g = it.querySelector(".fd-fotos-nota"); if(g){ g.classList.toggle("hide"); return; } }
+        elegir(n, fotos[0]);
+      });
+    });
+  }
+  function fdUsarAporte(a){
+    const url = fdFotoDeAporte(a); if(!url) return;
+    irAVista("viewCargar");
+    irATipo("fotoDia");
+    fdEl("fdId").value = "";
+    fdPonerFoto(url, "aporte", a.id);
+    fdEl("fdTitulo").value = a.titulo || "";
+    fdEl("fdHistoria").value = a.descripcion || "";
+    fdEl("fdLugar").value = a.lugar_texto || "";
+    fdEl("fdCredito").value = "Foto de un vecino";
+    if(!fdEl("fdFecha").value) fdEl("fdFecha").value = fdHoy();
+    window.scrollTo({ top:0, behavior:"instant" });
+  }
+  (function fdInit(){
+    if(!fdEl("fdForm")) return;
+    fdEl("fdElegirNotaBtn").addEventListener("click", fdAbrirNotas);
+    fdEl("fdSubirFotoBtn").addEventListener("click", ()=> fdEl("fdArchivo").click());
+    fdEl("fdArchivo").addEventListener("change", async (e)=>{
+      const file = e.target.files && e.target.files[0]; if(!file) return;
+      const est = fdEl("fdFotoEstado"); est.textContent = "Subiendo foto…";
+      try{
+        const chico = await comprimirImagen(file);
+        const ext = (file.type === "image/png") ? "png" : "jpg";
+        const nombre = Date.now() + "-fotodia." + ext;
+        const { error } = await sb.storage.from("notas-fotos").upload(nombre, chico);
+        if(error) throw error;
+        const { data } = sb.storage.from("notas-fotos").getPublicUrl(nombre);
+        if(!data || !data.publicUrl) throw new Error("sin url pública");
+        fdPonerFoto(data.publicUrl, "subida", "");
+        est.textContent = "Foto subida ✓";
+      }catch(err){ est.textContent = "No se pudo subir la foto: " + ((err && err.message) || err); }
+      e.target.value = "";
+    });
+    fdEl("fdGuardarBtn").addEventListener("click", ()=> fdGuardar(false));
+    fdEl("fdPublicarBtn").addEventListener("click", ()=> fdGuardar(true));
+    fdEl("fdLimpiarBtn").addEventListener("click", ()=> fdLimpiar(true));
   })();
 
   revisarSesion();

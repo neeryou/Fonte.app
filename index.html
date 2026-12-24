@@ -1948,6 +1948,29 @@
   /* ===== DE FONTE · versión A «La foto que habla» (vista previa de la rama edicion-carrusel, 14/12) =====
      Solo vista previa: no hay campo «foto del día» en la base, así que se muestra el último reporte de vecino con foto. No escribe nada en la base. */
   .df.ed-pg{ gap:7px; border-top:4px solid var(--terracota); }
+
+  /* ===== DE FONTE en compu (24/12): foto grande a la izquierda, historia y cierre a la derecha ===== */
+  .dfd.dk-pg{ display:none; }
+  .ed-car.dk .dfd.dk-pg.on{ display:block; }
+  .dfd{ border-top:4px solid var(--terracota); padding:18px 34px 26px; }
+  .dfd-top{ display:flex; align-items:center; gap:18px; margin-bottom:22px; }
+  .dfd-top .df-mast{ flex:1; padding:12px 18px 11px; }
+  .dfd-top .df-nm{ font-size:2.6rem; }
+  .dfd-top .df-seal{ width:70px; height:70px; }
+  .dfd-tg{ font-family:var(--serif); font-style:italic; font-weight:700; color:var(--terracota); font-size:.98rem; white-space:nowrap; }
+  .dfd-grid{ display:grid; grid-template-columns:1.25fr 1fr; gap:30px; align-items:start; }
+  .dfd-foto img{ width:100%; height:auto; max-height:560px; object-fit:cover; }
+  .dfd-r{ display:flex; flex-direction:column; gap:12px; }
+  .dfd-r .df-h{ font-size:2.5rem; margin-top:2px; }
+  .dfd-hist{ font-family:var(--serif); font-size:1.02rem; line-height:1.42; color:var(--ink-soft); margin:0; }
+  .dfd-r .dfa-ficha{ font-size:.82rem; padding:10px 14px; gap:6px; }
+  .dfd-r .dfa-ficha div{ grid-template-columns:70px 1fr; }
+  .dfd-r .dfa-ficha b{ font-size:.62rem; }
+  .dfd-r .df-dark{ padding:14px 18px; }
+  .dfd-r .df-dark q{ font-size:1.55rem; }
+  .dfd-r .dfa-cta{ padding:15px 12px; }
+  .dfd-r .dfa-cta b{ font-size:.95rem; }
+  .dfa-hist{ font-family:var(--serif); font-size:.84rem; line-height:1.4; color:var(--ink-soft); margin:0; }
   .df-mast{ position:relative; display:flex; align-items:center; justify-content:space-between; background:#14120D; color:#FBF8F1; border-radius:6px; padding:9px 12px 8px; overflow:hidden; }
   .df-mast::after{ content:""; position:absolute; left:0; right:0; bottom:0; height:3px; background:var(--terracota); }
   .df-nm{ font-family:var(--serif); font-weight:900; font-size:2.05rem; line-height:.95; letter-spacing:-.035em; text-transform:uppercase; }
@@ -8143,6 +8166,7 @@
     intentarEnlace();
     Promise.all([
       cargarAportes(),
+      cargarFotoDelDia(),
       cargarOfertas(),
       // las fichas también se esperan: un enlace ?i= (Fecha compartida) necesita INSTITUCIONES cargadas
       cargarComunicados().then(()=>{ const pI = cargarInstituciones(); revisarNovedades(); return pI; })
@@ -8150,7 +8174,7 @@
     mostrarBannerNotif();
   });
   setInterval(()=>{
-    cargar(true); cargarAportes(); cargarOfertas();
+    cargar(true); cargarAportes(); cargarOfertas(); cargarFotoDelDia();
     cargarComunicados().then(()=>{ cargarInstituciones(); revisarNovedades(); });
   }, 120000);
   document.addEventListener("visibilitychange", ()=>{
@@ -8431,38 +8455,84 @@
     return { ahora, tapa, breves, tpTrio, tpBreves, qA, qPar, qFil, chA, chPar, chFil, paA, paPar, paB, deA, dePar, deFil, muA, muPar, muB, contra, aps, usadas, loc };
   }
 
-  // ---- De Fonte (vista previa): página 3 «La foto que habla» ----
-  const DF_EJ = '<span class="df-ej">Ejemplo</span>';
-  function dfDia(iso){ try{ return new Date(iso).toLocaleDateString("es-AR", { day:"numeric", month:"long", timeZone:"America/Argentina/Cordoba" }); }catch(e){ return ""; } }
-  function dfFotos(ap){ return (fotosDe(ap) || []).map(u => urlSegura(u)).filter(Boolean); }
-  // Sin campo «foto del día»: se usa el último reporte de vecino que tenga foto (solo lectura).
-  function dfElegir(aps){
-    for(const ap of (aps || [])){ const f = dfFotos(ap); if(f.length) return { ap, f }; }
-    return null;
+  // ---- De Fonte · «La foto que habla» (24/12): sale solo si hoy hay una «foto del día» publicada ----
+  // Se lee de la tabla fotos_del_dia (estado = publicada y fecha = hoy, hora de Argentina).
+  // Si hoy no hay ninguna publicada, De Fonte no aparece: nunca muestra ejemplos ni fotos de otros días.
+  let DF_FOTO = null;
+  function dfHoyIso(){
+    try{ return new Intl.DateTimeFormat("en-CA", { timeZone:"America/Argentina/Cordoba", year:"numeric", month:"2-digit", day:"2-digit" }).format(new Date()); }
+    catch(e){ const d = new Date(Date.now() - 3*3600000); return d.toISOString().slice(0, 10); }
   }
-  function dfPagina(D, T){
-    const ap = D.ap, f = D.f, dia = dfDia(ap.created_at);
-    const esSanMartin = /pozos en calle san mart/i.test(String(ap.titulo || ""));
-    const ex = (inner)=> '<div class="df-exb"><span class="df-ej">Ejemplo</span>'+inner+'</div>';
-    let h = '<section class="ed-pg sc df dfa dfa-top" data-sec="De Fonte">'
-      + '<div class="df-mast"><div class="df-nm"><small>Una página de</small>De Fonte</div><div class="df-seal"><span>Hecho</span><b>por</b><span>Fonte</span></div></div>'
+  function dfDiaFecha(f){
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(f || "")); if(!m) return "";
+    const M = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+    return (+m[3]) + " de " + M[+m[2] - 1];
+  }
+  async function cargarFotoDelDia(){
+    const hoy = dfHoyIso();
+    let fila = null;
+    try{
+      const r = await fetch(SUPABASE_URL + "/rest/v1/fotos_del_dia?select=id,fecha,estado,foto_url,titulo,historia,lugar,credito,origen_tipo&estado=eq.publicada&fecha=eq." + hoy + "&limit=1",
+        { headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY } });
+      const filas = r.ok ? await r.json() : [];
+      fila = (Array.isArray(filas) && filas[0]) ? filas[0] : null;
+    }catch(e){ fila = null; }
+    // doble control: publicada, de hoy y con foto
+    if(fila && (fila.estado !== "publicada" || String(fila.fecha).slice(0, 10) !== hoy || !urlSegura(fila.foto_url))) fila = null;
+    const antes = JSON.stringify(DF_FOTO);
+    DF_FOTO = fila;
+    if(JSON.stringify(DF_FOTO) !== antes) pedirEdicion();
+  }
+  function dfDatos(F){
+    const dia = dfDiaFecha(F.fecha);
+    const cred = String(F.credito || "").trim();
+    const vecino = F.origen_tipo === "aporte";
+    return {
+      dia, vecino,
+      foto: urlSegura(F.foto_url),
+      lbl: vecino ? "📷 Foto de un vecino" : "📷 Quitilipi",
+      pie: [cred ? (/^foto\s*:/i.test(cred) ? cred : "Foto: " + cred) : (vecino ? "Foto de un vecino" : ""), dia].filter(Boolean).join(" · "),
+      titulo: String(F.titulo || "").trim(),
+      historia: String(F.historia || "").trim(),
+      lugar: String(F.lugar || "").trim(),
+      fuente: cred || (vecino ? "Un vecino de Quitilipi" : "Fonte")
+    };
+  }
+  function dfFicha(d){
+    return '<div class="dfa-ficha">'
+      + (d.lugar ? '<div><b>Dónde</b><span>'+esc(d.lugar)+'</span></div>' : '')
+      + '<div><b>Cuándo</b><span>'+esc(d.dia)+'</span></div>'
+      + '<div><b>Fuente</b><span>'+esc(d.fuente)+'</span></div></div>';
+  }
+  const DF_CIERRE = '<div class="df-dark"><div class="df-k">De Fonte</div><q>¿Viste algo en tu barrio? Mandá tu foto y Fonte cuenta la historia.</q></div>'
+    + '<button type="button" class="dfa-cta dfa-simple" data-df-foto="1"><b>＋ Mandá tu foto</b></button>';
+  const DF_MAST = '<div class="df-mast"><div class="df-nm"><small>Una página de</small>De Fonte</div><div class="df-seal"><span>Hecho</span><b>por</b><span>Fonte</span></div></div>';
+  // Celular: página 3
+  function dfPagina(F, T){
+    const d = dfDatos(F);
+    return '<section class="ed-pg sc df dfa dfa-top" data-sec="De Fonte">'
+      + DF_MAST
       + '<div class="df-bar"><span class="pg">pág. 3 de '+T+'</span><span class="tg">La foto que habla</span></div>'
-      + '<div class="dfa-k"><span class="df-k">La foto del día</span><span class="dfa-d">'+esc(dia)+'</span></div>'
-      + '<div class="dfa-foto"><img src="'+esc(f[0])+'" alt="" decoding="async"><span class="dfa-lbl">📷 Foto de un vecino</span><span class="df-cred">Enviada por un vecino · revisada por Fonte ✓ · '+esc(dia)+'</span></div>';
-    if(esSanMartin) h += '<h2 class="df-h dfa-h">El último tramo de San Martín, <em>a los saltos</em></h2><div class="dfa-ejl">'+DF_EJ+' <span>titular de muestra: lo escribe Fonte</span></div>';
-    else h += '<h2 class="df-h dfa-h">'+esc(ap.titulo || "Foto de un vecino")+'</h2>';
-    if(ap.descripcion) h += '<div class="df-q">«'+esc(ap.descripcion)+'»<small>Lo que escribió el vecino al mandar la foto · <span class="df-real">Texto real</span></small></div>';
-    h += '<div class="dfa-ficha">'
-      + (esSanMartin ? '<div><b>Dónde</b><span>Calle San Martín, último tramo hacia el acceso de la ruta 4 <i>(según el vecino)</i></span></div>' : (ap.lugar_texto ? '<div><b>Dónde</b><span>'+esc(ap.lugar_texto)+'</span></div>' : ''))
-      + '<div><b>Cuándo</b><span>Mandada el '+esc(dia)+'</span></div><div><b>Estado</b><span>Revisada por Fonte ✓</span></div><span class="df-real dfa-rt">Datos reales</span></div>'
-      + ex('<div class="df-cap">La historia de la foto</div><p class="df-p">[Epígrafe largo, 80 a 120 palabras: qué se ve, en qué cuadra, desde cuándo pasa y qué contó quien sacó la foto. Fonte lo escribe después de hablar con el vecino y chequear en el lugar. No se nombra a nadie que no quiera aparecer.]</p>')
-      + ex('<div class="df-why"><b>Por qué importa:</b> [una línea: a quién le afecta y qué se puede hacer].</div>');
-    if(f[1]) h += '<div class="df-sec"><span>Otra foto del mismo vecino</span><span class="df-real">Real</span></div>'
-      + '<div class="dfa-otra"><img src="'+esc(f[1])+'" alt="" loading="lazy" decoding="async"></div><div class="dfa-pie">'+esc(ap.titulo || "Foto de un vecino")+' · segunda foto del reporte · '+esc(dia)+'</div>';
-    h += '<div class="df-dark"><div class="df-k">De Fonte</div><q>¿Viste algo en tu barrio? Mandá tu foto y Fonte cuenta la historia.</q><div class="sg">Frase de cierre de muestra '+DF_EJ+'</div></div>'
-      + '<button type="button" class="dfa-cta dfa-simple" data-df-foto="1"><b>＋ Mandá tu foto</b></button>'
+      + '<div class="dfa-k"><span class="df-k">La foto del día</span><span class="dfa-d">'+esc(d.dia)+'</span></div>'
+      + '<div class="dfa-foto"><img src="'+esc(d.foto)+'" alt="" decoding="async"><span class="dfa-lbl">'+d.lbl+'</span>'+(d.pie ? '<span class="df-cred">'+esc(d.pie)+'</span>' : '')+'</div>'
+      + '<h2 class="df-h dfa-h">'+esc(d.titulo)+'</h2>'
+      + (d.historia ? '<p class="dfa-hist">'+esc(d.historia)+'</p>' : '')
+      + dfFicha(d)
+      + DF_CIERRE
       + '<div class="ed-mas"><span>⌄ Hay más abajo</span></div></section>';
-    return h;
+  }
+  // Compu: dos columnas
+  function dfPaginaDk(F, T, pagerHtml){
+    const d = dfDatos(F);
+    return '<section class="ed-pg dk-pg dfd">'
+      + '<div class="dfd-top"><div style="flex:1">'+DF_MAST+'</div><div class="dfd-tg">La foto que habla · pág. 3 de '+T+'</div></div>'
+      + '<div class="dfd-grid"><div class="dfd-l"><div class="dfa-foto dfd-foto"><img src="'+esc(d.foto)+'" alt="" decoding="async"><span class="dfa-lbl">'+d.lbl+'</span>'+(d.pie ? '<span class="df-cred">'+esc(d.pie)+'</span>' : '')+'</div></div>'
+      + '<div class="dfd-r"><div class="dfa-k"><span class="df-k">La foto del día</span><span class="dfa-d">'+esc(d.dia)+'</span></div>'
+      + '<h2 class="df-h">'+esc(d.titulo)+'</h2>'
+      + (d.historia ? '<p class="dfd-hist">'+esc(d.historia)+'</p>' : '')
+      + dfFicha(d)
+      + DF_CIERRE + '</div></div>'
+      + (pagerHtml || "") + '</section>';
   }
   function dfAbrirFoto(){
     abrirForm();
@@ -8478,10 +8548,8 @@
     if(!box) return;
     const E = edArmar();
     if(!E) return;
-    // Interruptor de «De Fonte»: apagado mientras no exista una «foto del día» real en la base.
-    // Con false el carrusel queda en 8 páginas, sin De Fonte, sin EJEMPLO y sin el aviso de «Ya estás al día».
-    const DF_ACTIVA = false;
-    const DF = DF_ACTIVA ? dfElegir(E.aps) : null;
+    // «De Fonte»: aparece solo si hoy hay una foto del día publicada (DF_FOTO). Si no, 8 páginas y sin De Fonte.
+    const DF = (DF_FOTO && String(DF_FOTO.fecha).slice(0, 10) === dfHoyIso()) ? DF_FOTO : null;
     const T = DF ? 9 : 8, ahora = E.ahora;
     const fecha = edFechaLarga(ahora), p0 = edPartes(ahora);
     const SL = (n)=> n ? '<a class="m-sl" data-ed-id="'+esc(n.id)+'">Seguir leyendo ›</a>' : '';
@@ -8559,7 +8627,7 @@
     } else h += '<div class="m-aut">Todavía no hay reportes de los vecinos.</div>';
     h += '<button type="button" class="m-mandar" data-ed-mandar="1"><span>¿Viste algo en tu barrio?</span><b>+ Mandar reporte</b></button></div>' + mas + '</section>';
     pages.push({ sec:"Quitilipi", h });
-    // ---- 3 De Fonte (solo si hay un reporte de vecino con foto; si no, el carrusel queda en 8) ----
+    // ---- 3 De Fonte (solo si hoy hay una foto del día publicada; si no, el carrusel queda en 8) ----
     if(DF) pages.push({ sec:"De Fonte", h:dfPagina(DF, T) });
     // ---- 3..6 secciones ----
     const secc = (nom, col, n, ver, a, extraH)=>{
@@ -8586,17 +8654,18 @@
     pages.push({ sec:"Ya estás al día", h:'<section class="ed-pg fin"><div class="m-rule"></div><div class="ck">✓</div><h2>Ya estás al día</h2><p class="ed">Edición del '+esc(fecha)+'</p>'
       + '<div class="meta">'+notasN+' notas · '+T+' páginas'+(ap ? ' · '+Math.min(3, E.aps.length)+' reporte'+(Math.min(3, E.aps.length) > 1 ? 's' : '')+' de vecinos' : '')+' · actualizada '+edHora(ahora)+'</div>'
       + '<a class="wa" href="https://wa.me/?text='+encodeURIComponent(waTxt)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.4z"/></svg>Compartir por WhatsApp</a>'
-      + (DF_ACTIVA && !DF ? '<div class="dfv"><b>Hoy no hubo «De Fonte».</b>No llegó una foto de vecino, así que la página no sale. ¿Tenés una? Publicar › Foto o video.</div>' : '') + '<button type="button" class="todas" data-ed-todas="1">Ver todas las noticias'+(sem ? ' ('+sem+')' : '')+' ›</button>'
+ + '<button type="button" class="todas" data-ed-todas="1">Ver todas las noticias'+(sem ? ' ('+sem+')' : '')+' ›</button>'
       + '<button type="button" class="again" data-ed-pag="0">↺ Volver a la tapa</button><div class="sig">Se abre «Todas», con todas las noticias y sus formatos.</div></section>' });
     if(DF){
       // las páginas que siguen a De Fonte corren un número (Chaco 3→4 … Contratapa 7→8)
       pages.forEach(p=>{ if(p.sec === "De Fonte" || p.sec === "Tapa" || p.sec === "Quitilipi") return; p.h = p.h.replace(/pág\. (\d+) de \d+/, (m, n)=> 'pág. '+(+n + 1)+' de '+T); });
     }
-    // ---- Escritorio: mismas notas y mismo orden, armadas a lo ancho (sin De Fonte: DF_ACTIVA está en false) ----
+    // ---- Escritorio: mismas notas y mismo orden, armadas a lo ancho (con De Fonte como pág. 3 solo si hoy hay foto del día publicada) ----
     const DK = edDk();
     if(DK){
       pages.length = 0;
-      const NOM = ["Tapa","Quitilipi","Chaco","País","Deportes","Mundo","Contratapa","Ya estás al día"];
+      const NOM = DF ? ["Tapa","Quitilipi","De Fonte","Chaco","País","Deportes","Mundo","Contratapa","Ya estás al día"] : ["Tapa","Quitilipi","Chaco","País","Deportes","Mundo","Contratapa","Ya estás al día"];
+      const DFO = DF ? 1 : 0;
       const fg = (n)=> esc(fotoGrande(edUrlFoto(n), 976));
       const ph = (n, cls)=> (n && edConFoto(n)) ? '<a class="dk-ph '+cls+'" data-ed-id="'+esc(n.id)+'" data-ed-foto="'+esc(n.id)+'" style="background-image:url(\''+fg(n)+'\')"></a>' : '';
       const ti = (n, cls)=> '<a data-ed-id="'+esc(n.id)+'"><h3 class="'+cls+'">'+esc(n.titulo)+'</h3></a>';
@@ -8645,13 +8714,14 @@
       let avisoQ = "";
       if(E.qA && E.loc.length && ahora - msNota(E.loc[0]) > 36*3600000){ const p = edPartes(msNota(E.loc[0])); avisoQ = vacio("ⓘ No hay notas nuevas de Quitilipi desde el "+ED_DIAS[p.wd]+" "+p.d+" de "+ED_MESES[p.m-1]+"; esto es lo más reciente."); }
       pages.push({ sec:"Quitilipi", h:seccD(1, "Quitilipi", "var(--ciudad)", "local", E.qA, E.qPar, "Más de Quitilipi", E.qFil, "También en Quitilipi", false, cartasD(), avisoQ) });
-      pages.push({ sec:"Chaco", h:seccD(2, "Chaco", "var(--region)", "region", E.chA, E.chPar, "Más de Chaco", E.chFil, "También en Chaco", true) });
-      pages.push({ sec:"País", h:seccD(3, "País", "var(--pais)", "pais", E.paA, E.paPar, "Más de Argentina", E.paB, "En pocas líneas", true) });
-      pages.push({ sec:"Deportes", h:seccD(4, "Deportes", "#2F6B4A", "deportes", E.deA, E.dePar, "Más deportes", E.deFil, "También en deportes", true) });
-      pages.push({ sec:"Mundo", h:seccD(5, "Mundo", "var(--mundo)", "mundo", E.muA, E.muPar, "Más del mundo", E.muB, "En pocas líneas", true) });
+      if(DF) pages.push({ sec:"De Fonte", h:dfPaginaDk(DF, T, pager(2)) });
+      pages.push({ sec:"Chaco", h:seccD(2 + DFO, "Chaco", "var(--region)", "region", E.chA, E.chPar, "Más de Chaco", E.chFil, "También en Chaco", true) });
+      pages.push({ sec:"País", h:seccD(3 + DFO, "País", "var(--pais)", "pais", E.paA, E.paPar, "Más de Argentina", E.paB, "En pocas líneas", true) });
+      pages.push({ sec:"Deportes", h:seccD(4 + DFO, "Deportes", "#2F6B4A", "deportes", E.deA, E.dePar, "Más deportes", E.deFil, "También en deportes", true) });
+      pages.push({ sec:"Mundo", h:seccD(5 + DFO, "Mundo", "var(--mundo)", "mundo", E.muA, E.muPar, "Más del mundo", E.muB, "En pocas líneas", true) });
       { const pd = pages.find(p=>p.sec === "Deportes"); if(pd) pd.h = pd.h.replace(/<\/section>$/, cierreDep + '</section>'); }
       // 7 Contratapa
-      pages.push({ sec:"Contratapa", h:'<section class="ed-pg dk-pg dk-dark"><div class="dk-in">' + hdk("Contratapa", "#FF8E82", 7, "")
+      pages.push({ sec:"Contratapa", h:'<section class="ed-pg dk-pg dk-dark"><div class="dk-in">' + hdk("Contratapa", "#FF8E82", 7 + DFO, "")
         + (c ? '<div class="dk-ct"><div>'+ph(c, "dk-hero")+'</div><div>'+edK(c)+ti(c, "dk-h")+edBy(c)+bj(c)+tx(c, 700, "one")+sl(c)+'</div></div>' : vacio("Hoy no hay una nota liviana para la contratapa."))
         + '</div></section>' });
       // 8 Ya estás al día
@@ -8660,8 +8730,8 @@
         + '<div class="btns"><a class="wa" href="https://wa.me/?text='+encodeURIComponent(waTxt)+'" target="_blank" rel="noopener">Compartir por WhatsApp</a><button type="button" class="td" data-ed-todas="1">Ver todas las noticias'+(sem ? ' ('+sem+')' : '')+' ›</button></div>'
         + '<button type="button" class="again" data-ed-pag="0">↺ Volver a la tapa · <span class="dk-kbd">←</span></button></div></section>' });
       const sm = document.getElementById("dkSum");
-      const COLS = ["var(--terracota)","var(--ciudad)","var(--region)","var(--pais)","#2F6B4A","var(--mundo)","var(--ink)"];
-      if(sm) sm.innerHTML = NOM.slice(0, 7).map((t,i)=>'<a data-ed-pag="'+i+'" style="--w:'+COLS[i]+'">'+t+(i ? ' <i>'+(i+1)+'</i>' : '')+'</a>').join("");
+      const COLS = DF ? ["var(--terracota)","var(--ciudad)","var(--terracota)","var(--region)","var(--pais)","#2F6B4A","var(--mundo)","var(--ink)"] : ["var(--terracota)","var(--ciudad)","var(--region)","var(--pais)","#2F6B4A","var(--mundo)","var(--ink)"];
+      if(sm) sm.innerHTML = NOM.slice(0, DF ? 8 : 7).map((t,i)=>'<a data-ed-pag="'+i+'" style="--w:'+COLS[i]+'">'+t+(i ? ' <i>'+(i+1)+'</i>' : '')+'</a>').join("");
     }
     const html = DK ? '<div class="ed-dk"><button type="button" class="dk-arrow l" data-ed-paso="-1" aria-label="Página anterior">‹<small></small></button><button type="button" class="dk-arrow r" data-ed-paso="1" aria-label="Página siguiente">›<small></small></button><div class="ed-car dk" id="edCar">'+pages.map(p=>p.h.replace('<section class="ed-pg', '<section data-sec="'+esc(p.sec)+'" class="ed-pg')).join("")+'</div></div>' : '<div class="ed-bar"><span class="pgn"></span><span class="dots">'+pages.map((p,i)=>'<i data-ed-pag="'+i+'"></i>').join("")+'</span></div>'
       + '<div class="ed-car" id="edCar">'+pages.map(p=>p.h.replace('<section class="ed-pg', '<section data-sec="'+esc(p.sec)+'" class="ed-pg')).join("")+'</div>';
