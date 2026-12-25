@@ -1933,8 +1933,11 @@
   .m-row .th{ flex:0 0 62px; width:62px; height:62px; border-radius:5px; background-size:cover; background-position:center; background-color:var(--paper-2); }
   .m-row > div{ flex:1; min-width:0; }
   .m-row h4{ font-family:var(--serif); font-weight:700; font-size:.88rem; line-height:1.15; margin:3px 0 0; color:var(--ink); }
-  .m-trio{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; padding-top:6px; }
-  .m-trio a{ display:block; min-width:0; }
+  .m-trio{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; padding-top:6px; }
+  .m-trio a{ display:block; min-width:0; overflow:hidden; }
+  /* una sola etiqueta por nota, siempre en una línea y recortada con «…» dentro de su columna */
+  #edicionHoy .m-trio .a-k.trio-k, #edicionHoy .ed-dk .dk-trio .a-k.trio-k{ display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:100%; min-width:0; line-height:1.3; }
+  .c-ed{ white-space:nowrap; }
   .m-trio .im{ display:block; aspect-ratio:4/3; background-size:cover; background-position:center; background-color:var(--paper-2); border-radius:3px; margin-bottom:4px; }
   .m-trio h4{ font-family:var(--serif); font-weight:700; font-size:.68rem; line-height:1.14; margin:2px 0 0; color:var(--ink); display:-webkit-box; -webkit-line-clamp:5; -webkit-box-orient:vertical; overflow:hidden; }
   .m-trio .a-k{ font-size:.46rem; }
@@ -2104,7 +2107,7 @@
   #edicionHoy .ed-dk .dk-mandar b{ color:var(--ink); }
   #edicionHoy .ed-dk .dk-mast{ display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:16px; padding:6px 0 9px; border-bottom:4px double var(--ink); }
   #edicionHoy .ed-dk .dk-ear{ font-family:var(--sans); font-size:.72rem; line-height:1.35; color:var(--ink-soft); border:1px solid var(--line-strong); padding:7px 10px; border-radius:8px; max-width:260px; background:none; text-align:left; cursor:pointer; justify-self:start; } #edicionHoy .ed-dk .dk-ear b{ display:block; color:var(--ink); font-size:.8rem; } #edicionHoy .ed-dk .dk-ear.r{ justify-self:end; text-align:right; }
-  #edicionHoy .ed-dk .dk-title{ text-align:center; } #edicionHoy .ed-dk .dk-fonte{ font-family:var(--slab, var(--serif)); font-weight:900; font-size:3.4rem; line-height:1; letter-spacing:.03em; } #edicionHoy .ed-dk .dk-ed{ font:italic 1rem var(--serif); color:var(--ink-soft); }
+  #edicionHoy .ed-dk .dk-title{ text-align:center; } #edicionHoy .ed-dk .dk-fonte{ font-family:var(--slab, var(--serif)); font-weight:900; font-size:3.4rem; line-height:1; letter-spacing:.03em; } #edicionHoy .ed-dk .dk-ed{ font:italic 1rem var(--serif); color:var(--ink-soft); white-space:nowrap; }
   #edicionHoy .ed-dk .dk-fecha{ display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--ink); font:700 .72rem var(--sans); color:var(--ink-soft); }
   #edicionHoy .ed-dk .dk-vol{ display:flex; align-items:center; gap:9px; font:800 .72rem var(--sans); letter-spacing:.08em; text-transform:uppercase; } #edicionHoy .ed-dk .dk-vol .a-k{ margin:0; }
   #edicionHoy .ed-dk .a-pill{ font-size:.66rem; padding:4px 11px; }
@@ -2116,7 +2119,7 @@
   #edicionHoy .ed-dk .dk-tapa .dk-side{ grid-area:side; padding:14px 0 14px 22px; min-width:0; }
   #edicionHoy .ed-dk .dk-tapa .dk-two{ display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:4px; }
   #edicionHoy .ed-dk .dk-tapa .dk-baj{ margin-top:6px; }
-  #edicionHoy .ed-dk .dk-trio{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:8px; } #edicionHoy .ed-dk .dk-trio > div{ cursor:pointer; min-width:0; } #edicionHoy .ed-dk .dk-trio .dk-ph{ aspect-ratio:3/2; margin-bottom:7px; } #edicionHoy .ed-dk .dk-trio h4{ font:800 1.05rem/1.15 var(--serif); margin:4px 0 0; color:var(--ink); }
+  #edicionHoy .ed-dk .dk-trio{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:18px; margin-top:8px; } #edicionHoy .ed-dk .dk-trio > div{ cursor:pointer; min-width:0; overflow:hidden; } #edicionHoy .ed-dk .dk-trio .dk-ph{ aspect-ratio:3/2; margin-bottom:7px; } #edicionHoy .ed-dk .dk-trio h4{ font:800 1.05rem/1.15 var(--serif); margin:4px 0 0; color:var(--ink); }
   #edicionHoy .ed-dk .dk-grid3{ display:grid; grid-template-columns:1.6fr 1fr 1fr; margin-top:14px; }
   #edicionHoy .ed-dk .dk-grid3.n2{ grid-template-columns:1.6fr 1fr; } #edicionHoy .ed-dk .dk-grid3.n1{ grid-template-columns:minmax(0,760px); }
   #edicionHoy .ed-dk .dk-grid3 > div{ padding:0 20px; border-left:1px solid var(--line-strong); min-width:0; } #edicionHoy .ed-dk .dk-grid3 > div:first-child{ padding-left:0; border-left:0; } #edicionHoy .ed-dk .dk-grid3 > div:last-child{ padding-right:0; }
@@ -8367,6 +8370,13 @@
   var ED_ZONA = { barrio:"Quitilipi", ciudad:"Quitilipi", region:"Chaco", pais:"Argentina", mundo:"Mundo" };
   function edLugar(n){ return n.lugar ? String(n.lugar) : (ED_ZONA[n.onda] || ""); }
   function edK(n){ const c = edCat(n), l = edLugar(n); return '<div class="a-k">'+c+(c && l ? '<i></i>' : '')+esc(l)+'</div>'; }
+  // «Más en portada» (3 columnas angostas): una sola etiqueta corta, la categoría (o el lugar si no tiene)
+  function edKTrio(n){
+    const c = n.categoria ? (CAT_NOMBRE[n.categoria] || n.categoria) : "";
+    const col = n.categoria ? (CAT_COLOR[n.categoria] || "#8B8271") : "";
+    const t = c || edLugar(n) || "";
+    return '<div class="a-k trio-k">'+(c ? '<span style="color:'+col+'">'+esc(t)+'</span>' : esc(t))+'</div>';
+  }
   function edBy(n){ const f = edFuente(n); return '<div class="a-by">'+(f ? '<b>'+esc(f)+'</b> · ' : '')+esc(edCuando(msNota(n)))+'</div>'; }
   function edCorta(t, max){ t = String(t||"").trim(); if(t.length <= max) return t; const c = t.slice(0, max); const i = c.lastIndexOf(" "); return (i > max*0.5 ? c.slice(0, i) : c).replace(/[\s,;:.\-–]+$/,"") + "…"; }
   function edParrafo(n){
@@ -8384,14 +8394,35 @@
   function edCita(n){ const e = edEst(n); const c = e && e.cita; return (c && c.texto && String(c.texto).trim()) ? c : null; }
   function edDato(n){ const e = edEst(n); const d = e && Array.isArray(e.datos) ? e.datos.find(x => x && x.numero && String(x.numero).length <= 14 && x.etiqueta) : null; return d || null; }
 
+  // ---- Ediciones fijas (25/12): dos por día, 7:00 y 19:00, hora de Argentina (UTC-3 fijo) ----
+  // No depende de la zona horaria del dispositivo: se corre el reloj 3 h y se lee en UTC.
+  //   07:00–18:59:59 ART → corte hoy 07:00 ART  → «Edición de la mañana · 7:00» (próxima 19:00)
+  //   19:00–23:59:59 ART → corte hoy 19:00 ART  → «Edición de la tarde · 19:00» (próxima 7:00)
+  //   00:00–06:59:59 ART → corte ayer 19:00 ART → «Edición de la noche · 19:00» (hasta las 7:00)
+  var ED_ART = 3*3600000;
+  function edCorte(ahoraMs){
+    const a = new Date(ahoraMs - ED_ART);
+    const y = a.getUTCFullYear(), m = a.getUTCMonth(), d = a.getUTCDate(), h = a.getUTCHours();
+    const dia0 = Date.UTC(y, m, d) + ED_ART;   // 00:00 ART de hoy, en ms
+    if(h >= 7 && h < 19) return { ms: dia0 + 7*3600000, tipo:"manana", etiqueta:"Edición de la mañana · 7:00", proxima:"Próxima edición 19:00", proximaMs: dia0 + 19*3600000 };
+    if(h >= 19)          return { ms: dia0 + 19*3600000, tipo:"tarde", etiqueta:"Edición de la tarde · 19:00", proxima:"Próxima edición 7:00", proximaMs: dia0 + 31*3600000 };
+    return { ms: dia0 - 5*3600000, tipo:"noche", etiqueta:"Edición de la noche · 19:00", proxima:"Próxima edición 7:00", proximaMs: dia0 + 7*3600000 };
+  }
+
   function edArmar(){
     const ahora = ahoraServidor();
-    const todas = [], vistos = new Set();
+    const corte = edCorte(ahora);
+    let ref = corte.ms;   // referencia temporal de la edición vigente
+    const todas = [], vistos = new Set(), previas = [];
     (NOTICIAS || []).concat(NOTICIAS_LOCALES || []).forEach(n=>{
       if(!n || !n.titulo || !String(n.titulo).trim() || /\(prueba\)/i.test(n.titulo) || vistos.has(String(n.id))) return;
       if(msNota(n) > ahora + 600000) return;
       vistos.add(String(n.id)); todas.push(n);
+      if(msNota(n) <= ref) previas.push(n);
     });
+    // solo entran las notas publicadas hasta el corte: lo publicado después espera a la próxima edición
+    if(previas.length){ todas.length = 0; previas.forEach(n=> todas.push(n)); }
+    else ref = ahora;   // respaldo: si no hubiera ninguna nota previa al corte
     if(!todas.length) return null;
     todas.sort((a,b)=> msNota(b) - msNota(a));
     // nombres propios que aparecen en medio de algún título: así también cuenta la primera palabra ("River campeón…")
@@ -8410,7 +8441,7 @@
     };
     const usar = (n)=>{ if(n) usadas.push(n); return n; };
     const esLocal = (n)=> ONDAS_LOCALES.has(n.onda);
-    const dentro = (n, h)=> ahora - msNota(n) <= h*3600000;
+    const dentro = (n, h)=> ref - msNota(n) <= h*3600000;
     const qOk = (n)=> edConFoto(n);
     // ---- Tapa ----
     let tapa = todas.find(n => esLocal(n) && dentro(n, 24) && qOk(n));
@@ -8452,7 +8483,7 @@
     const tpTrio = tomar(todas, 3, n => qOk(n) && dentro(n, 48));
     const tpBreves = tomar(todas, 4, n => dentro(n, 48));
     const aps = (APORTES || []).slice().sort((a,b)=> new Date(b.created_at||0) - new Date(a.created_at||0));
-    return { ahora, tapa, breves, tpTrio, tpBreves, qA, qPar, qFil, chA, chPar, chFil, paA, paPar, paB, deA, dePar, deFil, muA, muPar, muB, contra, aps, usadas, loc };
+    return { ahora, corte, ref, tapa, breves, tpTrio, tpBreves, qA, qPar, qFil, chA, chPar, chFil, paA, paPar, paB, deA, dePar, deFil, muA, muPar, muB, contra, aps, usadas, loc };
   }
 
   // ---- De Fonte · «La foto que habla» (24/12): sale solo si hoy hay una «foto del día» publicada ----
@@ -8550,7 +8581,7 @@
     if(!E) return;
     // «De Fonte»: aparece solo si hoy hay una foto del día publicada (DF_FOTO). Si no, 8 páginas y sin De Fonte.
     const DF = (DF_FOTO && String(DF_FOTO.fecha).slice(0, 10) === dfHoyIso()) ? DF_FOTO : null;
-    const T = DF ? 9 : 8, ahora = E.ahora;
+    const T = DF ? 9 : 8, ahora = E.ahora, corte = E.corte || edCorte(ahora);
     const fecha = edFechaLarga(ahora), p0 = edPartes(ahora);
     const SL = (n)=> n ? '<a class="m-sl" data-ed-id="'+esc(n.id)+'">Seguir leyendo ›</a>' : '';
     const hd = (t, col, n, ver)=> '<div class="m-hd" style="--w:'+col+'"><span class="nm">'+t+'</span><i>pág. '+n+' de '+T+'</i><button type="button" data-ed-vermas="'+ver+'">Ver más ›</button></div>';
@@ -8596,9 +8627,9 @@
     // sumario en una línea, bajo la fecha: cada sección se toca y salta a su página
     const sumSecs = DF ? [["Quitilipi","var(--ciudad)",1],["De Fonte","var(--terracota)",2]].concat(SECS.slice(1).map((s,i)=>[s[0],s[1],i+3])) : SECS.map((s,i)=>[s[0],s[1],i+1]);
     const sumario = '<nav class="ed-sm o1" aria-label="En esta edición"><div class="o1-k"><span>Secciones de hoy</span><span>deslizá ›</span></div><div class="o1-row"><a data-ed-pag="0" class="on" aria-current="page">Tapa</a>'+sumSecs.map(s=>'<a data-ed-pag="'+s[2]+'" style="--w:'+s[1]+'">'+s[0]+' <i>'+(s[2]+1)+'</i></a>').join("")+'</div></nav>';
-    const trio = E.tpTrio.length ? '<div class="m-brs"><div class="m-brs-k">Más en portada</div><div class="m-trio">'+E.tpTrio.map(n=>'<a data-ed-id="'+esc(n.id)+'"><span class="im" data-ed-foto="'+esc(n.id)+'" style="'+edBg(n)+'"></span>'+edK(n)+'<h4>'+esc(n.titulo)+'</h4></a>').join("")+'</div></div>' : "";
+    const trio = E.tpTrio.length ? '<div class="m-brs"><div class="m-brs-k">Más en portada</div><div class="m-trio">'+E.tpTrio.map(n=>'<a data-ed-id="'+esc(n.id)+'"><span class="im" data-ed-foto="'+esc(n.id)+'" style="'+edBg(n)+'"></span>'+edKTrio(n)+'<h4>'+esc(n.titulo)+'</h4></a>').join("")+'</div></div>' : "";
     pages.push({ sec:"Tapa", h:'<section class="ed-pg tapa sc"><div class="tp1">'
-      + '<div class="c-mast"><button type="button" class="c-ear" data-ed-farm="1"><b>💊 Farmacia</b><span>'+esc(farmV)+'</span></button><div class="c-title"><div class="c-fonte">FONTE</div><div class="c-ed">Edición del día</div></div><button type="button" class="c-ear r" data-ed-clima="1"><b>'+esc(climaB)+'</b><span>'+esc(climaS)+'</span></button></div>'
+      + '<div class="c-mast"><button type="button" class="c-ear" data-ed-farm="1"><b>💊 Farmacia</b><span>'+esc(farmV)+'</span></button><div class="c-title"><div class="c-fonte">FONTE</div><div class="c-ed">'+esc(corte.etiqueta)+'</div></div><button type="button" class="c-ear r" data-ed-clima="1"><b>'+esc(climaB)+'</b><span>'+esc(climaS)+'</span></button></div>'
       + '<div class="c-fecha"><span>Quitilipi, '+esc(fecha)+' de '+p0.y+'</span><span>Pág. 1 de '+T+'</span></div>'
       + sumario
       + '<div class="c-volanta"><span class="a-pill">Tapa</span>'+edK(x)+'</div>' + titu(x, "m-tit")
@@ -8681,9 +8712,9 @@
       // 1 Tapa
       const side = kk("En pocas líneas") + (E.breves.length ? E.breves.map(pl).join("") : '<div class="m-nota">Sin más notas de hoy.</div>')
         + fichas(x, "var(--terracota)") + (E.tpBreves.length ? '<div class="dk-k" style="margin-top:14px">Más en pocas líneas</div>' + E.tpBreves.map(pl).join("") : "");
-      const trioD = E.tpTrio.length ? '<div class="dk-k" style="margin-top:8px">Más en portada</div><div class="dk-trio">'+E.tpTrio.map(n=>'<div data-ed-id="'+esc(n.id)+'">'+ph(n, "")+edK(n)+'<h4>'+esc(n.titulo)+'</h4></div>').join("")+'</div>' : "";
+      const trioD = E.tpTrio.length ? '<div class="dk-k" style="margin-top:8px">Más en portada</div><div class="dk-trio">'+E.tpTrio.map(n=>'<div data-ed-id="'+esc(n.id)+'">'+ph(n, "")+edKTrio(n)+'<h4>'+esc(n.titulo)+'</h4></div>').join("")+'</div>' : "";
       pages.push({ sec:"Tapa", h:'<section class="ed-pg dk-pg tapa">'
-        + '<div class="dk-mast"><button type="button" class="dk-ear" data-ed-farm="1"><b>💊 Farmacia</b>'+esc(farmV)+'</button><div class="dk-title"><div class="dk-fonte">FONTE</div><div class="dk-ed">Edición del día</div></div><button type="button" class="dk-ear r" data-ed-clima="1"><b>'+esc(climaB)+'</b>'+esc(climaS || "Quitilipi")+'</button></div>'
+        + '<div class="dk-mast"><button type="button" class="dk-ear" data-ed-farm="1"><b>💊 Farmacia</b>'+esc(farmV)+'</button><div class="dk-title"><div class="dk-fonte">FONTE</div><div class="dk-ed">'+esc(corte.etiqueta)+'</div></div><button type="button" class="dk-ear r" data-ed-clima="1"><b>'+esc(climaB)+'</b>'+esc(climaS || "Quitilipi")+'</button></div>'
         + '<div class="dk-fecha"><span>Quitilipi, '+esc(fecha)+' de '+p0.y+'</span><span>Pág. 1 de '+T+'</span></div>'
         + '<div class="dk-tapa"><div class="dk-main"><div class="dk-vol"><span class="a-pill">Tapa</span>'+edK(x)+'</div>'+ti(x, "dk-tit")
         + (edConFoto(x) ? '<div style="margin-top:12px">'+ph(x, "dk-hero")+'<div class="dk-epi">'+esc(edFuente(x))+' · '+esc(edCuando(msNota(x)))+'</div></div>' : edBy(x))
