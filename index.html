@@ -546,7 +546,27 @@
   .s-fin-fuente{ display:flex; justify-content:space-between; align-items:center; gap:10px; font-family:var(--sans); font-size:.8rem; color:var(--ink-soft); }
   .s-fin-fuente b{ color:var(--ink); }
   .s-fin .verorig{ background:none; color:var(--ink); padding:0; border-radius:0; text-decoration:underline; text-underline-offset:3px; white-space:nowrap; flex:0 0 auto; }
-  .s-fin-share{ font-family:var(--sans); font-size:.92rem; font-weight:800; background:var(--ink); color:var(--paper); border:0; border-radius:10px; padding:13px; width:100%; }
+  .s-fin-share{ font-family:var(--sans); font-size:.92rem; font-weight:800; background:var(--ink); color:var(--paper); border:0; border-radius:10px; padding:13px; width:100%; cursor:pointer; }
+  .s-fin-share.sec{ font-size:.8rem; font-weight:700; background:transparent; color:var(--ink-soft); border:1px solid var(--line-strong); padding:9px 12px; }
+  .s-fin-acts{ display:flex; flex-direction:column; gap:10px; }
+  .s-fin-wa{ display:flex; align-items:center; justify-content:center; gap:9px; width:100%; box-sizing:border-box;
+    font-family:var(--sans); font-size:.94rem; font-weight:800; letter-spacing:-.005em;
+    background:#1F6E43; color:#FFFDF9; border:0; border-radius:10px; padding:13px 16px; text-decoration:none;
+    box-shadow:0 1px 0 rgba(20,18,13,.08); transition:opacity .15s; }
+  .s-fin-wa:active{ opacity:.88; }
+  [data-tema="oscuro"] .s-fin-wa{ background:#288352; color:#FFFDF9; }
+  .s-fin-next{ display:flex; flex-direction:column; align-items:flex-start; gap:3px; width:100%; box-sizing:border-box;
+    text-align:left; background:var(--paper-2); color:var(--ink); border:1px solid var(--line-strong);
+    border-radius:10px; padding:12px 14px; cursor:pointer; transition:background .15s; }
+  .s-fin-next:hover{ background:var(--paper-3); }
+  .s-fin-next .s-next-k{ font-family:var(--sans); font-size:.7rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--barrio); }
+  [data-tema="oscuro"] .s-fin-next .s-next-k{ color:#7CC89A; }
+  .s-fin-next .s-next-t{ font-family:var(--serif); font-size:.96rem; font-weight:700; line-height:1.28; color:var(--ink);
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  @media (min-width:640px){
+    .s-fin-acts{ display:grid; grid-template-columns:1fr 1.15fr; align-items:stretch; }
+    .s-fin-wa{ height:100%; }
+  }
   .sheet-body .audio-ctrl{ display:inline-flex; gap:8px; margin:0 0 14px; padding:5px 13px 5px 5px; border-radius:999px; max-width:100%; }
   .sheet-body .audio-ctrl .a-play{ width:28px; height:28px; font-size:.7rem; }
   .sheet-body .audio-ctrl .a-mid{ flex:0 1 auto; }
@@ -2382,7 +2402,17 @@
     <a class="accion-btn" id="s-accion" target="_blank" rel="noopener" style="display:none"></a>
     <div class="s-fin">
       <div class="s-fin-fuente"><span id="s-fin-txt"></span><a class="verorig" id="s-orig" target="_blank" rel="noopener">Ver original ↗</a></div>
-      <button class="s-fin-share" id="shareBtnFin" type="button">↗ Compartir esta nota</button>
+      <div class="s-fin-acts">
+        <a class="s-fin-wa" id="waShareBtnFin" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.03c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.42-.13-.97-.31-1.66-.61-2.92-1.26-4.82-4.2-4.97-4.39-.14-.19-1.19-1.58-1.19-3.02 0-1.44.75-2.14 1.02-2.43.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.02.9 2.16.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>
+          <span>Compartir por WhatsApp</span>
+        </a>
+        <button class="s-fin-next" id="nextNotaBtn" type="button">
+          <span class="s-next-k" id="nextNotaK">Siguiente nota →</span>
+          <span class="s-next-t" id="nextNotaT"></span>
+        </button>
+      </div>
+      <button class="s-fin-share sec" id="shareBtnFin" type="button">↗ Compartir placa u otras apps</button>
     </div>
     <div class="rel-block" id="relBlock"></div>
   </div>
@@ -3830,6 +3860,35 @@
     if(urlSegura(n.url_original)){ orig.href = urlSegura(n.url_original); orig.style.display=""; }
     else { orig.style.display="none"; }
 
+    // Botón directo de WhatsApp con link corto /n/<id> (vista previa propia)
+    const waBtn = document.getElementById("waShareBtnFin");
+    if(waBtn){
+      const linkNota = urlDe(n, "n");
+      const msgWa = (n.titulo ? n.titulo + "\n" : "") + linkNota;
+      waBtn.href = "https://wa.me/?text=" + encodeURIComponent(msgWa);
+    }
+
+    // Botón «Siguiente nota →» según el orden de la edición o lista actual
+    const nextBtn = document.getElementById("nextNotaBtn");
+    if(nextBtn){
+      const sig = siguienteNotaDe(n);
+      const kEl = document.getElementById("nextNotaK");
+      const tEl = document.getElementById("nextNotaT");
+      if(sig){
+        nextBtn.dataset.nextId = String(sig.id);
+        if(kEl) kEl.textContent = "Siguiente nota →";
+        if(tEl){
+          const tit = String(sig.titulo || "").trim();
+          tEl.textContent = tit.length > 76 ? tit.slice(0, 75).replace(/\s+\S*$/, "") + "…" : tit;
+        }
+      } else {
+        nextBtn.dataset.nextId = "";
+        const enTodas = typeof pestanaActual === "function" && pestanaActual() === "mas";
+        if(kEl) kEl.textContent = enTodas ? "← Volver a la lista" : "← Volver a la tapa";
+        if(tEl) tEl.textContent = "Ya llegaste a la última nota de esta vista";
+      }
+    }
+
     // relacionadas: reales, misma onda o categoría, sin inventar nada
     const rel = NOTICIAS.filter(x => x.id !== n.id && (x.onda === n.onda || x.categoria === n.categoria)).slice(0,3);
     const relBlock = document.getElementById("relBlock");
@@ -3857,6 +3916,42 @@
   }
   document.getElementById("closeSheet").addEventListener("click", cerrar);
   document.getElementById("backdrop").addEventListener("click", cerrar);
+  function siguienteNotaDe(n){
+    if(!n || !n.id) return null;
+    const actualId = String(n.id);
+    const ids = [];
+    const seen = new Set();
+    const sumar = (id)=>{
+      const s = String(id || "").trim();
+      if(s && !seen.has(s)){ seen.add(s); ids.push(s); }
+    };
+    const enTodas = typeof pestanaActual === "function" && pestanaActual() === "mas";
+    if(enTodas){
+      const tsLista = document.getElementById("tsLista");
+      if(tsLista && !tsLista.hidden){
+        tsLista.querySelectorAll("[data-ts-id]").forEach(el=> sumar(el.getAttribute("data-ts-id")));
+      } else {
+        document.querySelectorAll("#panelMas .article[data-id], #feed .article[data-id]").forEach(el=> sumar(el.getAttribute("data-id")));
+      }
+    } else {
+      document.querySelectorAll("#edicionHoy [data-ed-id]").forEach(el=> sumar(el.getAttribute("data-ed-id")));
+    }
+    if(!ids.length || ids.indexOf(actualId) < 0){
+      (NOTICIAS || []).forEach(x=> sumar(x && x.id));
+    }
+    const i = ids.indexOf(actualId);
+    if(i < 0 || i >= ids.length - 1) return null;
+    const sigId = ids[i + 1];
+    return (NOTICIAS || []).find(x=> String(x.id) === sigId) || null;
+  }
+  const _nextNotaBtn = document.getElementById("nextNotaBtn");
+  if(_nextNotaBtn){
+    _nextNotaBtn.addEventListener("click", ()=>{
+      const id = _nextNotaBtn.dataset.nextId;
+      if(id) abrir(id);
+      else cerrar();
+    });
+  }
 
   // Nombre de la fuente para mostrar ("vía X" → "X").
   function nombreFuente(n){
@@ -4081,7 +4176,9 @@
     // (fonte.city/aviso/<id>, fonte.city/fecha/<id>; la arma api/oficial.js). Los ?c= / ?f= viejos siguen andando.
     if(tipo === "c") return URL_FONTE + "aviso/" + encodeURIComponent(n.id);
     if(tipo === "f") return URL_FONTE + "fecha/" + encodeURIComponent(n.id);
-    return URL_FONTE + "?" + (tipo || "n") + "=" + encodeURIComponent(n.id);
+    // Notas: link corto con vista previa Open Graph propia (api/nota.js → /?n=<id>)
+    if(!tipo || tipo === "n") return "https://www.fonte.city/n/" + encodeURIComponent(n.id);
+    return URL_FONTE + "?" + tipo + "=" + encodeURIComponent(n.id);
   }
 
   // Instagram corta el texto en 2.200 caracteres: si se pasa, se acorta el cuerpo
@@ -8633,7 +8730,7 @@
     return {
       dia, vecino,
       foto: urlSegura(F.foto_url),
-      lbl: vecino ? "📷 Foto de un vecino" : "📷 Quitilipi",
+      lbl: vecino ? "📷 Foto de un vecino" : ("📷 " + (String(F.lugar || "").trim() || "Quitilipi")),
       pie: [cred ? (/^foto\s*:/i.test(cred) ? cred : "Foto: " + cred) : (vecino ? "Foto de un vecino" : ""), dia].filter(Boolean).join(" · "),
       titulo: String(F.titulo || "").trim(),
       historia: String(F.historia || "").trim(),
@@ -8657,7 +8754,7 @@
       + DF_MAST
       + '<div class="df-bar"><span class="pg">pág. 3 de '+T+'</span><span class="tg">La foto que habla</span></div>'
       + '<div class="dfa-k"><span class="df-k">La foto del día</span><span class="dfa-d">'+esc(d.dia)+'</span></div>'
-      + '<div class="dfa-foto"><img src="'+esc(d.foto)+'" alt="" decoding="async"><span class="dfa-lbl">'+d.lbl+'</span>'+(d.pie ? '<span class="df-cred">'+esc(d.pie)+'</span>' : '')+'</div>'
+      + '<div class="dfa-foto"><img src="'+esc(d.foto)+'" alt="" decoding="async"><span class="dfa-lbl">'+esc(d.lbl)+'</span>'+(d.pie ? '<span class="df-cred">'+esc(d.pie)+'</span>' : '')+'</div>'
       + '<h2 class="df-h dfa-h">'+esc(d.titulo)+'</h2>'
       + (d.historia ? '<p class="dfa-hist">'+esc(d.historia)+'</p>' : '')
       + dfFicha(d)
@@ -8669,7 +8766,7 @@
     const d = dfDatos(F);
     return '<section class="ed-pg dk-pg dfd">'
       + '<div class="dfd-top"><div style="flex:1">'+DF_MAST+'</div><div class="dfd-tg">La foto que habla · pág. 3 de '+T+'</div></div>'
-      + '<div class="dfd-grid"><div class="dfd-l"><div class="dfa-foto dfd-foto"><img src="'+esc(d.foto)+'" alt="" decoding="async"><span class="dfa-lbl">'+d.lbl+'</span>'+(d.pie ? '<span class="df-cred">'+esc(d.pie)+'</span>' : '')+'</div></div>'
+      + '<div class="dfd-grid"><div class="dfd-l"><div class="dfa-foto dfd-foto"><img src="'+esc(d.foto)+'" alt="" decoding="async"><span class="dfa-lbl">'+esc(d.lbl)+'</span>'+(d.pie ? '<span class="df-cred">'+esc(d.pie)+'</span>' : '')+'</div></div>'
       + '<div class="dfd-r"><div class="dfa-k"><span class="df-k">La foto del día</span><span class="dfa-d">'+esc(d.dia)+'</span></div>'
       + '<h2 class="df-h">'+esc(d.titulo)+'</h2>'
       + (d.historia ? '<p class="dfd-hist">'+esc(d.historia)+'</p>' : '')

@@ -7262,18 +7262,27 @@
     const box = fdEl("fdNotas");
     if(!box.classList.contains("hide")){ box.classList.add("hide"); return; }
     box.classList.remove("hide");
-    box.innerHTML = '<p class="fd-estado">Buscando notas de Quitilipi con foto…</p>';
+    box.innerHTML = '<p class="fd-estado">Buscando notas recientes con foto…</p>';
     const desde = new Date(Date.now() - 14*86400000).toISOString();
     const { data, error } = await sb.from("noticias").select("id,titulo,resumen_corto,categoria,lugar,fuente_etiqueta,imagen_url,fotos,published_at,onda")
-      .eq("publicada", true).gte("published_at", desde).order("published_at", { ascending:false }).limit(80);
+      .eq("publicada", true).gte("published_at", desde).order("published_at", { ascending:false }).limit(100);
     if(error){ box.innerHTML = '<p class="fd-estado">No se pudieron cargar las notas.</p>'; return; }
+    const sensible = /(detenid|detuv|captura|esposad|aprehendid|arrest|homicid|asesin|femicid|crimen|cad[aá]ver|abus[oa]|violaci|mat[oó] a|baleado|apu[ñn]al|a tiros|disparo|secuestr|muert[oa]s?\b|herid[oa]s|accidente|choque|v[ií]ctima|protest|manifestaci|represi|disturbio|incidentes)/i;
     const grave = /(deten|detien|detuv|esposad|aprehendid|arrest|demor[ao]|homicid|asesin|femicid|cad[aá]ver|abus[oa]|violaci|golpe|mat[oó] a|bale[oó]|apu[ñn]al|a tiros|dispar|secuestr|v[ií]ctima)/i;
-    const lista = (data || []).filter(n => (n.onda === "ciudad" || /quitilipi/i.test(n.lugar || "")) && n.categoria !== "policiales" && !grave.test(n.titulo || "") && fdFotosNota(n).length);
-    if(!lista.length){ box.innerHTML = '<p class="fd-estado">No hay notas recientes de Quitilipi con foto.</p>'; return; }
-    box.innerHTML = lista.slice(0, 20).map(n=>{
+    const secDe = (n)=> n.categoria === "deportes" ? "Deportes"
+      : (n.onda === "barrio" || n.onda === "ciudad") ? "Quitilipi"
+      : n.onda === "region" ? "Chaco"
+      : n.onda === "pais" ? "País"
+      : n.onda === "mundo" ? "Mundo" : "";
+    const lista = (data || []).filter(n => n.categoria !== "policiales" && !sensible.test(n.titulo || "") && !grave.test(n.titulo || "") && fdFotosNota(n).length);
+    if(!lista.length){ box.innerHTML = '<p class="fd-estado">No hay notas recientes con foto.</p>'; return; }
+    box.innerHTML = lista.slice(0, 30).map(n=>{
       const fotos = fdFotosNota(n);
+      const sec = secDe(n);
+      const lug = String(n.lugar || "").trim();
+      const etiqLugar = (lug && lug.toLowerCase() !== sec.toLowerCase()) ? [sec, lug].filter(Boolean).join(" · ") : (lug || sec);
       const f = n.published_at ? new Date(n.published_at).toLocaleDateString("es-AR", { day:"2-digit", month:"2-digit", timeZone:"America/Argentina/Cordoba" }) : "";
-      return '<div class="fd-nota-it" data-fd-nota="'+escA(n.id)+'"><img src="'+escA(fotos[0])+'" alt="" loading="lazy"><div><b>'+escA(n.titulo)+'</b><small>'+escA([f, n.fuente_etiqueta || ""].filter(Boolean).join(" · "))+' · '+fotos.length+(fotos.length === 1 ? " foto" : " fotos")+'</small>'
+      return '<div class="fd-nota-it" data-fd-nota="'+escA(n.id)+'"><img src="'+escA(fotos[0])+'" alt="" loading="lazy"><div><b>'+escA(n.titulo)+'</b><small>'+escA([etiqLugar, f, n.fuente_etiqueta || ""].filter(Boolean).join(" · "))+' · '+fotos.length+(fotos.length === 1 ? " foto" : " fotos")+'</small>'
         + (fotos.length > 1 ? '<div class="fd-fotos-nota hide">'+fotos.map(u=>'<img src="'+escA(u)+'" alt="" loading="lazy" data-fd-nota-foto="'+escA(u)+'">').join("")+'</div>' : '')
         + '</div></div>';
     }).join("");
@@ -7282,7 +7291,7 @@
       fdPonerFoto(url, "noticia", n.id);
       if(!fdEl("fdTitulo").value) fdEl("fdTitulo").value = n.titulo || "";
       if(!fdEl("fdHistoria").value) fdEl("fdHistoria").value = n.resumen_corto || "";
-      if(!fdEl("fdLugar").value) fdEl("fdLugar").value = n.lugar || "Quitilipi";
+      if(!fdEl("fdLugar").value) fdEl("fdLugar").value = n.lugar || secDe(n) || "Quitilipi";
       if(!fdEl("fdCredito").value) fdEl("fdCredito").value = n.fuente_etiqueta || "";
       box.classList.add("hide");
     };

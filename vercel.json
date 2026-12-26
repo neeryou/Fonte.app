@@ -1,7 +1,20 @@
 {
   "rewrites": [
-    { "source": "/aviso/:id", "destination": "/api/oficial?tipo=aviso&id=:id" },
-    { "source": "/fecha/:id", "destination": "/api/oficial?tipo=fecha&id=:id" },
-    { "source": "/v/:codigo", "destination": "/api/oficial?codigo=:codigo" }
+    {
+      "source": "/n/:id",
+      "destination": "/api/nota?id=:id"
+    },
+    {
+      "source": "/aviso/:id",
+      "destination": "/api/oficial?tipo=aviso&id=:id"
+    },
+    {
+      "source": "/fecha/:id",
+      "destination": "/api/oficial?tipo=fecha&id=:id"
+    },
+    {
+      "source": "/v/:codigo",
+      "destination": "/api/oficial?codigo=:codigo"
+    }
   ]
 }
