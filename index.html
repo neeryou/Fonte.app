@@ -2144,6 +2144,66 @@
   #edicionHoy .ed-dk .dk-arrow{ width:48px; height:48px; font-size:1.9rem; } #edicionHoy .ed-dk .dk-arrow.l{ left:18px; } #edicionHoy .ed-dk .dk-arrow.r{ right:18px; }
   #edicionHoy .ed-dk .dk-arrow small{ display:block; }
 }
+
+  /* ===== Interfaz móvil 25/12: tapa respirada, secciones en 1 columna, contratapa sin recorte ===== */
+  @media (max-width:1023px){
+    .ed-pg.tapa .c-fonte,
+    .ed-pg.tapa .c-fecha,
+    .ed-pg.tapa .c-ear.r,
+    .ed-pg.tapa .o1-k{ display:none; }
+    .ed-pg.tapa .c-mast:not(.con-farm) .c-ear[data-ed-farm]{ display:none; }
+    .ed-pg.tapa .c-mast{ display:flex; align-items:baseline; justify-content:flex-start; gap:10px; padding:1px 0 4px; border-bottom:1px solid rgba(28,24,18,.55); }
+    .ed-pg.tapa .c-title{ text-align:left; }
+    .ed-pg.tapa .c-ed{ font-size:.84rem; line-height:1.15; }
+    .ed-pg.tapa .c-mast.con-farm .c-ear[data-ed-farm]{ order:2; margin-left:auto; }
+    .ed-pg.tapa{ padding-top:5px; }
+    .ed-pg.tapa .ed-sm.o1{ padding-top:5px; padding-bottom:2px; }
+    .ed-pg.tapa{ display:flex; flex-direction:column; }
+    .ed-pg.tapa > .tp1{ display:contents; }
+    .ed-pg.tapa .m-cols{ display:contents; }
+    .ed-pg.tapa .m-col1{ display:contents; }
+    .ed-pg.tapa .tp2{ order:4; margin-top:8px; }
+    .ed-pg.tapa .m-col2{ order:5; }
+    .ed-pg.tapa .m-sl{ order:6; }
+    .ed-pg.tapa .m-col1 .m-foto{ width:100%; aspect-ratio:auto; height:104px; min-height:104px; flex:none; margin-top:6px; }
+    .ed-pg.tapa .m-trio .im{ aspect-ratio:auto; height:62px; }
+    .ed-pg.tapa .c-breve{ display:grid; grid-template-columns:58px 1fr; column-gap:8px; align-items:center; padding:5px 0; }
+    .ed-pg.tapa .c-breve.pf .pf-im{ grid-column:1; grid-row:1 / span 2; width:58px; height:46px; aspect-ratio:auto; margin:0; }
+    .ed-pg.tapa .c-breve b{ grid-column:2; }
+    .ed-pg.tapa .c-breve > span:not(.pf-im){ display:none; }
+    .ed-pg.tapa .m-col1 .m-baj{ font-size:14.5px; line-height:1.34; margin-top:8px; }
+    .ed-pg.tapa .m-col2{ padding:10px 0 0; border-top:1px solid var(--line-strong); margin-top:8px; }
+    .ed-pg.tapa .c-epi,
+    .ed-pg.tapa .m-p1{ display:none; }
+    .ed-pg.sc:not(.tapa){ gap:3px; }
+    .ed-pg.sc:not(.tapa) > .m-foto{ aspect-ratio:auto; height:76px; min-height:76px; flex:none; background-position:center 28%; }
+    .ed-pg.sc:not(.tapa) .fi{ margin-top:6px; }
+    .ed-pg .m-p2{ column-count:1; font-size:15px; line-height:1.42; hyphens:manual; }
+    .ed-pg.sc .m-baj{ font-size:15px; line-height:1.36; }
+    .ed-mas{ display:none !important; }
+    @media (max-width:380px), (max-height:820px){
+      .ed-pg.tapa .m-col1 .m-foto{ height:84px; min-height:84px; }
+      .ed-pg.tapa .m-trio .im{ height:54px; }
+      .ed-pg.sc:not(.tapa) > .m-foto{ height:64px; min-height:64px; }
+    }
+  }
+  .ed-pg.dark > .m-foto{
+    background-size:contain; background-repeat:no-repeat; background-position:center;
+    background-color:#14110e; aspect-ratio:16/9; flex:none; max-height:none;
+  }
+  #edicionHoy .ed-dk .dk-dark .dk-hero{
+    background-size:contain; background-repeat:no-repeat; background-position:center; background-color:#14110e;
+  }
+  .ed-pg.tapa .c-mast:not(.con-farm) .c-ear[data-ed-farm]{ display:none; }
+  .dk-mast:not(.con-farm) .dk-ear[data-ed-farm]{ visibility:hidden; }
+  #panelMas #saltoCiudad{ display:none !important; }
+  .article.lead.sf{ display:block; position:relative; padding:2px 0 8px 16px; }
+  .article.lead.sf::before{ content:""; position:absolute; left:0; top:4px; bottom:8px; width:4px; border-radius:2px; background:var(--w, #1e3a8a); }
+  .article.pp-sub.sf{ display:block; position:relative; padding-left:14px; border-left:4px solid var(--w, #1e3a8a); }
+  .article.z-lead.sf .ph-img{ display:none; }
+  .article.mosaic-card.sf{ border-left:4px solid var(--region, #1e3a8a); }
+  .article.mosaic-card.sf .txt{ padding-top:12px; }
+
 </style>
 </head>
 <body class="en-inicio">
@@ -3284,8 +3344,9 @@
     if(!items.length) return "";
     return '<div class="mosaic-grid">' + items.map(n=>{
       const lugar = n.lugar ? esc(n.lugar) : nombreDe(n.onda);
-      return '<a class="article mosaic-card" data-id="'+esc(n.id)+'">'
-        + '<div class="ph-img" style="'+bgDe(n)+'"></div>'
+      const mosSinFoto = typeof edSensible === "function" && edSensible(n);
+      return '<a class="article mosaic-card'+(mosSinFoto?' sf':'')+'" data-id="'+esc(n.id)+'">'
+        + (mosSinFoto ? '' : '<div class="ph-img" style="'+bgDe(n)+'"></div>')
         + '<div class="txt"><span class="kicker"><span class="dot" style="background:'+colorDe(n.onda)+'"></span>'+lugar+'</span><h4 class="h">'+esc(n.titulo)+'</h4></div></a>';
     }).join("") + '</div>';
   }
@@ -3345,6 +3406,7 @@
     opts = opts || {};
     const conCercaTuyo = opts.conCercaTuyo !== false;
     let html = "";
+    ordenadas = edSinRepes(ordenadas, 96);
     const lead = ordenadas[0];
     if(!lead) return html;
     const subLead = ordenadas[1];
@@ -3376,16 +3438,18 @@
 
     html += '<div class="pp-center">';
     const leadLugar = lead.lugar ? esc(lead.lugar) : nombreDe(lead.onda);
-    html += '<a class="article lead" data-id="'+esc(lead.id)+'" style="--w:'+colorDe(lead.onda)+'">'
-      + '<div class="ph-img" style="'+bgDe(lead,true)+'"></div>'
+    const leadSinFoto = typeof edSensible === "function" && edSensible(lead);
+    html += '<a class="article lead'+(leadSinFoto?' sf':'')+'" data-id="'+esc(lead.id)+'" style="--w:'+colorDe(lead.onda)+'">'
+      + (leadSinFoto ? '' : '<div class="ph-img" style="'+bgDe(lead,true)+'"></div>')
       + '<span class="kicker"><span class="dot"></span>'+leadLugar+'</span>'
       + '<h2 class="h">'+esc(lead.titulo)+'</h2>'
       + (lead.resumen_corto?'<p class="dek">'+esc(lead.resumen_corto)+'</p>':'')
       + '<div class="byl">'+(lead.fuente_etiqueta?'<span class="fuente-tag">'+esc(lead.fuente_etiqueta)+'</span>':'')+'<span class="src">'+tiempoDesde(fechaNota(lead))+'</span></div></a>';
     if(subLead){
       const subLugar = subLead.lugar ? esc(subLead.lugar) : nombreDe(subLead.onda);
-      html += '<a class="article pp-sub" data-id="'+esc(subLead.id)+'" style="--w:'+colorDe(subLead.onda)+'">'
-        + '<div class="ph-img sq" style="'+bgDe(subLead)+'"></div>'
+      const subSinFoto = typeof edSensible === "function" && edSensible(subLead);
+      html += '<a class="article pp-sub'+(subSinFoto?' sf':'')+'" data-id="'+esc(subLead.id)+'" style="--w:'+colorDe(subLead.onda)+'">'
+        + (subSinFoto ? '' : '<div class="ph-img sq" style="'+bgDe(subLead)+'"></div>')
         + '<div><span class="kicker"><span class="dot"></span>'+subLugar+'</span>'
         + '<h3 class="h">'+esc(subLead.titulo)+'</h3>'
         + (subLead.resumen_corto?'<p class="dek">'+esc(subLead.resumen_corto)+'</p>':'') + '</div></a>';
@@ -3436,8 +3500,9 @@
       const zFav = favoritos.includes(zLead.categoria) ? '<span class="why int">★ '+(CAT_NOMBRE[zLead.categoria]||"")+'</span>' : '';
       const zColor = CAT_COLOR[zLead.categoria] || "#8B8271";
       const zCatTag = (!favoritos.includes(zLead.categoria) && zLead.categoria) ? '<span class="ctag" style="--ac:'+zColor+'">'+(CAT_NOMBRE[zLead.categoria]||zLead.categoria)+'</span>' : '';
-      html += '<a class="article z-lead" data-id="'+esc(zLead.id)+'">'
-        + '<div class="ph-img" style="'+bgDe(zLead)+'"></div>'
+      const zSinFoto = typeof edSensible === "function" && edSensible(zLead);
+      html += '<a class="article z-lead'+(zSinFoto?' sf':'')+'" data-id="'+esc(zLead.id)+'">'
+        + (zSinFoto ? '' : '<div class="ph-img" style="'+bgDe(zLead)+'"></div>')
         + '<h3 class="h">'+esc(zLead.titulo)+'</h3>'
         + (zLead.resumen_corto?'<p class="dek">'+esc(zLead.resumen_corto)+'</p>':'')
         + '<div class="byl">'+zFav+zCatTag+(zLead.fuente_etiqueta?'<span class="fuente-tag">'+esc(zLead.fuente_etiqueta)+'</span>':'')+'<span class="src">'+tiempoDesde(fechaNota(zLead))+'</span></div></a>';
@@ -3480,7 +3545,7 @@
             + '</a>';
         } else if(puedeEsp && destacada){
           especial = '<a class="article li feat" data-id="'+esc(n.id)+'" style="--ac:'+color+'">'
-            + '<div class="ph-img" style="'+bgDe(n)+'"></div>'
+            + ((typeof edSensible === "function" && edSensible(n)) ? '' : '<div class="ph-img" style="'+bgDe(n)+'"></div>')
             + '<h4 class="h">'+esc(n.titulo)+'</h4>'
             + (n.resumen_corto?'<p class="dek" style="font-size:.82rem;margin-top:4px">'+esc(n.resumen_corto)+'</p>':'')
             + '<div class="meta-row">'+catTag+fav+'<span class="src">'+lugar+'</span><span class="src">'+tiempo+'</span></div></a>';
@@ -7460,6 +7525,7 @@
   // miniatura chica para el riel y la lista de zona — vacío si la nota no tiene foto
   // (en ese caso el ítem se queda como texto plano, sin ningún hueco ni relleno)
   function miniFoto(n, tam){
+    if(typeof edSensible === "function" && edSensible(n)) return "";
     const fotos = fotosDe(n);
     if(!fotos.length) return "";
     const extra = fotos.length > 1 ? '<span class="pf">📷 '+fotos.length+'</span>' : '';
@@ -8409,6 +8475,52 @@
     return { ms: dia0 - 5*3600000, tipo:"noche", etiqueta:"Edición de la noche · 19:00", proxima:"Próxima edición 7:00", proximaMs: dia0 + 7*3600000 };
   }
 
+
+  function edNormHist(t){
+    return normalizar(t).replace(/ex[\s-]+pareja/g, "expareja").replace(/[^a-z0-9ñ ]+/g, " ");
+  }
+  function edTokHist(t){
+    return edNormHist(t).split(/\s+/).filter(w => w.length > 2 && !ED_VACIAS.has(w));
+  }
+  function edTokMatch(a, b){
+    if(a === b) return true;
+    if(Math.min(a.length, b.length) < 5) return false;
+    return a.slice(0, 5) === b.slice(0, 5);
+  }
+  function edMismaHistoria(a, b){
+    if(!a || !b) return false;
+    if(String(a.id) === String(b.id)) return true;
+    const ta = a.__tk || edTokens(a.titulo), tb = b.__tk || edTokens(b.titulo);
+    if(edParecidas(ta, tb)) return true;
+    const pa = a.__pr || edPropios(a.titulo), pb = b.__pr || edPropios(b.titulo);
+    if(edComun(pa, pb) >= 2) return true;
+    const A = edTokHist(a.titulo), B = edTokHist(b.titulo);
+    let c = 0; const used = new Set();
+    A.forEach(x=>{
+      const j = B.findIndex((y, i)=> !used.has(i) && edTokMatch(x, y));
+      if(j >= 0){ used.add(j); c++; }
+    });
+    const ratio = c / Math.max(1, Math.min(A.length, B.length));
+    if(c >= 3 && ratio >= 0.48) return true;
+    const na = edNormHist(a.titulo), nb = edNormHist(b.titulo);
+    const pago = /(abon|sald|pago|vencim|millon|cuota)/;
+    if(/\bfmi\b/.test(na) && /\bfmi\b/.test(nb) && pago.test(na) && pago.test(nb)) return true;
+    return false;
+  }
+  function edSinRepes(lista, ventanaH){
+    const out = [];
+    (lista || []).forEach(n=>{
+      if(!n) return;
+      const dup = out.some(u => {
+        if(!edMismaHistoria(u, n)) return false;
+        if(!ventanaH) return true;
+        return Math.abs(msNota(u) - msNota(n)) <= ventanaH * 3600000;
+      });
+      if(!dup) out.push(n);
+    });
+    return out;
+  }
+
   function edArmar(){
     const ahora = ahoraServidor();
     const corte = edCorte(ahora);
@@ -8431,7 +8543,7 @@
     ED_FOTO_REP = {};
     todas.forEach(n=>{ n.__tk = edTokens(n.titulo); n.__pr = edPropios(n.titulo); const u = edUrlFoto(n); if(u) ED_FOTO_REP[u] = (ED_FOTO_REP[u]||0) + 1; });
     const usadas = [];
-    const misma = (a, b)=> String(a.id) === String(b.id) || edParecidas(a.__tk, b.__tk) || edComun(a.__pr, b.__pr) >= 2;
+    const misma = (a, b)=> edMismaHistoria(a, b);
     let tapaPr = new Set();
     const libre = (n)=>{
       if(usadas.some(u => misma(u, n))) return false;
@@ -8614,7 +8726,8 @@
     // ---- 1 Tapa (primera pantalla = papel; abajo, más portada) ----
     const x = E.tapa;
     let farmV = "Cargando…";
-    if(FARM && FARM.ahora && FARM.ahora.length) farmV = FARM.ahora.map(f=> f.farmacia).filter(Boolean).slice(0,2).join(" + ");
+    const farmActiva = !!(FARM && FARM.ahora && FARM.ahora.length);
+    if(farmActiva) farmV = FARM.ahora.map(f=> f.farmacia).filter(Boolean).slice(0,2).join(" + ");
     else if(FARM && FARM.ok) farmV = "Sin turno cargado ahora";
     let climaB = "Clima", climaS = "";
     const dd = (CLIMA && CLIMA.daily) || null, cc = (CLIMA && CLIMA.current) || null;
@@ -8629,7 +8742,7 @@
     const sumario = '<nav class="ed-sm o1" aria-label="En esta edición"><div class="o1-k"><span>Secciones de hoy</span><span>deslizá ›</span></div><div class="o1-row"><a data-ed-pag="0" class="on" aria-current="page">Tapa</a>'+sumSecs.map(s=>'<a data-ed-pag="'+s[2]+'" style="--w:'+s[1]+'">'+s[0]+' <i>'+(s[2]+1)+'</i></a>').join("")+'</div></nav>';
     const trio = E.tpTrio.length ? '<div class="m-brs"><div class="m-brs-k">Más en portada</div><div class="m-trio">'+E.tpTrio.map(n=>'<a data-ed-id="'+esc(n.id)+'"><span class="im" data-ed-foto="'+esc(n.id)+'" style="'+edBg(n)+'"></span>'+edKTrio(n)+'<h4>'+esc(n.titulo)+'</h4></a>').join("")+'</div></div>' : "";
     pages.push({ sec:"Tapa", h:'<section class="ed-pg tapa sc"><div class="tp1">'
-      + '<div class="c-mast"><button type="button" class="c-ear" data-ed-farm="1"><b>💊 Farmacia</b><span>'+esc(farmV)+'</span></button><div class="c-title"><div class="c-fonte">FONTE</div><div class="c-ed">'+esc(corte.etiqueta)+'</div></div><button type="button" class="c-ear r" data-ed-clima="1"><b>'+esc(climaB)+'</b><span>'+esc(climaS)+'</span></button></div>'
+      + '<div class="c-mast'+(farmActiva?' con-farm':'')+'"><button type="button" class="c-ear" data-ed-farm="1"><b>💊 Farmacia</b><span>'+esc(farmV)+'</span></button><div class="c-title"><div class="c-fonte">FONTE</div><div class="c-ed">'+esc(corte.etiqueta)+'</div></div><button type="button" class="c-ear r" data-ed-clima="1"><b>'+esc(climaB)+'</b><span>'+esc(climaS)+'</span></button></div>'
       + '<div class="c-fecha"><span>Quitilipi, '+esc(fecha)+' de '+p0.y+'</span><span>Pág. 1 de '+T+'</span></div>'
       + sumario
       + '<div class="c-volanta"><span class="a-pill">Tapa</span>'+edK(x)+'</div>' + titu(x, "m-tit")
@@ -8683,7 +8796,7 @@
     const notasN = E.usadas.filter(Boolean).length;
     const waTxt = "Edición del día de Fonte (" + fecha + "): " + x.titulo + "\nhttps://www.fonte.city";
     pages.push({ sec:"Ya estás al día", h:'<section class="ed-pg fin"><div class="m-rule"></div><div class="ck">✓</div><h2>Ya estás al día</h2><p class="ed">Edición del '+esc(fecha)+'</p>'
-      + '<div class="meta">'+notasN+' notas · '+T+' páginas'+(ap ? ' · '+Math.min(3, E.aps.length)+' reporte'+(Math.min(3, E.aps.length) > 1 ? 's' : '')+' de vecinos' : '')+' · actualizada '+edHora(ahora)+'</div>'
+      + '<div class="meta">'+notasN+' notas · '+T+' páginas'+(ap ? ' · '+Math.min(3, E.aps.length)+' reporte'+(Math.min(3, E.aps.length) > 1 ? 's' : '')+' de vecinos' : '')+' · '+esc(corte.etiqueta)+'</div>'
       + '<a class="wa" href="https://wa.me/?text='+encodeURIComponent(waTxt)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.4z"/></svg>Compartir por WhatsApp</a>'
  + '<button type="button" class="todas" data-ed-todas="1">Ver todas las noticias'+(sem ? ' ('+sem+')' : '')+' ›</button>'
       + '<button type="button" class="again" data-ed-pag="0">↺ Volver a la tapa</button><div class="sig">Se abre «Todas», con todas las noticias y sus formatos.</div></section>' });
@@ -8714,7 +8827,7 @@
         + fichas(x, "var(--terracota)") + (E.tpBreves.length ? '<div class="dk-k" style="margin-top:14px">Más en pocas líneas</div>' + E.tpBreves.map(pl).join("") : "");
       const trioD = E.tpTrio.length ? '<div class="dk-k" style="margin-top:8px">Más en portada</div><div class="dk-trio">'+E.tpTrio.map(n=>'<div data-ed-id="'+esc(n.id)+'">'+ph(n, "")+edKTrio(n)+'<h4>'+esc(n.titulo)+'</h4></div>').join("")+'</div>' : "";
       pages.push({ sec:"Tapa", h:'<section class="ed-pg dk-pg tapa">'
-        + '<div class="dk-mast"><button type="button" class="dk-ear" data-ed-farm="1"><b>💊 Farmacia</b>'+esc(farmV)+'</button><div class="dk-title"><div class="dk-fonte">FONTE</div><div class="dk-ed">'+esc(corte.etiqueta)+'</div></div><button type="button" class="dk-ear r" data-ed-clima="1"><b>'+esc(climaB)+'</b>'+esc(climaS || "Quitilipi")+'</button></div>'
+        + '<div class="dk-mast'+(farmActiva?' con-farm':'')+'"><button type="button" class="dk-ear" data-ed-farm="1"><b>💊 Farmacia</b>'+esc(farmV)+'</button><div class="dk-title"><div class="dk-fonte">FONTE</div><div class="dk-ed">'+esc(corte.etiqueta)+'</div></div><button type="button" class="dk-ear r" data-ed-clima="1"><b>'+esc(climaB)+'</b>'+esc(climaS || "Quitilipi")+'</button></div>'
         + '<div class="dk-fecha"><span>Quitilipi, '+esc(fecha)+' de '+p0.y+'</span><span>Pág. 1 de '+T+'</span></div>'
         + '<div class="dk-tapa"><div class="dk-main"><div class="dk-vol"><span class="a-pill">Tapa</span>'+edK(x)+'</div>'+ti(x, "dk-tit")
         + (edConFoto(x) ? '<div style="margin-top:12px">'+ph(x, "dk-hero")+'<div class="dk-epi">'+esc(edFuente(x))+' · '+esc(edCuando(msNota(x)))+'</div></div>' : edBy(x))
@@ -8757,7 +8870,7 @@
         + '</div></section>' });
       // 8 Ya estás al día
       pages.push({ sec:"Ya estás al día", h:'<section class="ed-pg dk-pg"><div class="dk-fin"><div class="ck">✓</div><h2>Ya estás al día</h2><p class="ed">Edición del '+esc(fecha)+'</p>'
-        + '<div class="meta">'+notasN+' notas · '+T+' páginas'+(ap ? ' · '+Math.min(3, E.aps.length)+' reporte'+(Math.min(3, E.aps.length) > 1 ? 's' : '')+' de vecinos' : '')+' · actualizada '+edHora(ahora)+'</div>'
+        + '<div class="meta">'+notasN+' notas · '+T+' páginas'+(ap ? ' · '+Math.min(3, E.aps.length)+' reporte'+(Math.min(3, E.aps.length) > 1 ? 's' : '')+' de vecinos' : '')+' · '+esc(corte.etiqueta)+'</div>'
         + '<div class="btns"><a class="wa" href="https://wa.me/?text='+encodeURIComponent(waTxt)+'" target="_blank" rel="noopener">Compartir por WhatsApp</a><button type="button" class="td" data-ed-todas="1">Ver todas las noticias'+(sem ? ' ('+sem+')' : '')+' ›</button></div>'
         + '<button type="button" class="again" data-ed-pag="0">↺ Volver a la tapa · <span class="dk-kbd">←</span></button></div></section>' });
       const sm = document.getElementById("dkSum");
@@ -8860,10 +8973,12 @@
       }
       const els = Array.from(box.querySelectorAll("[data-fit]")).sort((a,b)=> (+b.dataset.fit) - (+a.dataset.fit));
       els.forEach(e=>{ e.textContent = e.dataset.full; });
+      const movilTapa = box.classList.contains("tp1") && !edDk();
       box.querySelectorAll("[style*='display: none']").forEach(o=>{ o.style.display = ""; });
       const sobra = ()=> objetivo ? box.offsetHeight > objetivo + 1 : box.scrollHeight > box.clientHeight + 1;
       if(!box.classList.contains("tp1") && pg.classList.contains("sc")) return;
       for(const e of els){
+        if(movilTapa && e.classList.contains("m-baj")) continue;
         if(!sobra()) break;
         const ws = e.dataset.full.split(/\s+/), min = +e.dataset.min || 8;
         let lo = min, hi = ws.length;
@@ -8876,7 +8991,7 @@
       const ocultables = box.classList.contains("tp1")
         ? Array.from(box.querySelectorAll(".m-p1, .c-epi")).concat(Array.from(box.querySelectorAll(".c-breve")).reverse())
         : [];
-      for(const o of ocultables){ if(!sobra()) break; o.style.display = "none"; }
+      for(const o of ocultables){ if(movilTapa) break; if(!sobra()) break; o.style.display = "none"; }
       if(pg.classList.contains("sc")) edHintMas(pg);
     });
   }
