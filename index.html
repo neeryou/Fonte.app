@@ -3324,7 +3324,7 @@
     try{
       const hdr = { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY };
       const url = SUPABASE_URL + "/rest/v1/noticias"
-        + "?select=" + COLS_LISTA + "&publicada=eq.true&order=created_at.desc&limit=90";
+        + "?select=" + COLS_LISTA + "&publicada=eq.true&order=created_at.desc&limit=140";
       // Las locales van aparte: con ~30 notas por día de país/mundo/región, entre las últimas 90
       // entraban solo ~2,5 días de Quitilipi (unas 12 notas).
       const urlLoc = SUPABASE_URL + "/rest/v1/noticias"
@@ -8691,14 +8691,16 @@
     const tomarQ = (lista, k, cond)=>{ const out = []; for(const n of lista){ if(out.length >= k) break; if(libreQ(n) && (!cond || cond(n))){ out.push(n); enQ.add(String(n.id)); if(!usadas.includes(n)) usar(n); } } return out; };
     const qA = marcarQ(primeraQ(loc, n => qOk(n) && n.resumen_corto) || primeraQ(loc, n => qOk(n)) || primeraQ(loc));
     const qPar = tomarQ(loc, 2, qOk);
-    const qFil = tomarQ(loc, 3);
+    // 27/12: cada sección muestra 10 a 12 notas (1 principal + 2 «Más de…» + hasta 9 en la lista compacta)
+    const ED_COMPACTA = 9;
+    const qFil = tomarQ(loc, ED_COMPACTA);
     const rg = zona("region"), pa = zona("pais"), mu = zona("mundo");
     const chA = abre(rg), paA = abre(pa), deA = abre(dep), muA = abre(mu);
     const par = (lista)=> tomar(lista, 2, n => qOk(n) && dentro(n, 96));
-    const chPar = par(rg), chFil = tomar(rg, 3);
-    const paPar = par(pa), paB = tomar(pa, 4, n => dentro(n, 48));
-    const dePar = par(dep), deFil = tomar(dep, 3, n => dentro(n, 96));
-    const muPar = par(mu), muB = tomar(mu, 4, n => dentro(n, 48));
+    const chPar = par(rg), chFil = tomar(rg, ED_COMPACTA);
+    const paPar = par(pa), paB = tomar(pa, ED_COMPACTA, n => dentro(n, 96));
+    const dePar = par(dep), deFil = tomar(dep, ED_COMPACTA, n => dentro(n, 168));
+    const muPar = par(mu), muB = tomar(mu, ED_COMPACTA, n => dentro(n, 96));
     // Tapa: las más nuevas que quedaron libres
     const tpTrio = tomar(todas, 3, n => qOk(n) && dentro(n, 48));
     const tpBreves = tomar(todas, 4, n => dentro(n, 48));
