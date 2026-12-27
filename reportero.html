@@ -913,6 +913,7 @@
           <div class="fd-mini">
             <button type="button" class="srcchip" id="fdElegirNotaBtn">Elegir de una nota</button>
             <button type="button" class="srcchip" id="fdSubirFotoBtn">Subir foto</button>
+            <button type="button" class="srcchip" id="fdVincularNotaBtn">Vincular nota original</button>
           </div>
           <input type="file" id="fdArchivo" accept="image/*" class="hide">
           <div class="fd-estado" id="fdFotoEstado"></div>
@@ -7124,7 +7125,8 @@
   }
   function fdOrigenTexto(){
     const t = fdEl("fdOrigenTipo").value, id = fdEl("fdId").value;
-    const o = t === "aporte" ? "Foto de un reporte de vecino" : (t === "noticia" ? "Foto de una nota de Fonte" : "Foto subida");
+    const oid = fdEl("fdOrigenId").value;
+    const o = t === "aporte" ? "Foto de un reporte de vecino" : (t === "noticia" ? ("Vinculada a una nota de Fonte" + (oid ? " (al tocarla en De Fonte se abre esa nota)" : " · falta elegir la nota")) : "Foto subida · sin nota vinculada (usá «Vincular nota original» para que al tocarla se abra la nota)");
     fdEl("fdOrigenTxt").textContent = o + (id ? " · editando una foto ya guardada" : "");
   }
   function fdLimpiar(mantenerFecha){
@@ -7258,14 +7260,16 @@
     if(!fdEl("fdFecha").value) fdEl("fdFecha").value = fdHoy();
     fdCargarLista();
   }
-  async function fdAbrirNotas(){
+  let FD_SOLO_VINCULO = false;
+  async function fdAbrirNotas(soloVinculo){
     const box = fdEl("fdNotas");
-    if(!box.classList.contains("hide")){ box.classList.add("hide"); return; }
+    if(!box.classList.contains("hide") && FD_SOLO_VINCULO === !!soloVinculo){ box.classList.add("hide"); FD_SOLO_VINCULO = false; return; }
+    FD_SOLO_VINCULO = !!soloVinculo;
     box.classList.remove("hide");
     box.innerHTML = '<p class="fd-estado">Buscando notas recientes con foto…</p>';
     const desde = new Date(Date.now() - 14*86400000).toISOString();
-    const { data, error } = await sb.from("noticias").select("id,titulo,resumen_corto,categoria,lugar,fuente_etiqueta,imagen_url,fotos,published_at,onda")
-      .eq("publicada", true).gte("published_at", desde).order("published_at", { ascending:false }).limit(100);
+    const { data, error } = await sb.from("noticias").select("id,titulo,resumen_corto,categoria,lugar,fuente_etiqueta,imagen_url,fotos,published_at,created_at,onda")
+      .eq("publicada", true).gte("created_at", desde).order("created_at", { ascending:false }).limit(200);
     if(error){ box.innerHTML = '<p class="fd-estado">No se pudieron cargar las notas.</p>'; return; }
     const sensible = /(detenid|detuv|captura|esposad|aprehendid|arrest|homicid|asesin|femicid|crimen|cad[aá]ver|abus[oa]|violaci|mat[oó] a|baleado|apu[ñn]al|a tiros|disparo|secuestr|muert[oa]s?\b|herid[oa]s|accidente|choque|v[ií]ctima|protest|manifestaci|represi|disturbio|incidentes)/i;
     const grave = /(deten|detien|detuv|esposad|aprehendid|arrest|demor[ao]|homicid|asesin|femicid|cad[aá]ver|abus[oa]|violaci|golpe|mat[oó] a|bale[oó]|apu[ñn]al|a tiros|dispar|secuestr|v[ií]ctima)/i;
@@ -7281,12 +7285,23 @@
       const sec = secDe(n);
       const lug = String(n.lugar || "").trim();
       const etiqLugar = (lug && lug.toLowerCase() !== sec.toLowerCase()) ? [sec, lug].filter(Boolean).join(" · ") : (lug || sec);
-      const f = n.published_at ? new Date(n.published_at).toLocaleDateString("es-AR", { day:"2-digit", month:"2-digit", timeZone:"America/Argentina/Cordoba" }) : "";
+      const fRef = n.published_at || n.created_at;
+      const f = fRef ? new Date(fRef).toLocaleDateString("es-AR", { day:"2-digit", month:"2-digit", timeZone:"America/Argentina/Cordoba" }) : "";
       return '<div class="fd-nota-it" data-fd-nota="'+escA(n.id)+'"><img src="'+escA(fotos[0])+'" alt="" loading="lazy"><div><b>'+escA(n.titulo)+'</b><small>'+escA([etiqLugar, f, n.fuente_etiqueta || ""].filter(Boolean).join(" · "))+' · '+fotos.length+(fotos.length === 1 ? " foto" : " fotos")+'</small>'
         + (fotos.length > 1 ? '<div class="fd-fotos-nota hide">'+fotos.map(u=>'<img src="'+escA(u)+'" alt="" loading="lazy" data-fd-nota-foto="'+escA(u)+'">').join("")+'</div>' : '')
         + '</div></div>';
     }).join("");
     const elegir = (n, url)=>{
+      if(FD_SOLO_VINCULO){
+        // solo vincula la nota original: no cambia la foto, el título ni el texto ya cargados, ni el borrador que se está editando
+        fdEl("fdOrigenTipo").value = "noticia";
+        fdEl("fdOrigenId").value = n.id;
+        fdOrigenTexto();
+        fdEl("fdOrigenTxt").textContent = "Vinculada a la nota: " + (n.titulo || "");
+        FD_SOLO_VINCULO = false;
+        box.classList.add("hide");
+        return;
+      }
       fdEl("fdId").value = "";
       fdPonerFoto(url, "noticia", n.id);
       if(!fdEl("fdTitulo").value) fdEl("fdTitulo").value = n.titulo || "";
@@ -7321,7 +7336,8 @@
   }
   (function fdInit(){
     if(!fdEl("fdForm")) return;
-    fdEl("fdElegirNotaBtn").addEventListener("click", fdAbrirNotas);
+    fdEl("fdElegirNotaBtn").addEventListener("click", ()=> fdAbrirNotas(false));
+    if(fdEl("fdVincularNotaBtn")) fdEl("fdVincularNotaBtn").addEventListener("click", ()=> fdAbrirNotas(true));
     fdEl("fdSubirFotoBtn").addEventListener("click", ()=> fdEl("fdArchivo").click());
     fdEl("fdArchivo").addEventListener("change", async (e)=>{
       const file = e.target.files && e.target.files[0]; if(!file) return;
@@ -7334,7 +7350,10 @@
         if(error) throw error;
         const { data } = sb.storage.from("notas-fotos").getPublicUrl(nombre);
         if(!data || !data.publicUrl) throw new Error("sin url pública");
-        fdPonerFoto(data.publicUrl, "subida", "");
+        // 27/12: si ya había una nota original vinculada, subir otra foto no la desvincula
+        const vincTipo = fdEl("fdOrigenTipo").value, vincId = fdEl("fdOrigenId").value;
+        if(vincTipo === "noticia" && vincId) fdPonerFoto(data.publicUrl, "noticia", vincId);
+        else fdPonerFoto(data.publicUrl, "subida", "");
         est.textContent = "Foto subida ✓";
       }catch(err){ est.textContent = "No se pudo subir la foto: " + ((err && err.message) || err); }
       e.target.value = "";

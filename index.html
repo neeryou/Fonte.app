@@ -1938,6 +1938,9 @@
   .ed-car{ touch-action:auto; }
   .ed-pg.sc{ overflow-x:hidden; overflow-y:auto; overscroll-behavior-y:contain; -webkit-overflow-scrolling:touch; scrollbar-width:none; touch-action:pan-x pan-y; }
   .ed-pg.sc::-webkit-scrollbar{ display:none; }
+  #edicionHoy [data-df-nota]{ cursor:pointer; }
+  #edicionHoy .df-leer{ display:inline-flex; align-items:center; margin:10px 0 2px; padding:8px 14px; border:1px solid var(--line-strong); border-radius:999px; background:transparent; color:var(--ink); font-family:var(--sans); font-size:.78rem; font-weight:800; cursor:pointer; }
+  #edicionHoy .ed-pg .a-k, #edicionHoy .ed-pg .a-by, #edicionHoy .ed-pg .c-epi, #edicionHoy .ed-pg .dk-epi, #edicionHoy .ed-pg .m-baj, #edicionHoy .ed-pg .m-p1, #edicionHoy .ed-pg .m-p2, #edicionHoy .ed-pg .dk-baj, #edicionHoy .ed-pg .dk-txt{ cursor:pointer; }
   .ed-pg.sc > .m-foto{ flex:none; aspect-ratio:16/9; min-height:0; max-height:none; }
   .ed-pg.tapa.sc{ gap:10px; }
   .tp1{ display:flex; flex-direction:column; gap:6px; flex:none; }
@@ -8649,6 +8652,7 @@
       return true;
     };
     const usar = (n)=>{ if(n) usadas.push(n); return n; };
+    const marcarQ = (n)=>{ if(n){ enQ.add(String(n.id)); if(!usadas.includes(n)) usadas.push(n); } return n; };
     const esLocal = (n)=> ONDAS_LOCALES.has(n.onda);
     const dentro = (n, h)=> ref - msNota(n) <= h*3600000;
     const qOk = (n)=> edConFoto(n);
@@ -8678,9 +8682,16 @@
     const abre = (lista)=> usar(primera(lista, n => dentro(n, 36) && qOk(n) && n.resumen_corto && distinta(n)) || primera(lista, n => dentro(n, 36) && qOk(n) && n.resumen_corto) || primera(lista, n => n.resumen_corto) || primera(lista));
     // Quitilipi: abre la más nueva CON foto válida que no sea policial ni sensible; las policiales van abajo, en fila y sin foto
     const loc = todas.filter(esLocal);
-    const qA = usar(primera(loc, n => qOk(n) && n.resumen_corto) || primera(loc, n => qOk(n)) || primera(loc));
-    const qPar = tomar(loc, 2, qOk);
-    const qFil = tomar(loc, 3);
+    // 27/12: si la Tapa abre con una nota de Quitilipi, esa nota también encabeza la página Quitilipi
+    // (antes quedaba «usada» y la página Quitilipi arrancaba con notas de días anteriores).
+    const tapaLoc = (tapa && esLocal(tapa)) ? tapa : null;
+    const enQ = new Set();
+    const libreQ = (n)=> !enQ.has(String(n.id)) && (libre(n) || (!!tapaLoc && String(n.id) === String(tapaLoc.id)));
+    const primeraQ = (lista, cond)=> lista.find(n => libreQ(n) && (!cond || cond(n)));
+    const tomarQ = (lista, k, cond)=>{ const out = []; for(const n of lista){ if(out.length >= k) break; if(libreQ(n) && (!cond || cond(n))){ out.push(n); enQ.add(String(n.id)); if(!usadas.includes(n)) usar(n); } } return out; };
+    const qA = marcarQ(primeraQ(loc, n => qOk(n) && n.resumen_corto) || primeraQ(loc, n => qOk(n)) || primeraQ(loc));
+    const qPar = tomarQ(loc, 2, qOk);
+    const qFil = tomarQ(loc, 3);
     const rg = zona("region"), pa = zona("pais"), mu = zona("mundo");
     const chA = abre(rg), paA = abre(pa), deA = abre(dep), muA = abre(mu);
     const par = (lista)=> tomar(lista, 2, n => qOk(n) && dentro(n, 96));
@@ -8712,7 +8723,7 @@
     const hoy = dfHoyIso();
     let fila = null;
     try{
-      const r = await fetch(SUPABASE_URL + "/rest/v1/fotos_del_dia?select=id,fecha,estado,foto_url,titulo,historia,lugar,credito,origen_tipo&estado=eq.publicada&fecha=eq." + hoy + "&limit=1",
+      const r = await fetch(SUPABASE_URL + "/rest/v1/fotos_del_dia?select=id,fecha,estado,foto_url,titulo,historia,lugar,credito,origen_tipo,origen_id&estado=eq.publicada&fecha=eq." + hoy + "&limit=1",
         { headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY } });
       const filas = r.ok ? await r.json() : [];
       fila = (Array.isArray(filas) && filas[0]) ? filas[0] : null;
@@ -8735,8 +8746,20 @@
       titulo: String(F.titulo || "").trim(),
       historia: String(F.historia || "").trim(),
       lugar: String(F.lugar || "").trim(),
-      fuente: cred || (vecino ? "Un vecino de Quitilipi" : "Fonte")
+      fuente: cred || (vecino ? "Un vecino de Quitilipi" : "Fonte"),
+      notaId: (F.origen_tipo === "noticia" && F.origen_id && /^[0-9a-f-]{36}$/i.test(String(F.origen_id).trim())) ? String(F.origen_id).trim() : ""
     };
+  }
+  // 27/12: si la foto del día viene de una nota, tocarla (o «Leer la nota completa ›») abre esa nota
+  function dfNotaAttr(d){ return d.notaId ? ' data-df-nota="'+esc(d.notaId)+'" role="link" tabindex="0" title="Leer la nota completa"' : ''; }
+  function dfLeer(d){ return d.notaId ? '<button type="button" class="df-leer" data-df-nota="'+esc(d.notaId)+'">Leer la nota completa ›</button>' : ''; }
+  async function dfAbrirNota(id){
+    if(!id) return;
+    if(!(NOTICIAS || []).some(x=>String(x.id)===String(id))){
+      try{ await traerNotaPorId(id); }catch(e){}
+    }
+    if((NOTICIAS || []).some(x=>String(x.id)===String(id))) abrir(id);
+    else if(typeof toastFonte === "function") toastFonte("Esta nota ya no está disponible");
   }
   function dfFicha(d){
     return '<div class="dfa-ficha">'
@@ -8754,9 +8777,10 @@
       + DF_MAST
       + '<div class="df-bar"><span class="pg">pág. 3 de '+T+'</span><span class="tg">La foto que habla</span></div>'
       + '<div class="dfa-k"><span class="df-k">La foto del día</span><span class="dfa-d">'+esc(d.dia)+'</span></div>'
-      + '<div class="dfa-foto"><img src="'+esc(d.foto)+'" alt="" decoding="async"><span class="dfa-lbl">'+esc(d.lbl)+'</span>'+(d.pie ? '<span class="df-cred">'+esc(d.pie)+'</span>' : '')+'</div>'
-      + '<h2 class="df-h dfa-h">'+esc(d.titulo)+'</h2>'
-      + (d.historia ? '<p class="dfa-hist">'+esc(d.historia)+'</p>' : '')
+      + '<div class="dfa-foto"'+dfNotaAttr(d)+'><img src="'+esc(d.foto)+'" alt="" decoding="async"><span class="dfa-lbl">'+esc(d.lbl)+'</span>'+(d.pie ? '<span class="df-cred">'+esc(d.pie)+'</span>' : '')+'</div>'
+      + '<h2 class="df-h dfa-h"'+dfNotaAttr(d)+'>'+esc(d.titulo)+'</h2>'
+      + (d.historia ? '<p class="dfa-hist"'+dfNotaAttr(d)+'>'+esc(d.historia)+'</p>' : '')
+      + dfLeer(d)
       + dfFicha(d)
       + DF_CIERRE
       + '<div class="ed-mas"><span>⌄ Hay más abajo</span></div></section>';
@@ -8766,10 +8790,11 @@
     const d = dfDatos(F);
     return '<section class="ed-pg dk-pg dfd">'
       + '<div class="dfd-top"><div style="flex:1">'+DF_MAST+'</div><div class="dfd-tg">La foto que habla · pág. 3 de '+T+'</div></div>'
-      + '<div class="dfd-grid"><div class="dfd-l"><div class="dfa-foto dfd-foto"><img src="'+esc(d.foto)+'" alt="" decoding="async"><span class="dfa-lbl">'+esc(d.lbl)+'</span>'+(d.pie ? '<span class="df-cred">'+esc(d.pie)+'</span>' : '')+'</div></div>'
+      + '<div class="dfd-grid"><div class="dfd-l"><div class="dfa-foto dfd-foto"'+dfNotaAttr(d)+'><img src="'+esc(d.foto)+'" alt="" decoding="async"><span class="dfa-lbl">'+esc(d.lbl)+'</span>'+(d.pie ? '<span class="df-cred">'+esc(d.pie)+'</span>' : '')+'</div></div>'
       + '<div class="dfd-r"><div class="dfa-k"><span class="df-k">La foto del día</span><span class="dfa-d">'+esc(d.dia)+'</span></div>'
-      + '<h2 class="df-h">'+esc(d.titulo)+'</h2>'
-      + (d.historia ? '<p class="dfd-hist">'+esc(d.historia)+'</p>' : '')
+      + '<h2 class="df-h"'+dfNotaAttr(d)+'>'+esc(d.titulo)+'</h2>'
+      + (d.historia ? '<p class="dfd-hist"'+dfNotaAttr(d)+'>'+esc(d.historia)+'</p>' : '')
+      + dfLeer(d)
       + dfFicha(d)
       + DF_CIERRE + '</div></div>'
       + (pagerHtml || "") + '</section>';
@@ -9106,6 +9131,26 @@
     irAPestanaPrincipal("mas");
     try{ tsAbrir(mapa[cual] || "todas", true); }catch(e){}
   }
+    // 27/12: id de la nota principal de la página, solo si el texto tocado (pp) pertenece a esa nota principal
+    function edIdPrincipal(pg, pp){
+      if(pp.closest(".m-brs, .m-cartas, .dk-cartas, .dk-fich, .m-col2, .dk-side, .dk-tr, .tp2, .fi")) return "";
+      let zona = null;
+      if(pg.classList.contains("dk-pg")){
+        zona = pg.querySelector(".dk-main") || pg.querySelector(".dk-grid3 > div") || pg.querySelector(".dk-ct");
+      } else if(pg.classList.contains("tapa")){
+        zona = pg.querySelector(".tp1");
+      } else {
+        zona = pg;
+      }
+      if(!zona || !zona.contains(pp)) return "";
+      const ancla = zona.querySelector(".m-foto[data-ed-id], .dk-ph[data-ed-id], h3");
+      const link = ancla && (ancla.closest("[data-ed-id]"));
+      if(!link || !zona.contains(link)) return "";
+      // el texto tiene que estar pegado a la nota principal: antes del primer bloque con otras notas
+      const otros = zona.querySelector(".m-brs, .m-cartas, .dk-fich, .m-col2");
+      if(otros && (otros.compareDocumentPosition(pp) & Node.DOCUMENT_POSITION_FOLLOWING)) return "";
+      return link.getAttribute("data-ed-id");
+    }
   (function(){
     const box = document.getElementById("edicionHoy");
     if(box) box.addEventListener("click", (e)=>{
@@ -9116,10 +9161,23 @@
       if(t.closest("[data-ed-clima]")){ abrirHoy("clima"); return; }
       if(t.closest("[data-ed-mandar]")){ document.getElementById("fabAportar").click(); return; }
       if(t.closest("[data-df-foto]")){ dfAbrirFoto(); return; }
+      const dfn = t.closest("[data-df-nota]"); if(dfn){ e.preventDefault(); dfAbrirNota(dfn.getAttribute("data-df-nota")); return; }
       const ap = t.closest("[data-ed-aporte]"); if(ap){ abrirAporte(ap.getAttribute("data-ed-aporte")); return; }
       const pg = t.closest("[data-ed-pag]"); if(pg){ e.preventDefault(); edIr(+pg.getAttribute("data-ed-pag"), true); return; }
       const pso = t.closest("[data-ed-paso]"); if(pso){ e.preventDefault(); edIr(ED_PG + (+pso.getAttribute("data-ed-paso")), true); return; }
       const a = t.closest("[data-ed-id]"); if(a){ e.preventDefault(); abrir(a.getAttribute("data-ed-id")); return; }
+      // 27/12: la nota principal de cada página también se abre tocando la volanta, la bajada, el texto o la firma
+      const pp = t.closest(".a-k, .a-by, .c-epi, .dk-epi, .m-baj, .m-p1, .m-p2, .dk-baj, .dk-txt, .c-volanta, .dk-vol");
+      if(pp && !t.closest("button, a")){
+        const pg = pp.closest(".ed-pg");
+        const id = pg && edIdPrincipal(pg, pp);
+        if(id) abrir(id);
+      }
+    });
+    box.addEventListener("keydown", (e)=>{
+      if(e.key !== "Enter" && e.key !== " ") return;
+      const dfn = e.target.closest && e.target.closest("[data-df-nota]");
+      if(dfn){ e.preventDefault(); dfAbrirNota(dfn.getAttribute("data-df-nota")); }
     });
     const th = document.getElementById("edTabHoy"), tt = document.getElementById("edTabTodas");
     if(th) th.addEventListener("click", ()=>{ if(pestanaActual() === "mas") irAPestanaPrincipal("ciudad"); else edIr(0, true); });
